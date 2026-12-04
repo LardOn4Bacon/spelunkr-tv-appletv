@@ -171,7 +171,10 @@ struct PlayerScreen: View {
         .task(id: controller.channel.id) {
             showOverlay = true
             try? await Task.sleep(nanoseconds: 4_000_000_000)
-            if !showPad && !bannerIsFocused {
+            // UI tests press Select as soon as the picture is up. Leaving the
+            // banner on screen keeps that press on the "banner is showing" path.
+            let uiInteraction = ProcessInfo.processInfo.arguments.contains("-ui-interaction")
+            if !showPad && !bannerIsFocused && !uiInteraction {
                 showOverlay = false
             }
         }

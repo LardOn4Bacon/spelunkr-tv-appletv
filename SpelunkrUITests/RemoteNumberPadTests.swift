@@ -17,11 +17,15 @@ final class RemoteNumberPadTests: XCTestCase {
             remote.press(.down)
             Thread.sleep(forTimeInterval: 0.4)
         }
-        // Select while the banner is up opens the pad.
+        // Select while the banner is up opens the pad. If the banner had
+        // already faded, that press only brings it back, so press once more.
         remote.press(.select)
+        if !app.buttons["pad-1"].waitForExistence(timeout: 2) {
+            remote.press(.select)
+        }
 
         let one = app.buttons["pad-1"]
-        XCTAssertTrue(one.waitForExistence(timeout: 8))
+        XCTAssertTrue(one.waitForExistence(timeout: 4), app.debugDescription)
         let focused = NSPredicate(format: "hasFocus == true")
         expectation(for: focused, evaluatedWith: one, handler: nil)
         waitForExpectations(timeout: 4)
