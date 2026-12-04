@@ -4,14 +4,22 @@ A native tvOS app that plays a free cable dial of themed channels made from Inte
 
 Inspired by [spelunkr.tv](https://spelunkr.tv).
 
-This step is the sync engine only, as the Swift package `SpelunkrCore`. There is no UI. The rules are written out in [docs/RULES.md](docs/RULES.md). The sample lineup in `Sources/SpelunkrCore/Resources/lineup.json` is our own: the channel themes follow the recovered dial, and the tapes are archive.org items chosen and timed for this package. Streams will come straight from archive.org.
+Open `Spelunkr.xcodeproj`. The app is SwiftUI for tvOS 17 and links the local `SpelunkrCore` package in this repo. Signing is automatic and no team is set in the project. The rules for the schedule are in [docs/RULES.md](docs/RULES.md). The sample lineup is our own tapes from archive.org.
+
+On launch the app tunes the first channel on the dial (Saturday Morning) to the live offset from `SpelunkrCore`. A break shows an up-next card for the length of the gap, then the next tape starts at the right second. Swipe or press up and down on the Siri Remote to change channel. The player re-checks every 10 seconds and seeks again only when it is more than 8 seconds off. A `Date` header from archive.org corrects the clock when it disagrees with the local midpoint by more than 2 seconds.
+
+## Run it in Xcode
+
+On a Mac, open `Spelunkr.xcodeproj`. Choose an Apple TV simulator from the run destination, then Run.
+
+For a real Apple TV, pair it in Xcode: Window > Devices and Simulators, and on the Apple TV open Settings > Remotes and Devices > Remote App and Devices. Select the Spelunkr target, set your team under Signing & Capabilities (signing stays automatic), pick the paired Apple TV as the run destination, and Run.
 
 ## Package
 
-`SpelunkrCore` builds for tvOS 17 and for macOS 14, which is where the tests run. The sources are Foundation only, so the same tests run on Linux.
+`SpelunkrCore` is the schedule engine. It builds for tvOS 17 and macOS 14. The sources are Foundation only, so the package tests also run on Linux.
 
 ```sh
 swift test
 ```
 
-The engine can tell you, for any UTC instant, which version is on, whether that moment is a tape or a break, and the media offset (`inS` plus how far the tape has aired). Breaks are airtime. Cycle 0 starts at `startIndex`; later cycles play the full list. A newer version clips the entry it interrupts. Playback re-checks every 10 seconds and re-seeks only when the drift is over 8 seconds. An HTTP `Date` header moves the clock only when it disagrees with the local midpoint by more than 2 seconds.
+The engine can tell you, for any UTC instant, which version is on, whether that moment is a tape or a break, and the media offset (`inS` plus how far the tape has aired).
