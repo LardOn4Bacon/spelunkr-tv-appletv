@@ -59,6 +59,7 @@ struct PlayerScreen: View {
                 )
                 .padding(.top, 36)
                 .padding(.horizontal, 48)
+                .disabled(showPad)
                 .transition(.opacity)
             }
             ZStack(alignment: .topLeading) {
@@ -73,6 +74,7 @@ struct PlayerScreen: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("picture-surface")
                     .focused($playerFocus, equals: .surf)
                     .onMoveCommand { direction in
                         switch direction {
@@ -118,6 +120,7 @@ struct PlayerScreen: View {
             }
         }
         .ignoresSafeArea()
+        .defaultFocus($playerFocus, .surf, priority: .userInitiated)
         .onExitCommand {
             if showPad {
                 showPad = false

@@ -34,13 +34,13 @@ enum PictureMode: String, CaseIterable, Equatable {
     }
 
     static func load(defaults: UserDefaults = .standard) -> PictureMode {
-        guard let raw = defaults.string(forKey: storageKey), let mode = PictureMode(rawValue: raw) else {
+        guard let raw = defaults.string(forKey: Self.storageKey), let mode = PictureMode(rawValue: raw) else {
             return .fit
         }
         return mode
     }
 
     func save(defaults: UserDefaults = .standard) {
-        defaults.set(rawValue, forKey: storageKey)
+        defaults.set(rawValue, forKey: Self.storageKey)
     }
 }

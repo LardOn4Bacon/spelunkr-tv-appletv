@@ -9,19 +9,38 @@ final class RemoteNumberPadTests: XCTestCase {
         app.launch()
 
         let remote = XCUIRemote.shared
-        // The banner is up on launch. Select on the picture opens the pad.
+        let picture = app.buttons["picture-surface"]
+        XCTAssertTrue(picture.waitForExistence(timeout: 8))
+        // The picture is the default focus. If the banner took it, Down
+        // moves onto the picture without changing the channel.
+        if !picture.hasFocus {
+            remote.press(.down)
+            Thread.sleep(forTimeInterval: 0.4)
+        }
+        // Select while the banner is up opens the pad.
         remote.press(.select)
-        XCTAssertTrue(app.buttons["pad-1"].waitForExistence(timeout: 8))
 
-        // 1 is focused. Down then right is 5.
+        let one = app.buttons["pad-1"]
+        XCTAssertTrue(one.waitForExistence(timeout: 8))
+        let focused = NSPredicate(format: "hasFocus == true")
+        expectation(for: focused, evaluatedWith: one, handler: nil)
+        waitForExpectations(timeout: 4)
+
+        // 1, down, right is 5.
         remote.press(.down)
+        Thread.sleep(forTimeInterval: 0.35)
         remote.press(.right)
+        Thread.sleep(forTimeInterval: 0.35)
         remote.press(.select)
+        Thread.sleep(forTimeInterval: 0.35)
 
-        // 5, down, down is 0. Two presses make 500, which commits on the third digit.
+        // 5, down, down is 0. The third digit commits 500.
         remote.press(.down)
+        Thread.sleep(forTimeInterval: 0.35)
         remote.press(.down)
+        Thread.sleep(forTimeInterval: 0.35)
         remote.press(.select)
+        Thread.sleep(forTimeInterval: 0.35)
         remote.press(.select)
 
         XCTAssertTrue(app.staticTexts["Suplex"].waitForExistence(timeout: 8))
