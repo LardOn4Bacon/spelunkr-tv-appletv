@@ -52,6 +52,16 @@
                ReferencedContainer = "container:Spelunkr.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "BB0000000000000000000001"
+               BuildableName = "SpelunkrUITests.xctest"
+               BlueprintName = "SpelunkrUITests"
+               ReferencedContainer = "container:Spelunkr.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
          <CommandLineArgument

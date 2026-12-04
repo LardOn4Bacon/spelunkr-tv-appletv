@@ -71,6 +71,20 @@ final class SampleLineupTests: XCTestCase {
         XCTAssertNil(try XCTUnwrap(lineup.channel(id: "saturday-morning")).block)
     }
 
+    func testLineupTitlesAreReadableNames() throws {
+        let lineup = try Lineup.sample()
+        for channel in lineup.channelsInDialOrder {
+            for version in channel.versions {
+                for item in version.items {
+                    XCTAssertFalse(
+                        LineupTitleRules.looksLikeIdentifier(item.title),
+                        "\(channel.id) title \(item.title) looks like an archive identifier"
+                    )
+                }
+            }
+        }
+    }
+
     func testSaturdayMorningCountsTheRealGap() throws {
         let lineup = try Lineup.sample()
         let channel = try XCTUnwrap(lineup.channel(id: "saturday-morning"))
@@ -162,5 +176,34 @@ final class SampleLineupTests: XCTestCase {
             XCTAssertEqual(tape.versionEffectiveAt, v2.effectiveAt)
             XCTAssertEqual(tape.versionEpoch, v2.epoch)
         }
+    }
+}
+
+enum LineupTitleRules {
+    /// True when a guide title is still a file stem or archive identifier.
+    static func looksLikeIdentifier(_ title: String) -> Bool {
+        let text = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty, text.contains(where: \.isLetter) else { return true }
+        if text.range(of: #"^\d{3,}"#, options: .regularExpression) != nil { return true }
+        let withoutDecades = text.replacingOccurrences(of: #"\d{4}s"#, with: "", options: .regularExpression)
+        if withoutDecades.range(of: #"[A-Za-z]\d{2,}"#, options: .regularExpression) != nil { return true }
+        if withoutDecades.range(of: #"\d{2,}[A-Za-z]"#, options: .regularExpression) != nil { return true }
+        if !text.contains(" "), text.contains("-") {
+            let slug = text.contains(where: \.isNumber) || text.filter { $0 == "-" }.count >= 2 || text == text.lowercased()
+            if slug { return true }
+        }
+        if !text.contains(" "), text.range(of: #"[a-z][A-Z]"#, options: .regularExpression) != nil {
+            return true
+        }
+        if !text.contains(" "), text.contains(where: \.isNumber), text.contains(where: \.isLetter) {
+            return true
+        }
+        // A catalog number such as 000257 or 10979, even when a label sits beside it.
+        if text.range(of: #"\d{5,}"#, options: .regularExpression) != nil { return true }
+        let words = text.split { !$0.isLetter && !$0.isNumber }
+        if words.contains(where: { word in word.allSatisfy(\.isNumber) && word.count >= 5 }) { return true }
+        if !text.contains(" "), text.count >= 8, text == text.uppercased() { return true }
+        if !text.contains(" "), text.count >= 10, text == text.lowercased() { return true }
+        return false
     }
 }
