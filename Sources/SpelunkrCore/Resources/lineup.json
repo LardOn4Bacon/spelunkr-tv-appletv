@@ -1,12 +1,83 @@
 {
-  "note": "Own lineup for the sync engine. duration is the on-air length in whole seconds, floored from the real file and never longer. measuredSeconds is the probed length and is not read by the scheduler. inS is the whole-second start inside the file.",
+  "note": "Own lineup. duration is the on-air length in whole seconds, floored from the archive.org file length. measuredSeconds is the probed length and is not read by the scheduler. Every file is an h.264 mp4 from archive.org. Where a theme's usual shows are still under copyright, the channel carries the closest public-domain pictures instead.",
   "gapSeconds": 8,
   "channels": [
+    {
+      "id": "holiday-spirit",
+      "dial": 1,
+      "name": "Holiday Spirit",
+      "theme": "Christmas and holiday programming",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "JoeSantaClaus",
+              "file": "JoeSantaClaus.mp4",
+              "duration": 1492,
+              "measuredSeconds": 1492.42,
+              "inS": 0,
+              "title": "JoeSantaClaus"
+            },
+            {
+              "archiveID": "MidwestH1952",
+              "file": "MidwestH1952.mp4",
+              "duration": 823,
+              "measuredSeconds": 823.82,
+              "inS": 0,
+              "title": "MidwestH1952"
+            },
+            {
+              "archiveID": "Holidayf1951_2",
+              "file": "Holidayf1951_2.mp4",
+              "duration": 1004,
+              "measuredSeconds": 1004.5,
+              "inS": 0,
+              "title": "Holidayf1951 2"
+            },
+            {
+              "archiveID": "202889_A_Visit_to_Santa",
+              "file": "202889_A_Visit_to_Santa_master.intros.ia.mp4",
+              "duration": 738,
+              "measuredSeconds": 738.24,
+              "inS": 0,
+              "title": "202889 A Visit to Santa master intros"
+            },
+            {
+              "archiveID": "HMChristmas10979",
+              "file": "10979.mp4",
+              "duration": 1326,
+              "measuredSeconds": 1326.0,
+              "inS": 0,
+              "title": "10979"
+            },
+            {
+              "archiveID": "6317_Visit_to_Santa_A_01_32_14_19",
+              "file": "6317_Visit_to_Santa_A_01_32_14_19.mp4",
+              "duration": 722,
+              "measuredSeconds": 722.48,
+              "inS": 0,
+              "title": "6317 Visit to Santa A 01 32 14 19"
+            },
+            {
+              "archiveID": "HMChesterPennsylvan11651",
+              "file": "11651.mp4",
+              "duration": 837,
+              "measuredSeconds": 837.22,
+              "inS": 0,
+              "title": "11651"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "saturday-morning",
       "dial": 2,
       "name": "Saturday Morning",
-      "theme": "Cartoon pictures in the Saturday-morning style",
+      "theme": "Saturday-morning cartoon pictures",
       "versions": [
         {
           "effectiveAt": "2026-01-01T00:00:00Z",
@@ -36,6 +107,347 @@
               "measuredSeconds": 417.448345,
               "inS": 0,
               "title": "The Barn Dance"
+            },
+            {
+              "archiveID": "bosko-the-talk-ink-kid",
+              "file": "S1E3 - Hold Anything (1930).ia.mp4",
+              "duration": 383,
+              "measuredSeconds": 383.78,
+              "inS": 0,
+              "title": "S1E3 - Hold Anything (1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "01 - Poor Papa (Disney, 1928).mp4",
+              "duration": 319,
+              "measuredSeconds": 319.66,
+              "inS": 0,
+              "title": "01 - Poor Papa (Disney, 1928)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "40 - Hold 'Em Ozzie! (Winkler, 1929) (SILENT).ia.mp4",
+              "duration": 341,
+              "measuredSeconds": 341.68,
+              "inS": 0,
+              "title": "40 - Hold 'Em Ozzie! (Winkler, 1929) (SILENT)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "61 - Snappy Salesman (Lantz, 1930).mp4",
+              "duration": 354,
+              "measuredSeconds": 354.48,
+              "inS": 0,
+              "title": "61 - Snappy Salesman (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "70 - The Hash Shop (Lantz, 1930).mp4",
+              "duration": 363,
+              "measuredSeconds": 363.5,
+              "inS": 0,
+              "title": "70 - The Hash Shop (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "50 - Jungle Jingles (Winkler, 1929) (SILENT).mp4",
+              "duration": 390,
+              "measuredSeconds": 390.63,
+              "inS": 0,
+              "title": "50 - Jungle Jingles (Winkler, 1929) (SILENT)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "56 - Oil's Well (Lantz, 1929).mp4",
+              "duration": 402,
+              "measuredSeconds": 402.54,
+              "inS": 0,
+              "title": "56 - Oil's Well (Lantz, 1929)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "74 - My Pal Paul (Lantz, 1930).mp4",
+              "duration": 411,
+              "measuredSeconds": 411.47,
+              "inS": 0,
+              "title": "74 - My Pal Paul (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "64 - Chilly Con Carmen (Lantz, 1930).mp4",
+              "duration": 442,
+              "measuredSeconds": 442.54,
+              "inS": 0,
+              "title": "64 - Chilly Con Carmen (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "15 - Bright Lights (Disney, 1928).mp4",
+              "duration": 462,
+              "measuredSeconds": 462.03,
+              "inS": 0,
+              "title": "15 - Bright Lights (Disney, 1928)"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "Plane Crazy (1928) - Public Domain Mickey Mouse-3.ia.mp4",
+              "duration": 365,
+              "measuredSeconds": 365.89,
+              "inS": 0,
+              "title": "Plane Crazy (1928) - Public Domain Mickey Mouse-3"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Plowboy (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 387,
+              "measuredSeconds": 387.57,
+              "inS": 0,
+              "title": "The Plowboy (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Gallopin' Gaucho (1928) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 395,
+              "measuredSeconds": 395.67,
+              "inS": 0,
+              "title": "The Gallopin' Gaucho (1928) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Barnyard Battle (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 452,
+              "measuredSeconds": 452.02,
+              "inS": 0,
+              "title": "The Barnyard Battle (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Opry House (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 460,
+              "measuredSeconds": 460.37,
+              "inS": 0,
+              "title": "The Opry House (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "Steamboat Willie (1928) - Public Domain Mickey Mouse-6.ia.mp4",
+              "duration": 469,
+              "measuredSeconds": 469.71,
+              "inS": 0,
+              "title": "Steamboat Willie (1928) - Public Domain Mickey Mouse-6"
+            },
+            {
+              "archiveID": "SinkinInTheBathtub1930HarmanIsing",
+              "file": "Sinkin' in the Bathtub 1930 Harman & Ising.mp4",
+              "duration": 478,
+              "measuredSeconds": 478.21,
+              "inS": 0,
+              "title": "Sinkin' in the Bathtub 1930 Harman & Ising"
+            },
+            {
+              "archiveID": "TheBoozeHangsHigh1930HughHarmanRudolfIsing",
+              "file": "The Booze Hangs High 1930 Harman & Ising.mp4",
+              "duration": 367,
+              "measuredSeconds": 367.4,
+              "inS": 0,
+              "title": "The Booze Hangs High 1930 Harman & Ising"
+            },
+            {
+              "archiveID": "Fiddlesticks1930UbIwerks",
+              "file": "Fiddlesticks 1930  Ub Iwerks.mp4",
+              "duration": 371,
+              "measuredSeconds": 371.14,
+              "inS": 0,
+              "title": "Fiddlesticks 1930 Ub Iwerks"
+            },
+            {
+              "archiveID": "PuddlePranks1930UbIwerks",
+              "file": "Puddle Pranks 1930  Ub Iwerks.mp4",
+              "duration": 371,
+              "measuredSeconds": 371.9,
+              "inS": 0,
+              "title": "Puddle Pranks 1930 Ub Iwerks"
+            },
+            {
+              "archiveID": "LittleOrphanWillie1930UbIwerks",
+              "file": "Little Orphan Willie 1930 Ub Iwerks.mp4",
+              "duration": 342,
+              "measuredSeconds": 342.31,
+              "inS": 0,
+              "title": "Little Orphan Willie 1930 Ub Iwerks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primetime",
+      "dial": 8,
+      "name": "Primetime",
+      "theme": "Network primetime recordings: sitcoms, dramas, and variety",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "captainvideo",
+              "file": "captainvideo.ia.mp4",
+              "duration": 1722,
+              "measuredSeconds": 1722.49,
+              "inS": 0,
+              "title": "captainvideo"
+            },
+            {
+              "archiveID": "Rocky_King_Detective",
+              "file": "Rocky_King_Detective.ia.mp4",
+              "duration": 1481,
+              "measuredSeconds": 1481.82,
+              "inS": 0,
+              "title": "Rocky King Detective"
+            },
+            {
+              "archiveID": "Captain_Video-3",
+              "file": "Captain-Video-3.ia.mp4",
+              "duration": 1693,
+              "measuredSeconds": 1693.93,
+              "inS": 0,
+              "title": "Captain-Video-3"
+            },
+            {
+              "archiveID": "Life_With_Elizabeth_5",
+              "file": "Life_With_Elizabeth_5.ia.mp4",
+              "duration": 1524,
+              "measuredSeconds": 1524.89,
+              "inS": 0,
+              "title": "Life With Elizabeth 5"
+            },
+            {
+              "archiveID": "Rocky_King_Detective_2",
+              "file": "Rocky_King_Detective_2.ia.mp4",
+              "duration": 1622,
+              "measuredSeconds": 1622.32,
+              "inS": 0,
+              "title": "Rocky King Detective 2"
+            },
+            {
+              "archiveID": "Life_with_Elizabeth",
+              "file": "Life_With_Elizabeth.ia.mp4",
+              "duration": 1512,
+              "measuredSeconds": 1512.88,
+              "inS": 0,
+              "title": "Life With Elizabeth"
+            },
+            {
+              "archiveID": "The_Hermits_Cat",
+              "file": "The_Hermits_Cat.ia.mp4",
+              "duration": 1623,
+              "measuredSeconds": 1623.46,
+              "inS": 0,
+              "title": "The Hermits Cat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "syndicate",
+      "dial": 10,
+      "name": "Syndicate",
+      "theme": "Late-night syndicated oddities, paranormal and otherwise",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "reefer_madness1938",
+              "file": "reefer_madness1938.mp4",
+              "duration": 4097,
+              "measuredSeconds": 4097.69,
+              "inS": 0,
+              "title": "reefer madness1938"
+            },
+            {
+              "archiveID": "200384_Hypnosis",
+              "file": "200384_Hypnosis_master.intros.mp4",
+              "duration": 880,
+              "measuredSeconds": 880.31,
+              "inS": 0,
+              "title": "200384 Hypnosis master intros"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-nite-local",
+      "dial": 11,
+      "name": "Late Nite Local",
+      "theme": "Public-access oddities for the middle of the night",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "panorama_ephemera2004",
+              "file": "panorama_ephemera2004.mp4",
+              "duration": 5374,
+              "measuredSeconds": 5374.94,
+              "inS": 0,
+              "title": "panorama ephemera2004"
+            },
+            {
+              "archiveID": "HMFamilySocialand98595",
+              "file": "98595.mp4",
+              "duration": 643,
+              "measuredSeconds": 643.87,
+              "inS": 0,
+              "title": "98595"
+            },
+            {
+              "archiveID": "HMFishingCrippleCr98324",
+              "file": "98324.mp4",
+              "duration": 1043,
+              "measuredSeconds": 1043.77,
+              "inS": 0,
+              "title": "98324"
+            },
+            {
+              "archiveID": "HMGeorgias10941",
+              "file": "10941.mp4",
+              "duration": 680,
+              "measuredSeconds": 680.78,
+              "inS": 0,
+              "title": "10941"
+            },
+            {
+              "archiveID": "HMGoldenGateInterna11027",
+              "file": "11027.mp4",
+              "duration": 945,
+              "measuredSeconds": 945.95,
+              "inS": 0,
+              "title": "11027"
+            },
+            {
+              "archiveID": "HMPalmSundayCottag10945",
+              "file": "10945.mp4",
+              "duration": 859,
+              "measuredSeconds": 859.78,
+              "inS": 0,
+              "title": "10945"
+            },
+            {
+              "archiveID": "HMPhalFamilyOaklan11832",
+              "file": "11832.mp4",
+              "duration": 1970,
+              "measuredSeconds": 1970.66,
+              "inS": 0,
+              "title": "11832"
             }
           ]
         }
@@ -45,7 +457,7 @@
       "id": "happy-trees",
       "dial": 12,
       "name": "Happy Trees",
-      "theme": "Bob Ross's The Joy of Painting",
+      "theme": "Bob Ross, The Joy of Painting",
       "versions": [
         {
           "effectiveAt": "2026-01-01T00:00:00Z",
@@ -84,7 +496,7 @@
       "id": "computer-chronicles",
       "dial": 13,
       "name": "Computer Chronicles",
-      "theme": "Episodes of the PBS computer series that ran from 1983 to 2002",
+      "theme": "The PBS computing show, 1983 to 2002",
       "versions": [
         {
           "effectiveAt": "2026-01-01T00:00:00Z",
@@ -114,6 +526,420 @@
               "measuredSeconds": 1732.752,
               "inS": 0,
               "title": "Computer Games"
+            },
+            {
+              "archiveID": "GaryKild",
+              "file": "GaryKild.mp4",
+              "duration": 1681,
+              "measuredSeconds": 1681.08,
+              "inS": 0,
+              "title": "GaryKild"
+            },
+            {
+              "archiveID": "CC501_hypercard",
+              "file": "CC501_hypercard.mp4",
+              "duration": 1611,
+              "measuredSeconds": 1611.02,
+              "inS": 0,
+              "title": "CC501 hypercard"
+            },
+            {
+              "archiveID": "Amigaand1985",
+              "file": "Amigaand1985.mp4",
+              "duration": 1758,
+              "measuredSeconds": 1758.81,
+              "inS": 0,
+              "title": "Amigaand1985"
+            },
+            {
+              "archiveID": "virtualreali",
+              "file": "virtualreali.mp4",
+              "duration": 1619,
+              "measuredSeconds": 1619.11,
+              "inS": 0,
+              "title": "virtualreali"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-mic",
+      "dial": 14,
+      "name": "Open Mic",
+      "theme": "Community bands and local talent",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "SoundieE",
+              "file": "SoundieE.mp4",
+              "duration": 154,
+              "measuredSeconds": 154.63,
+              "inS": 0,
+              "title": "SoundieE"
+            },
+            {
+              "archiveID": "SoundieI",
+              "file": "SoundieI.mp4",
+              "duration": 145,
+              "measuredSeconds": 145.15,
+              "inS": 0,
+              "title": "SoundieI"
+            },
+            {
+              "archiveID": "soundie_10",
+              "file": "soundie_10.mp4",
+              "duration": 159,
+              "measuredSeconds": 159.72,
+              "inS": 0,
+              "title": "soundie 10"
+            },
+            {
+              "archiveID": "soundie_3",
+              "file": "soundie_3.mp4",
+              "duration": 158,
+              "measuredSeconds": 158.11,
+              "inS": 0,
+              "title": "soundie 3"
+            },
+            {
+              "archiveID": "SoundieD",
+              "file": "SoundieD.mp4",
+              "duration": 140,
+              "measuredSeconds": 140.62,
+              "inS": 0,
+              "title": "SoundieD"
+            },
+            {
+              "archiveID": "SoundieJ",
+              "file": "SoundieJ.mp4",
+              "duration": 167,
+              "measuredSeconds": 167.17,
+              "inS": 0,
+              "title": "SoundieJ"
+            },
+            {
+              "archiveID": "soundie_4",
+              "file": "soundie_4.mp4",
+              "duration": 176,
+              "measuredSeconds": 176.74,
+              "inS": 0,
+              "title": "soundie 4"
+            },
+            {
+              "archiveID": "soundie_6",
+              "file": "soundie_6.mp4",
+              "duration": 155,
+              "measuredSeconds": 155.21,
+              "inS": 0,
+              "title": "soundie 6"
+            },
+            {
+              "archiveID": "SoundieN",
+              "file": "SoundieN.mp4",
+              "duration": 149,
+              "measuredSeconds": 149.16,
+              "inS": 0,
+              "title": "SoundieN"
+            },
+            {
+              "archiveID": "SoundieG",
+              "file": "SoundieG.mp4",
+              "duration": 151,
+              "measuredSeconds": 151.66,
+              "inS": 0,
+              "title": "SoundieG"
+            },
+            {
+              "archiveID": "SoundieB",
+              "file": "SoundieB.mp4",
+              "duration": 189,
+              "measuredSeconds": 189.19,
+              "inS": 0,
+              "title": "SoundieB"
+            },
+            {
+              "archiveID": "soundie_12",
+              "file": "soundie_12.mp4",
+              "duration": 152,
+              "measuredSeconds": 152.11,
+              "inS": 0,
+              "title": "soundie 12"
+            },
+            {
+              "archiveID": "Havana-Madri_2",
+              "file": "Havana-Madri_2.mp4",
+              "duration": 336,
+              "measuredSeconds": 336.82,
+              "inS": 0,
+              "title": "Havana-Madri 2"
+            },
+            {
+              "archiveID": "SoundieM",
+              "file": "SoundieM.mp4",
+              "duration": 185,
+              "measuredSeconds": 185.16,
+              "inS": 0,
+              "title": "SoundieM"
+            },
+            {
+              "archiveID": "WhosYourHoot",
+              "file": "WhosYourHoot.mp4",
+              "duration": 169,
+              "measuredSeconds": 169.15,
+              "inS": 0,
+              "title": "WhosYourHoot"
+            },
+            {
+              "archiveID": "soundie_13",
+              "file": "soundie_13.mp4",
+              "duration": 126,
+              "measuredSeconds": 126.05,
+              "inS": 0,
+              "title": "soundie 13"
+            },
+            {
+              "archiveID": "soundie_1",
+              "file": "soundie_1.mp4",
+              "duration": 164,
+              "measuredSeconds": 164.76,
+              "inS": 0,
+              "title": "soundie 1"
+            },
+            {
+              "archiveID": "soundie_2",
+              "file": "soundie_2.mp4",
+              "duration": 162,
+              "measuredSeconds": 162.34,
+              "inS": 0,
+              "title": "soundie 2"
+            },
+            {
+              "archiveID": "soundie_5",
+              "file": "soundie_5.mp4",
+              "duration": 111,
+              "measuredSeconds": 111.29,
+              "inS": 0,
+              "title": "soundie 5"
+            },
+            {
+              "archiveID": "SoundieL",
+              "file": "SoundieL.mp4",
+              "duration": 161,
+              "measuredSeconds": 161.16,
+              "inS": 0,
+              "title": "SoundieL"
+            },
+            {
+              "archiveID": "ja-da",
+              "file": "Ja-Da.ia.mp4",
+              "duration": 183,
+              "measuredSeconds": 183.95,
+              "inS": 0,
+              "title": "Ja-Da"
+            },
+            {
+              "archiveID": "soundie_7",
+              "file": "soundie_7.mp4",
+              "duration": 117,
+              "measuredSeconds": 117.53,
+              "inS": 0,
+              "title": "soundie 7"
+            },
+            {
+              "archiveID": "SoundieC",
+              "file": "SoundieC.mp4",
+              "duration": 155,
+              "measuredSeconds": 155.64,
+              "inS": 0,
+              "title": "SoundieC"
+            },
+            {
+              "archiveID": "soundie_11",
+              "file": "soundie_11.mp4",
+              "duration": 156,
+              "measuredSeconds": 156.14,
+              "inS": 0,
+              "title": "soundie 11"
+            },
+            {
+              "archiveID": "soundie_9",
+              "file": "soundie_9.mp4",
+              "duration": 141,
+              "measuredSeconds": 141.65,
+              "inS": 0,
+              "title": "soundie 9"
+            },
+            {
+              "archiveID": "SoundieF",
+              "file": "SoundieF.mp4",
+              "duration": 144,
+              "measuredSeconds": 144.14,
+              "inS": 0,
+              "title": "SoundieF"
+            },
+            {
+              "archiveID": "SoundieH",
+              "file": "SoundieH.mp4",
+              "duration": 141,
+              "measuredSeconds": 141.14,
+              "inS": 0,
+              "title": "SoundieH"
+            },
+            {
+              "archiveID": "SoundieQ",
+              "file": "SoundieQ.mp4",
+              "duration": 157,
+              "measuredSeconds": 157.63,
+              "inS": 0,
+              "title": "SoundieQ"
+            },
+            {
+              "archiveID": "FiestaSoundi",
+              "file": "FiestaSoundi.mp4",
+              "duration": 168,
+              "measuredSeconds": 168.17,
+              "inS": 0,
+              "title": "FiestaSoundi"
+            },
+            {
+              "archiveID": "SoundieK",
+              "file": "SoundieK.mp4",
+              "duration": 144,
+              "measuredSeconds": 144.65,
+              "inS": 0,
+              "title": "SoundieK"
+            },
+            {
+              "archiveID": "SoundieP",
+              "file": "SoundieP.mp4",
+              "duration": 172,
+              "measuredSeconds": 172.18,
+              "inS": 0,
+              "title": "SoundieP"
+            },
+            {
+              "archiveID": "SoundieO",
+              "file": "SoundieO.mp4",
+              "duration": 162,
+              "measuredSeconds": 162.17,
+              "inS": 0,
+              "title": "SoundieO"
+            },
+            {
+              "archiveID": "LampOfMemory",
+              "file": "LampOfMemory.mp4",
+              "duration": 167,
+              "measuredSeconds": 167.17,
+              "inS": 0,
+              "title": "LampOfMemory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "library-card",
+      "dial": 15,
+      "name": "Library Card",
+      "theme": "Kids' educational pictures: reading, neighbors, and how to get along",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "ShyGuy1947",
+              "file": "ShyGuy1947.mp4",
+              "duration": 815,
+              "measuredSeconds": 815.32,
+              "inS": 0,
+              "title": "ShyGuy1947"
+            },
+            {
+              "archiveID": "EnglishC1949",
+              "file": "EnglishC1949.mp4",
+              "duration": 637,
+              "measuredSeconds": 637.17,
+              "inS": 0,
+              "title": "EnglishC1949"
+            },
+            {
+              "archiveID": "SchoolHo1945",
+              "file": "SCHLHSRD.mp4",
+              "duration": 1390,
+              "measuredSeconds": 1390.96,
+              "inS": 0,
+              "title": "SCHLHSRD"
+            },
+            {
+              "archiveID": "HowQuiet1953",
+              "file": "HowQuiet1953.mp4",
+              "duration": 628,
+              "measuredSeconds": 628.76,
+              "inS": 0,
+              "title": "HowQuiet1953"
+            },
+            {
+              "archiveID": "HomeMoviesCan11303DetroitMichiganHighSchoolFootballGameAndYoung",
+              "file": "11303.mp4",
+              "duration": 727,
+              "measuredSeconds": 727.69,
+              "inS": 0,
+              "title": "11303"
+            },
+            {
+              "archiveID": "HMIronHorseRamble98234",
+              "file": "98234.mp4",
+              "duration": 631,
+              "measuredSeconds": 631.72,
+              "inS": 0,
+              "title": "98234"
+            },
+            {
+              "archiveID": "202932_The_Elementary_School_P1",
+              "file": "202932_The_Elementary_School_P1_master.intros.mp4",
+              "duration": 1445,
+              "measuredSeconds": 1445.96,
+              "inS": 0,
+              "title": "202932 The Elementary School P1 master intros"
+            },
+            {
+              "archiveID": "0363_Wilson_Dam_School_The_17_01_09_15",
+              "file": "0363_Wilson_Dam_School_The_17_01_09_15.mp4",
+              "duration": 1292,
+              "measuredSeconds": 1292.85,
+              "inS": 0,
+              "title": "0363 Wilson Dam School The 17 01 09 15"
+            },
+            {
+              "archiveID": "6123_School_Libraries_in_Action_01_00_41_25",
+              "file": "6123_School_Libraries_in_Action_01_00_41_25.mp4",
+              "duration": 1019,
+              "measuredSeconds": 1019.8,
+              "inS": 0,
+              "title": "6123 School Libraries in Action 01 00 41 25"
+            },
+            {
+              "archiveID": "010123_202005",
+              "file": "010123.mp4",
+              "duration": 935,
+              "measuredSeconds": 935.13,
+              "inS": 0,
+              "title": "010123"
+            },
+            {
+              "archiveID": "000563_202005",
+              "file": "000563.mp4",
+              "duration": 1645,
+              "measuredSeconds": 1645.67,
+              "inS": 0,
+              "title": "000563"
             }
           ]
         }
@@ -123,7 +949,7 @@
       "id": "nature-preserve",
       "dial": 25,
       "name": "Nature Preserve",
-      "theme": "Nature studies and films about wild places",
+      "theme": "Long-form nature studies and films about wild places",
       "versions": [
         {
           "effectiveAt": "2026-01-01T00:00:00Z",
@@ -153,6 +979,1627 @@
               "measuredSeconds": 624.12,
               "inS": 0,
               "title": "Birds of Prey"
+            },
+            {
+              "archiveID": "0936BigTreesOfYosemite",
+              "file": "0936_Big_Trees_Of_Yosemite.mp4",
+              "duration": 472,
+              "measuredSeconds": 472.05,
+              "inS": 0,
+              "title": "0936 Big Trees Of Yosemite"
+            },
+            {
+              "archiveID": "201133_Fascinating_Yosemite",
+              "file": "201133_Fascinating_Yosemite_master.intros.mp4",
+              "duration": 580,
+              "measuredSeconds": 580.17,
+              "inS": 0,
+              "title": "201133 Fascinating Yosemite master intros"
+            },
+            {
+              "archiveID": "ParkCons1938",
+              "file": "ParkCons1938.mp4",
+              "duration": 461,
+              "measuredSeconds": 461.6,
+              "inS": 0,
+              "title": "ParkCons1938"
+            },
+            {
+              "archiveID": "NaturesC1930",
+              "file": "NaturesC1930.mp4",
+              "duration": 456,
+              "measuredSeconds": 456.02,
+              "inS": 0,
+              "title": "NaturesC1930"
+            },
+            {
+              "archiveID": "002444-001",
+              "file": "002444_001.mp4",
+              "duration": 450,
+              "measuredSeconds": 450.89,
+              "inS": 0,
+              "title": "002444 001"
+            },
+            {
+              "archiveID": "HMYellowstonePark98632",
+              "file": "98632.mp4",
+              "duration": 588,
+              "measuredSeconds": 588.56,
+              "inS": 0,
+              "title": "98632"
+            },
+            {
+              "archiveID": "Visionin1957",
+              "file": "Visionin1957.mp4",
+              "duration": 311,
+              "measuredSeconds": 311.88,
+              "inS": 0,
+              "title": "Visionin1957"
+            },
+            {
+              "archiveID": "FellingF1920",
+              "file": "FellingF1920.mp4",
+              "duration": 801,
+              "measuredSeconds": 801.8,
+              "inS": 0,
+              "title": "FellingF1920"
+            },
+            {
+              "archiveID": "0812_Bear_River_National_Wildlife_Refuge_00_13_00_00",
+              "file": "0812_Bear_River_National_Wildlife_Refuge_00_13_00_00_3mb.mp4",
+              "duration": 723,
+              "measuredSeconds": 723.09,
+              "inS": 0,
+              "title": "0812 Bear River National Wildlife Refuge 00 13 00 00 3mb"
+            },
+            {
+              "archiveID": "0854_Forst_Fun_Forest_Weather_Part_seven_of_a_series_09_01_03_00",
+              "file": "0854_Forst_Fun_Forest_Weather_Part_seven_of_a_series_09_01_03_00_3mb.mp4",
+              "duration": 606,
+              "measuredSeconds": 606.65,
+              "inS": 0,
+              "title": "0854 Forst Fun Forest Weather Part seven of a series 09 01 03 00 3mb"
+            },
+            {
+              "archiveID": "200370_From_Forest_to_Fireside_R2",
+              "file": "200370_From_Forest_To_Fireside_R2_master.intros.mp4",
+              "duration": 916,
+              "measuredSeconds": 916.44,
+              "inS": 0,
+              "title": "200370 From Forest To Fireside R2 master intros"
+            },
+            {
+              "archiveID": "98896_hm_denver_and_rocky_mountain_national_park_trip",
+              "file": "98896.mp4",
+              "duration": 1608,
+              "measuredSeconds": 1608.95,
+              "inS": 0,
+              "title": "98896"
+            },
+            {
+              "archiveID": "6028_From_Forest_to_Fireside_The_Story_of_Ponderosa_Pine_01_00_46_27",
+              "file": "6028_From_Forest_to_Fireside_The_Story_of_Ponderosa_Pine_01_00_46_27_3mb.mp4",
+              "duration": 957,
+              "measuredSeconds": 957.1,
+              "inS": 0,
+              "title": "6028 From Forest to Fireside The Story of Ponderosa Pine 01 00 46 27 3mb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unpaid-programming",
+      "dial": 28,
+      "name": "Unpaid Programming",
+      "theme": "Infomercials and sponsored pitches",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "sunbeam_commercial_1",
+              "file": "sunbeam_commercial_1.mp4",
+              "duration": 61,
+              "measuredSeconds": 61.39,
+              "inS": 0,
+              "title": "sunbeam commercial 1"
+            },
+            {
+              "archiveID": "sunbeam_commercial_2",
+              "file": "sunbeam_commercial_2.mp4",
+              "duration": 58,
+              "measuredSeconds": 58.2,
+              "inS": 0,
+              "title": "sunbeam commercial 2"
+            },
+            {
+              "archiveID": "post_grape-nuts_flakes",
+              "file": "post_grape-nuts_flakes.mp4",
+              "duration": 60,
+              "measuredSeconds": 60.55,
+              "inS": 0,
+              "title": "post grape-nuts flakes"
+            },
+            {
+              "archiveID": "amc_jeep",
+              "file": "amc_jeep.mp4",
+              "duration": 84,
+              "measuredSeconds": 84.65,
+              "inS": 0,
+              "title": "amc jeep"
+            },
+            {
+              "archiveID": "CountyFairBa",
+              "file": "CountyFairBa.mp4",
+              "duration": 61,
+              "measuredSeconds": 61.08,
+              "inS": 0,
+              "title": "CountyFairBa"
+            },
+            {
+              "archiveID": "gilbert_slot_racers",
+              "file": "gilbert_slot_racers.mp4",
+              "duration": 61,
+              "measuredSeconds": 61.76,
+              "inS": 0,
+              "title": "gilbert slot racers"
+            },
+            {
+              "archiveID": "aurora_drag_race_set",
+              "file": "aurora_drag_race_set.mp4",
+              "duration": 59,
+              "measuredSeconds": 59.14,
+              "inS": 0,
+              "title": "aurora drag race set"
+            },
+            {
+              "archiveID": "trik_trak",
+              "file": "trik_trak.mp4",
+              "duration": 60,
+              "measuredSeconds": 60.07,
+              "inS": 0,
+              "title": "trik trak"
+            },
+            {
+              "archiveID": "jet_national",
+              "file": "jet_national.mp4",
+              "duration": 60,
+              "measuredSeconds": 60.16,
+              "inS": 0,
+              "title": "jet national"
+            },
+            {
+              "archiveID": "CrestToothpa_3",
+              "file": "CrestToothpa_3.mp4",
+              "duration": 60,
+              "measuredSeconds": 60.03,
+              "inS": 0,
+              "title": "CrestToothpa 3"
+            },
+            {
+              "archiveID": "Joy_2",
+              "file": "Joy_2.mp4",
+              "duration": 60,
+              "measuredSeconds": 60.56,
+              "inS": 0,
+              "title": "Joy 2"
+            },
+            {
+              "archiveID": "loop_a_lot",
+              "file": "loop_a_lot.mp4",
+              "duration": 60,
+              "measuredSeconds": 60.07,
+              "inS": 0,
+              "title": "loop a lot"
+            },
+            {
+              "archiveID": "newport_5",
+              "file": "newport_5.mp4",
+              "duration": 59,
+              "measuredSeconds": 59.06,
+              "inS": 0,
+              "title": "newport 5"
+            },
+            {
+              "archiveID": "newport_9",
+              "file": "newport_9.mp4",
+              "duration": 60,
+              "measuredSeconds": 60.05,
+              "inS": 0,
+              "title": "newport 9"
+            },
+            {
+              "archiveID": "tide",
+              "file": "tide.mp4",
+              "duration": 60,
+              "measuredSeconds": 60.63,
+              "inS": 0,
+              "title": "tide"
+            },
+            {
+              "archiveID": "sweetacommer",
+              "file": "sweetacommer.mp4",
+              "duration": 58,
+              "measuredSeconds": 58.03,
+              "inS": 0,
+              "title": "sweetacommer"
+            },
+            {
+              "archiveID": "MennenBabyMa",
+              "file": "MennenBabyMa.mp4",
+              "duration": 60,
+              "measuredSeconds": 60.05,
+              "inS": 0,
+              "title": "MennenBabyMa"
+            },
+            {
+              "archiveID": "LuckyStr1948_2",
+              "file": "LuckyStr1948_2.mp4",
+              "duration": 57,
+              "measuredSeconds": 57.99,
+              "inS": 0,
+              "title": "LuckyStr1948 2"
+            },
+            {
+              "archiveID": "RoadstoR1950_2",
+              "file": "RoadstoR1950_2.mp4",
+              "duration": 180,
+              "measuredSeconds": 180.08,
+              "inS": 0,
+              "title": "RoadstoR1950 2"
+            },
+            {
+              "archiveID": "Designfo1956",
+              "file": "Designfo1956.mp4",
+              "duration": 556,
+              "measuredSeconds": 556.79,
+              "inS": 0,
+              "title": "Designfo1956"
+            },
+            {
+              "archiveID": "Chevrole1937",
+              "file": "Chevrole1937.mp4",
+              "duration": 553,
+              "measuredSeconds": 553.12,
+              "inS": 0,
+              "title": "Chevrole1937"
+            },
+            {
+              "archiveID": "Chevrole1938_2",
+              "file": "Chevrole1938_2.mp4",
+              "duration": 569,
+              "measuredSeconds": 569.07,
+              "inS": 0,
+              "title": "Chevrole1938 2"
+            },
+            {
+              "archiveID": "Chevrole1938",
+              "file": "Chevrole1938.mp4",
+              "duration": 449,
+              "measuredSeconds": 449.72,
+              "inS": 0,
+              "title": "Chevrole1938"
+            },
+            {
+              "archiveID": "Chevrole1939_3",
+              "file": "Chevrole1939_3.mp4",
+              "duration": 512,
+              "measuredSeconds": 512.58,
+              "inS": 0,
+              "title": "Chevrole1939 3"
+            },
+            {
+              "archiveID": "Chevrole1939",
+              "file": "Chevrole1939.mp4",
+              "duration": 499,
+              "measuredSeconds": 499.73,
+              "inS": 0,
+              "title": "Chevrole1939"
+            },
+            {
+              "archiveID": "RoadstoR1950",
+              "file": "RoadstoR1950.mp4",
+              "duration": 180,
+              "measuredSeconds": 180.55,
+              "inS": 0,
+              "title": "RoadstoR1950"
+            },
+            {
+              "archiveID": "Chevrole1954",
+              "file": "Chevrole1954.mp4",
+              "duration": 915,
+              "measuredSeconds": 915.15,
+              "inS": 0,
+              "title": "Chevrole1954"
+            },
+            {
+              "archiveID": "RoadsToRoman",
+              "file": "RoadsToRoman.mp4",
+              "duration": 723,
+              "measuredSeconds": 723.72,
+              "inS": 0,
+              "title": "RoadsToRoman"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radio-active-tv",
+      "dial": 30,
+      "name": "Radio-Active TV",
+      "theme": "Music on television: soundies and musical shorts",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "SoundieF",
+              "file": "SoundieF.mp4",
+              "duration": 144,
+              "measuredSeconds": 144.14,
+              "inS": 0,
+              "title": "SoundieF"
+            },
+            {
+              "archiveID": "SoundieH",
+              "file": "SoundieH.mp4",
+              "duration": 141,
+              "measuredSeconds": 141.14,
+              "inS": 0,
+              "title": "SoundieH"
+            },
+            {
+              "archiveID": "SoundieA",
+              "file": "SoundieA.mp4",
+              "duration": 181,
+              "measuredSeconds": 181.68,
+              "inS": 0,
+              "title": "SoundieA"
+            },
+            {
+              "archiveID": "SoundieC",
+              "file": "SoundieC.mp4",
+              "duration": 155,
+              "measuredSeconds": 155.64,
+              "inS": 0,
+              "title": "SoundieC"
+            },
+            {
+              "archiveID": "soundie_2",
+              "file": "soundie_2.mp4",
+              "duration": 162,
+              "measuredSeconds": 162.34,
+              "inS": 0,
+              "title": "soundie 2"
+            },
+            {
+              "archiveID": "Havana-Madri_2",
+              "file": "Havana-Madri_2.mp4",
+              "duration": 336,
+              "measuredSeconds": 336.82,
+              "inS": 0,
+              "title": "Havana-Madri 2"
+            },
+            {
+              "archiveID": "SoundieM",
+              "file": "SoundieM.mp4",
+              "duration": 185,
+              "measuredSeconds": 185.16,
+              "inS": 0,
+              "title": "SoundieM"
+            },
+            {
+              "archiveID": "WhosYourHoot",
+              "file": "WhosYourHoot.mp4",
+              "duration": 169,
+              "measuredSeconds": 169.15,
+              "inS": 0,
+              "title": "WhosYourHoot"
+            },
+            {
+              "archiveID": "SoundieK",
+              "file": "SoundieK.mp4",
+              "duration": 144,
+              "measuredSeconds": 144.65,
+              "inS": 0,
+              "title": "SoundieK"
+            },
+            {
+              "archiveID": "SoundieP",
+              "file": "SoundieP.mp4",
+              "duration": 172,
+              "measuredSeconds": 172.18,
+              "inS": 0,
+              "title": "SoundieP"
+            },
+            {
+              "archiveID": "soundie_5",
+              "file": "soundie_5.mp4",
+              "duration": 111,
+              "measuredSeconds": 111.29,
+              "inS": 0,
+              "title": "soundie 5"
+            },
+            {
+              "archiveID": "soundie_1",
+              "file": "soundie_1.mp4",
+              "duration": 164,
+              "measuredSeconds": 164.76,
+              "inS": 0,
+              "title": "soundie 1"
+            },
+            {
+              "archiveID": "ja-da",
+              "file": "Ja-Da.ia.mp4",
+              "duration": 183,
+              "measuredSeconds": 183.95,
+              "inS": 0,
+              "title": "Ja-Da"
+            },
+            {
+              "archiveID": "soundie_7",
+              "file": "soundie_7.mp4",
+              "duration": 117,
+              "measuredSeconds": 117.53,
+              "inS": 0,
+              "title": "soundie 7"
+            },
+            {
+              "archiveID": "soundie_12",
+              "file": "soundie_12.mp4",
+              "duration": 152,
+              "measuredSeconds": 152.11,
+              "inS": 0,
+              "title": "soundie 12"
+            },
+            {
+              "archiveID": "SoundieN",
+              "file": "SoundieN.mp4",
+              "duration": 149,
+              "measuredSeconds": 149.16,
+              "inS": 0,
+              "title": "SoundieN"
+            },
+            {
+              "archiveID": "SoundieD",
+              "file": "SoundieD.mp4",
+              "duration": 140,
+              "measuredSeconds": 140.62,
+              "inS": 0,
+              "title": "SoundieD"
+            },
+            {
+              "archiveID": "SoundieJ",
+              "file": "SoundieJ.mp4",
+              "duration": 167,
+              "measuredSeconds": 167.17,
+              "inS": 0,
+              "title": "SoundieJ"
+            },
+            {
+              "archiveID": "soundie_13",
+              "file": "soundie_13.mp4",
+              "duration": 126,
+              "measuredSeconds": 126.05,
+              "inS": 0,
+              "title": "soundie 13"
+            },
+            {
+              "archiveID": "SoundieG",
+              "file": "SoundieG.mp4",
+              "duration": 151,
+              "measuredSeconds": 151.66,
+              "inS": 0,
+              "title": "SoundieG"
+            },
+            {
+              "archiveID": "soundie_3",
+              "file": "soundie_3.mp4",
+              "duration": 158,
+              "measuredSeconds": 158.11,
+              "inS": 0,
+              "title": "soundie 3"
+            },
+            {
+              "archiveID": "soundie_10",
+              "file": "soundie_10.mp4",
+              "duration": 159,
+              "measuredSeconds": 159.72,
+              "inS": 0,
+              "title": "soundie 10"
+            },
+            {
+              "archiveID": "SoundieB",
+              "file": "SoundieB.mp4",
+              "duration": 189,
+              "measuredSeconds": 189.19,
+              "inS": 0,
+              "title": "SoundieB"
+            },
+            {
+              "archiveID": "SoundieL",
+              "file": "SoundieL.mp4",
+              "duration": 161,
+              "measuredSeconds": 161.16,
+              "inS": 0,
+              "title": "SoundieL"
+            },
+            {
+              "archiveID": "soundie_4",
+              "file": "soundie_4.mp4",
+              "duration": 176,
+              "measuredSeconds": 176.74,
+              "inS": 0,
+              "title": "soundie 4"
+            },
+            {
+              "archiveID": "soundie_6",
+              "file": "soundie_6.mp4",
+              "duration": 155,
+              "measuredSeconds": 155.21,
+              "inS": 0,
+              "title": "soundie 6"
+            },
+            {
+              "archiveID": "soundie_11",
+              "file": "soundie_11.mp4",
+              "duration": 156,
+              "measuredSeconds": 156.14,
+              "inS": 0,
+              "title": "soundie 11"
+            },
+            {
+              "archiveID": "soundie_9",
+              "file": "soundie_9.mp4",
+              "duration": 141,
+              "measuredSeconds": 141.65,
+              "inS": 0,
+              "title": "soundie 9"
+            },
+            {
+              "archiveID": "SoundieQ",
+              "file": "SoundieQ.mp4",
+              "duration": 157,
+              "measuredSeconds": 157.63,
+              "inS": 0,
+              "title": "SoundieQ"
+            },
+            {
+              "archiveID": "FiestaSoundi",
+              "file": "FiestaSoundi.mp4",
+              "duration": 168,
+              "measuredSeconds": 168.17,
+              "inS": 0,
+              "title": "FiestaSoundi"
+            },
+            {
+              "archiveID": "SoundieO",
+              "file": "SoundieO.mp4",
+              "duration": 162,
+              "measuredSeconds": 162.17,
+              "inS": 0,
+              "title": "SoundieO"
+            },
+            {
+              "archiveID": "SoundieE",
+              "file": "SoundieE.mp4",
+              "duration": 154,
+              "measuredSeconds": 154.63,
+              "inS": 0,
+              "title": "SoundieE"
+            },
+            {
+              "archiveID": "SoundieI",
+              "file": "SoundieI.mp4",
+              "duration": 145,
+              "measuredSeconds": 145.15,
+              "inS": 0,
+              "title": "SoundieI"
+            },
+            {
+              "archiveID": "LampOfMemory",
+              "file": "LampOfMemory.mp4",
+              "duration": 167,
+              "measuredSeconds": 167.17,
+              "inS": 0,
+              "title": "LampOfMemory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orange-soda",
+      "dial": 34,
+      "name": "Orange Soda",
+      "theme": "Kids' cartoons in the off-air cable style",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "oswald-collection",
+              "file": "01 - Poor Papa (Disney, 1928).mp4",
+              "duration": 319,
+              "measuredSeconds": 319.66,
+              "inS": 0,
+              "title": "01 - Poor Papa (Disney, 1928)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "40 - Hold 'Em Ozzie! (Winkler, 1929) (SILENT).ia.mp4",
+              "duration": 341,
+              "measuredSeconds": 341.68,
+              "inS": 0,
+              "title": "40 - Hold 'Em Ozzie! (Winkler, 1929) (SILENT)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "61 - Snappy Salesman (Lantz, 1930).mp4",
+              "duration": 354,
+              "measuredSeconds": 354.48,
+              "inS": 0,
+              "title": "61 - Snappy Salesman (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "70 - The Hash Shop (Lantz, 1930).mp4",
+              "duration": 363,
+              "measuredSeconds": 363.5,
+              "inS": 0,
+              "title": "70 - The Hash Shop (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "50 - Jungle Jingles (Winkler, 1929) (SILENT).mp4",
+              "duration": 390,
+              "measuredSeconds": 390.63,
+              "inS": 0,
+              "title": "50 - Jungle Jingles (Winkler, 1929) (SILENT)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "56 - Oil's Well (Lantz, 1929).mp4",
+              "duration": 402,
+              "measuredSeconds": 402.54,
+              "inS": 0,
+              "title": "56 - Oil's Well (Lantz, 1929)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "74 - My Pal Paul (Lantz, 1930).mp4",
+              "duration": 411,
+              "measuredSeconds": 411.47,
+              "inS": 0,
+              "title": "74 - My Pal Paul (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "64 - Chilly Con Carmen (Lantz, 1930).mp4",
+              "duration": 442,
+              "measuredSeconds": 442.54,
+              "inS": 0,
+              "title": "64 - Chilly Con Carmen (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "15 - Bright Lights (Disney, 1928).mp4",
+              "duration": 462,
+              "measuredSeconds": 462.03,
+              "inS": 0,
+              "title": "15 - Bright Lights (Disney, 1928)"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "Plane Crazy (1928) - Public Domain Mickey Mouse-3.ia.mp4",
+              "duration": 365,
+              "measuredSeconds": 365.89,
+              "inS": 0,
+              "title": "Plane Crazy (1928) - Public Domain Mickey Mouse-3"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Plowboy (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 387,
+              "measuredSeconds": 387.57,
+              "inS": 0,
+              "title": "The Plowboy (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Gallopin' Gaucho (1928) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 395,
+              "measuredSeconds": 395.67,
+              "inS": 0,
+              "title": "The Gallopin' Gaucho (1928) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Barnyard Battle (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 452,
+              "measuredSeconds": 452.02,
+              "inS": 0,
+              "title": "The Barnyard Battle (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Opry House (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 460,
+              "measuredSeconds": 460.37,
+              "inS": 0,
+              "title": "The Opry House (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "Steamboat Willie (1928) - Public Domain Mickey Mouse-6.ia.mp4",
+              "duration": 469,
+              "measuredSeconds": 469.71,
+              "inS": 0,
+              "title": "Steamboat Willie (1928) - Public Domain Mickey Mouse-6"
+            },
+            {
+              "archiveID": "SinkinInTheBathtub1930HarmanIsing",
+              "file": "Sinkin' in the Bathtub 1930 Harman & Ising.mp4",
+              "duration": 478,
+              "measuredSeconds": 478.21,
+              "inS": 0,
+              "title": "Sinkin' in the Bathtub 1930 Harman & Ising"
+            },
+            {
+              "archiveID": "TheBoozeHangsHigh1930HughHarmanRudolfIsing",
+              "file": "The Booze Hangs High 1930 Harman & Ising.mp4",
+              "duration": 367,
+              "measuredSeconds": 367.4,
+              "inS": 0,
+              "title": "The Booze Hangs High 1930 Harman & Ising"
+            },
+            {
+              "archiveID": "Fiddlesticks1930UbIwerks",
+              "file": "Fiddlesticks 1930  Ub Iwerks.mp4",
+              "duration": 371,
+              "measuredSeconds": 371.14,
+              "inS": 0,
+              "title": "Fiddlesticks 1930 Ub Iwerks"
+            },
+            {
+              "archiveID": "PuddlePranks1930UbIwerks",
+              "file": "Puddle Pranks 1930  Ub Iwerks.mp4",
+              "duration": 371,
+              "measuredSeconds": 371.9,
+              "inS": 0,
+              "title": "Puddle Pranks 1930 Ub Iwerks"
+            },
+            {
+              "archiveID": "LittleOrphanWillie1930UbIwerks",
+              "file": "Little Orphan Willie 1930 Ub Iwerks.mp4",
+              "duration": 342,
+              "measuredSeconds": 342.31,
+              "inS": 0,
+              "title": "Little Orphan Willie 1930 Ub Iwerks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "latchkey-tv",
+      "dial": 35,
+      "name": "Latchkey-TV",
+      "theme": "After-school cartoon pictures",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "oswald-collection",
+              "file": "01 - Poor Papa (Disney, 1928).mp4",
+              "duration": 319,
+              "measuredSeconds": 319.66,
+              "inS": 0,
+              "title": "01 - Poor Papa (Disney, 1928)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "40 - Hold 'Em Ozzie! (Winkler, 1929) (SILENT).ia.mp4",
+              "duration": 341,
+              "measuredSeconds": 341.68,
+              "inS": 0,
+              "title": "40 - Hold 'Em Ozzie! (Winkler, 1929) (SILENT)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "61 - Snappy Salesman (Lantz, 1930).mp4",
+              "duration": 354,
+              "measuredSeconds": 354.48,
+              "inS": 0,
+              "title": "61 - Snappy Salesman (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "70 - The Hash Shop (Lantz, 1930).mp4",
+              "duration": 363,
+              "measuredSeconds": 363.5,
+              "inS": 0,
+              "title": "70 - The Hash Shop (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "50 - Jungle Jingles (Winkler, 1929) (SILENT).mp4",
+              "duration": 390,
+              "measuredSeconds": 390.63,
+              "inS": 0,
+              "title": "50 - Jungle Jingles (Winkler, 1929) (SILENT)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "56 - Oil's Well (Lantz, 1929).mp4",
+              "duration": 402,
+              "measuredSeconds": 402.54,
+              "inS": 0,
+              "title": "56 - Oil's Well (Lantz, 1929)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "74 - My Pal Paul (Lantz, 1930).mp4",
+              "duration": 411,
+              "measuredSeconds": 411.47,
+              "inS": 0,
+              "title": "74 - My Pal Paul (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "64 - Chilly Con Carmen (Lantz, 1930).mp4",
+              "duration": 442,
+              "measuredSeconds": 442.54,
+              "inS": 0,
+              "title": "64 - Chilly Con Carmen (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "15 - Bright Lights (Disney, 1928).mp4",
+              "duration": 462,
+              "measuredSeconds": 462.03,
+              "inS": 0,
+              "title": "15 - Bright Lights (Disney, 1928)"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "Plane Crazy (1928) - Public Domain Mickey Mouse-3.ia.mp4",
+              "duration": 365,
+              "measuredSeconds": 365.89,
+              "inS": 0,
+              "title": "Plane Crazy (1928) - Public Domain Mickey Mouse-3"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Plowboy (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 387,
+              "measuredSeconds": 387.57,
+              "inS": 0,
+              "title": "The Plowboy (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Gallopin' Gaucho (1928) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 395,
+              "measuredSeconds": 395.67,
+              "inS": 0,
+              "title": "The Gallopin' Gaucho (1928) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Barnyard Battle (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 452,
+              "measuredSeconds": 452.02,
+              "inS": 0,
+              "title": "The Barnyard Battle (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Opry House (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 460,
+              "measuredSeconds": 460.37,
+              "inS": 0,
+              "title": "The Opry House (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "Steamboat Willie (1928) - Public Domain Mickey Mouse-6.ia.mp4",
+              "duration": 469,
+              "measuredSeconds": 469.71,
+              "inS": 0,
+              "title": "Steamboat Willie (1928) - Public Domain Mickey Mouse-6"
+            },
+            {
+              "archiveID": "SinkinInTheBathtub1930HarmanIsing",
+              "file": "Sinkin' in the Bathtub 1930 Harman & Ising.mp4",
+              "duration": 478,
+              "measuredSeconds": 478.21,
+              "inS": 0,
+              "title": "Sinkin' in the Bathtub 1930 Harman & Ising"
+            },
+            {
+              "archiveID": "TheBoozeHangsHigh1930HughHarmanRudolfIsing",
+              "file": "The Booze Hangs High 1930 Harman & Ising.mp4",
+              "duration": 367,
+              "measuredSeconds": 367.4,
+              "inS": 0,
+              "title": "The Booze Hangs High 1930 Harman & Ising"
+            },
+            {
+              "archiveID": "Fiddlesticks1930UbIwerks",
+              "file": "Fiddlesticks 1930  Ub Iwerks.mp4",
+              "duration": 371,
+              "measuredSeconds": 371.14,
+              "inS": 0,
+              "title": "Fiddlesticks 1930 Ub Iwerks"
+            },
+            {
+              "archiveID": "PuddlePranks1930UbIwerks",
+              "file": "Puddle Pranks 1930  Ub Iwerks.mp4",
+              "duration": 371,
+              "measuredSeconds": 371.9,
+              "inS": 0,
+              "title": "Puddle Pranks 1930 Ub Iwerks"
+            },
+            {
+              "archiveID": "LittleOrphanWillie1930UbIwerks",
+              "file": "Little Orphan Willie 1930 Ub Iwerks.mp4",
+              "duration": 342,
+              "measuredSeconds": 342.31,
+              "inS": 0,
+              "title": "Little Orphan Willie 1930 Ub Iwerks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kersplat",
+      "dial": 36,
+      "name": "Kersplat",
+      "theme": "Kids' games, playgrounds, and obstacle courses",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "000527_202005",
+              "file": "000527.mp4",
+              "duration": 710,
+              "measuredSeconds": 710.75,
+              "inS": 0,
+              "title": "000527"
+            },
+            {
+              "archiveID": "0028_Chance_to_Play_A_04_29_26_00",
+              "file": "0028_Chance_to_Play_A_04_29_26_00-0001.mp4",
+              "duration": 1134,
+              "measuredSeconds": 1134.21,
+              "inS": 0,
+              "title": "0028 Chance to Play A 04 29 26 00-0001"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "final-frontier",
+      "dial": 50,
+      "name": "Final Frontier",
+      "theme": "Space flight and the sky above",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "Apollo1116mmOnboardFilm",
+              "file": "apollo11_6_1.mp4",
+              "duration": 5456,
+              "measuredSeconds": 5456.49,
+              "inS": 0,
+              "title": "apollo11 6 1"
+            },
+            {
+              "archiveID": "human-spaceflight-the-kennedy-legacy-biSdeqwcGMk",
+              "file": "human-spaceflight-the-kennedy-legacy-biSdeqwcGMk.mp4",
+              "duration": 218,
+              "measuredSeconds": 218.35,
+              "inS": 0,
+              "title": "human-spaceflight-the-kennedy-legacy-biSdeqwcGMk"
+            },
+            {
+              "archiveID": "399338main_whatsupnov20091104-320",
+              "file": "399338main_whatsupnov20091104-320.ia.mp4",
+              "duration": 221,
+              "measuredSeconds": 221.95,
+              "inS": 0,
+              "title": "399338main whatsupnov20091104-320"
+            },
+            {
+              "archiveID": "479995main_ksc_090310_flyout_rollout_pod",
+              "file": "479995main_ksc_090310_flyout_rollout_pod.ia.mp4",
+              "duration": 259,
+              "measuredSeconds": 259.16,
+              "inS": 0,
+              "title": "479995main ksc 090310 flyout rollout pod"
+            },
+            {
+              "archiveID": "496086main_TWAN1105",
+              "file": "496086main_TWAN1105.mp4",
+              "duration": 489,
+              "measuredSeconds": 489.13,
+              "inS": 0,
+              "title": "496086main TWAN1105"
+            },
+            {
+              "archiveID": "3-3-19_DM1_Welcome_Ceremony_763616.mp4",
+              "file": "3-3-19_DM1_Welcome_Ceremony_763616.ia.mp4",
+              "duration": 1158,
+              "measuredSeconds": 1158.25,
+              "inS": 0,
+              "title": "3-3-19 DM1 Welcome Ceremony 763616"
+            },
+            {
+              "archiveID": "AVC-2008-120-1",
+              "file": "AVC-2008-120-1.mp4",
+              "duration": 301,
+              "measuredSeconds": 301.77,
+              "inS": 0,
+              "title": "AVC-2008-120-1"
+            },
+            {
+              "archiveID": "AirfieldSafetyStudiesAtNasaAmesResearchCenter",
+              "file": "NASAAmes-Simlabs-720p.mp4",
+              "duration": 394,
+              "measuredSeconds": 394.28,
+              "inS": 0,
+              "title": "NASAAmes-Simlabs-720p"
+            },
+            {
+              "archiveID": "Axiom4DockingandHatchOpeningPt1_2201063.mp4",
+              "file": "Axiom4DockingandHatchOpeningPt1_2201063.ia.mp4",
+              "duration": 7200,
+              "measuredSeconds": 7200.04,
+              "inS": 0,
+              "title": "Axiom4DockingandHatchOpeningPt1 2201063"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rocket-punch",
+      "dial": 51,
+      "name": "Rocket Punch",
+      "theme": "Robot and rocket-ship pictures, standing in for mecha that is not free to air",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "ThePhantomCreeps",
+              "file": "ThePhantomCreeps.mp4",
+              "duration": 4700,
+              "measuredSeconds": 4700.13,
+              "inS": 0,
+              "title": "ThePhantomCreeps"
+            },
+            {
+              "archiveID": "Radar_Men__from_the_Moon",
+              "file": "Radar_Men_From_The_Moon.mp4",
+              "duration": 1203,
+              "measuredSeconds": 1203.76,
+              "inS": 0,
+              "title": "Radar Men From The Moon"
+            },
+            {
+              "archiveID": "Radar_Men__from_the_Moon",
+              "file": "Radar_Men_From_The_Moon9.mp4",
+              "duration": 737,
+              "measuredSeconds": 737.2,
+              "inS": 0,
+              "title": "Radar Men From The Moon9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ovatv",
+      "dial": 52,
+      "name": "OVATV",
+      "theme": "Animated features and shorts, standing in for rental-shelf anime that is not free to air",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "oswald-collection",
+              "file": "15 - Bright Lights (Disney, 1928).mp4",
+              "duration": 462,
+              "measuredSeconds": 462.03,
+              "inS": 0,
+              "title": "15 - Bright Lights (Disney, 1928)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "64 - Chilly Con Carmen (Lantz, 1930).mp4",
+              "duration": 442,
+              "measuredSeconds": 442.54,
+              "inS": 0,
+              "title": "64 - Chilly Con Carmen (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "74 - My Pal Paul (Lantz, 1930).mp4",
+              "duration": 411,
+              "measuredSeconds": 411.47,
+              "inS": 0,
+              "title": "74 - My Pal Paul (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "56 - Oil's Well (Lantz, 1929).mp4",
+              "duration": 402,
+              "measuredSeconds": 402.54,
+              "inS": 0,
+              "title": "56 - Oil's Well (Lantz, 1929)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "50 - Jungle Jingles (Winkler, 1929) (SILENT).mp4",
+              "duration": 390,
+              "measuredSeconds": 390.63,
+              "inS": 0,
+              "title": "50 - Jungle Jingles (Winkler, 1929) (SILENT)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "01 - Poor Papa (Disney, 1928).mp4",
+              "duration": 319,
+              "measuredSeconds": 319.66,
+              "inS": 0,
+              "title": "01 - Poor Papa (Disney, 1928)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "40 - Hold 'Em Ozzie! (Winkler, 1929) (SILENT).ia.mp4",
+              "duration": 341,
+              "measuredSeconds": 341.68,
+              "inS": 0,
+              "title": "40 - Hold 'Em Ozzie! (Winkler, 1929) (SILENT)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "61 - Snappy Salesman (Lantz, 1930).mp4",
+              "duration": 354,
+              "measuredSeconds": 354.48,
+              "inS": 0,
+              "title": "61 - Snappy Salesman (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "70 - The Hash Shop (Lantz, 1930).mp4",
+              "duration": 363,
+              "measuredSeconds": 363.5,
+              "inS": 0,
+              "title": "70 - The Hash Shop (Lantz, 1930)"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "Plane Crazy (1928) - Public Domain Mickey Mouse-3.ia.mp4",
+              "duration": 365,
+              "measuredSeconds": 365.89,
+              "inS": 0,
+              "title": "Plane Crazy (1928) - Public Domain Mickey Mouse-3"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Plowboy (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 387,
+              "measuredSeconds": 387.57,
+              "inS": 0,
+              "title": "The Plowboy (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Gallopin' Gaucho (1928) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 395,
+              "measuredSeconds": 395.67,
+              "inS": 0,
+              "title": "The Gallopin' Gaucho (1928) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Barnyard Battle (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 452,
+              "measuredSeconds": 452.02,
+              "inS": 0,
+              "title": "The Barnyard Battle (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Opry House (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 460,
+              "measuredSeconds": 460.37,
+              "inS": 0,
+              "title": "The Opry House (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "Steamboat Willie (1928) - Public Domain Mickey Mouse-6.ia.mp4",
+              "duration": 469,
+              "measuredSeconds": 469.71,
+              "inS": 0,
+              "title": "Steamboat Willie (1928) - Public Domain Mickey Mouse-6"
+            },
+            {
+              "archiveID": "SinkinInTheBathtub1930HarmanIsing",
+              "file": "Sinkin' in the Bathtub 1930 Harman & Ising.mp4",
+              "duration": 478,
+              "measuredSeconds": 478.21,
+              "inS": 0,
+              "title": "Sinkin' in the Bathtub 1930 Harman & Ising"
+            },
+            {
+              "archiveID": "TheBoozeHangsHigh1930HughHarmanRudolfIsing",
+              "file": "The Booze Hangs High 1930 Harman & Ising.mp4",
+              "duration": 367,
+              "measuredSeconds": 367.4,
+              "inS": 0,
+              "title": "The Booze Hangs High 1930 Harman & Ising"
+            },
+            {
+              "archiveID": "Fiddlesticks1930UbIwerks",
+              "file": "Fiddlesticks 1930  Ub Iwerks.mp4",
+              "duration": 371,
+              "measuredSeconds": 371.14,
+              "inS": 0,
+              "title": "Fiddlesticks 1930 Ub Iwerks"
+            },
+            {
+              "archiveID": "PuddlePranks1930UbIwerks",
+              "file": "Puddle Pranks 1930  Ub Iwerks.mp4",
+              "duration": 371,
+              "measuredSeconds": 371.9,
+              "inS": 0,
+              "title": "Puddle Pranks 1930 Ub Iwerks"
+            },
+            {
+              "archiveID": "LittleOrphanWillie1930UbIwerks",
+              "file": "Little Orphan Willie 1930 Ub Iwerks.mp4",
+              "duration": 342,
+              "measuredSeconds": 342.31,
+              "inS": 0,
+              "title": "Little Orphan Willie 1930 Ub Iwerks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toonertia",
+      "dial": 53,
+      "name": "Toonertia",
+      "theme": "Action-cartoon pictures, standing in for later action-anime blocks that are not free to air",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "oswald-collection",
+              "file": "01 - Poor Papa (Disney, 1928).mp4",
+              "duration": 319,
+              "measuredSeconds": 319.66,
+              "inS": 0,
+              "title": "01 - Poor Papa (Disney, 1928)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "40 - Hold 'Em Ozzie! (Winkler, 1929) (SILENT).ia.mp4",
+              "duration": 341,
+              "measuredSeconds": 341.68,
+              "inS": 0,
+              "title": "40 - Hold 'Em Ozzie! (Winkler, 1929) (SILENT)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "61 - Snappy Salesman (Lantz, 1930).mp4",
+              "duration": 354,
+              "measuredSeconds": 354.48,
+              "inS": 0,
+              "title": "61 - Snappy Salesman (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "70 - The Hash Shop (Lantz, 1930).mp4",
+              "duration": 363,
+              "measuredSeconds": 363.5,
+              "inS": 0,
+              "title": "70 - The Hash Shop (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "50 - Jungle Jingles (Winkler, 1929) (SILENT).mp4",
+              "duration": 390,
+              "measuredSeconds": 390.63,
+              "inS": 0,
+              "title": "50 - Jungle Jingles (Winkler, 1929) (SILENT)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "56 - Oil's Well (Lantz, 1929).mp4",
+              "duration": 402,
+              "measuredSeconds": 402.54,
+              "inS": 0,
+              "title": "56 - Oil's Well (Lantz, 1929)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "74 - My Pal Paul (Lantz, 1930).mp4",
+              "duration": 411,
+              "measuredSeconds": 411.47,
+              "inS": 0,
+              "title": "74 - My Pal Paul (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "64 - Chilly Con Carmen (Lantz, 1930).mp4",
+              "duration": 442,
+              "measuredSeconds": 442.54,
+              "inS": 0,
+              "title": "64 - Chilly Con Carmen (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "15 - Bright Lights (Disney, 1928).mp4",
+              "duration": 462,
+              "measuredSeconds": 462.03,
+              "inS": 0,
+              "title": "15 - Bright Lights (Disney, 1928)"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "Plane Crazy (1928) - Public Domain Mickey Mouse-3.ia.mp4",
+              "duration": 365,
+              "measuredSeconds": 365.89,
+              "inS": 0,
+              "title": "Plane Crazy (1928) - Public Domain Mickey Mouse-3"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Plowboy (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 387,
+              "measuredSeconds": 387.57,
+              "inS": 0,
+              "title": "The Plowboy (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Gallopin' Gaucho (1928) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 395,
+              "measuredSeconds": 395.67,
+              "inS": 0,
+              "title": "The Gallopin' Gaucho (1928) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Barnyard Battle (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 452,
+              "measuredSeconds": 452.02,
+              "inS": 0,
+              "title": "The Barnyard Battle (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Opry House (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 460,
+              "measuredSeconds": 460.37,
+              "inS": 0,
+              "title": "The Opry House (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "Steamboat Willie (1928) - Public Domain Mickey Mouse-6.ia.mp4",
+              "duration": 469,
+              "measuredSeconds": 469.71,
+              "inS": 0,
+              "title": "Steamboat Willie (1928) - Public Domain Mickey Mouse-6"
+            },
+            {
+              "archiveID": "SinkinInTheBathtub1930HarmanIsing",
+              "file": "Sinkin' in the Bathtub 1930 Harman & Ising.mp4",
+              "duration": 478,
+              "measuredSeconds": 478.21,
+              "inS": 0,
+              "title": "Sinkin' in the Bathtub 1930 Harman & Ising"
+            },
+            {
+              "archiveID": "TheBoozeHangsHigh1930HughHarmanRudolfIsing",
+              "file": "The Booze Hangs High 1930 Harman & Ising.mp4",
+              "duration": 367,
+              "measuredSeconds": 367.4,
+              "inS": 0,
+              "title": "The Booze Hangs High 1930 Harman & Ising"
+            },
+            {
+              "archiveID": "Fiddlesticks1930UbIwerks",
+              "file": "Fiddlesticks 1930  Ub Iwerks.mp4",
+              "duration": 371,
+              "measuredSeconds": 371.14,
+              "inS": 0,
+              "title": "Fiddlesticks 1930 Ub Iwerks"
+            },
+            {
+              "archiveID": "PuddlePranks1930UbIwerks",
+              "file": "Puddle Pranks 1930  Ub Iwerks.mp4",
+              "duration": 371,
+              "measuredSeconds": 371.9,
+              "inS": 0,
+              "title": "Puddle Pranks 1930 Ub Iwerks"
+            },
+            {
+              "archiveID": "LittleOrphanWillie1930UbIwerks",
+              "file": "Little Orphan Willie 1930 Ub Iwerks.mp4",
+              "duration": 342,
+              "measuredSeconds": 342.31,
+              "inS": 0,
+              "title": "Little Orphan Willie 1930 Ub Iwerks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-nite-swimclub",
+      "dial": 54,
+      "name": "Late Nite Swimclub",
+      "theme": "Late-night weird cartoons for adults",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "private-snafu-1080p",
+              "file": "The Goldbrick.mp4",
+              "duration": 319,
+              "measuredSeconds": 319.34,
+              "inS": 0,
+              "title": "The Goldbrick"
+            },
+            {
+              "archiveID": "private-snafu-1080p",
+              "file": "Censored.mp4",
+              "duration": 275,
+              "measuredSeconds": 275.31,
+              "inS": 0,
+              "title": "Censored"
+            },
+            {
+              "archiveID": "private-snafu-1080p",
+              "file": "The Home Front.mp4",
+              "duration": 261,
+              "measuredSeconds": 261.61,
+              "inS": 0,
+              "title": "The Home Front"
+            },
+            {
+              "archiveID": "private-snafu-1080p",
+              "file": "Gripes.mp4",
+              "duration": 252,
+              "measuredSeconds": 252.59,
+              "inS": 0,
+              "title": "Gripes"
+            },
+            {
+              "archiveID": "private-snafu-1080p",
+              "file": "Spies.mp4",
+              "duration": 216,
+              "measuredSeconds": 216.23,
+              "inS": 0,
+              "title": "Spies"
+            },
+            {
+              "archiveID": "private-snafu-1080p",
+              "file": "Coming!! Snafu.mp4",
+              "duration": 179,
+              "measuredSeconds": 179.68,
+              "inS": 0,
+              "title": "Coming!! Snafu"
+            },
+            {
+              "archiveID": "private-snafu-presents-seaman-tarfu-in-the-navy-d.-d.-teoli-jr.-a.-c.",
+              "file": "Private Snafu Presents Seaman Tarfu in the Navy  D.D.Teoli Jr. A.C..ia.mp4",
+              "duration": 314,
+              "measuredSeconds": 314.5,
+              "inS": 0,
+              "title": "Private Snafu Presents Seaman Tarfu in the Navy D D Teoli Jr A C"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warp-zone",
+      "dial": 55,
+      "name": "Warp Zone",
+      "theme": "Video games on television",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "Computer1985_6",
+              "file": "Computer1985_6.mp4",
+              "duration": 1768,
+              "measuredSeconds": 1768.79,
+              "inS": 0,
+              "title": "Computer1985 6"
+            },
+            {
+              "archiveID": "videogames_2",
+              "file": "videogames_2.mp4",
+              "duration": 1723,
+              "measuredSeconds": 1723.24,
+              "inS": 0,
+              "title": "videogames 2"
+            },
+            {
+              "archiveID": "Gaming1999",
+              "file": "Gaming1999.mp4",
+              "duration": 1584,
+              "measuredSeconds": 1584.12,
+              "inS": 0,
+              "title": "Gaming1999"
+            },
+            {
+              "archiveID": "CC1308_greatest_games",
+              "file": "CC1308_greatest_games.mp4",
+              "duration": 1727,
+              "measuredSeconds": 1727.42,
+              "inS": 0,
+              "title": "CC1308 greatest games"
+            },
+            {
+              "archiveID": "CC1542ONLINEGAMES",
+              "file": "CC1542ONLINEGAMES.mp4",
+              "duration": 1696,
+              "measuredSeconds": 1696.3,
+              "inS": 0,
+              "title": "CC1542ONLINEGAMES"
+            },
+            {
+              "archiveID": "CC1415_greatest_games",
+              "file": "CC1415_greatest_games.mp4",
+              "duration": 1603,
+              "measuredSeconds": 1603.63,
+              "inS": 0,
+              "title": "CC1415 greatest games"
             }
           ]
         }
@@ -163,7 +2610,6 @@
       "dial": 95,
       "name": "Homeroom",
       "theme": "Classroom guidance films from the 1950s onward",
-      "block": { "lengthSeconds": 1200, "cardSeconds": 5 },
       "versions": [
         {
           "effectiveAt": "2026-01-01T00:00:00Z",
@@ -193,6 +2639,185 @@
               "measuredSeconds": 460.48,
               "inS": 0,
               "title": "Food Doesn't Fly"
+            },
+            {
+              "archiveID": "Cheating1952",
+              "file": "Cheating1952.mp4",
+              "duration": 697,
+              "measuredSeconds": 697.96,
+              "inS": 0,
+              "title": "Cheating1952"
+            },
+            {
+              "archiveID": "DatingDo1949",
+              "file": "DatingDo1949.mp4",
+              "duration": 745,
+              "measuredSeconds": 745.41,
+              "inS": 0,
+              "title": "DatingDo1949"
+            },
+            {
+              "archiveID": "SocialSe1953",
+              "file": "SocialSe1953.mp4",
+              "duration": 1379,
+              "measuredSeconds": 1379.98,
+              "inS": 0,
+              "title": "SocialSe1953"
+            },
+            {
+              "archiveID": "0191_Dating_Dos_and_Donts_E00191_10_26_50_00",
+              "file": "0191_Dating_Dos_and_Donts_E00191_10_26_50_00.mp4",
+              "duration": 751,
+              "measuredSeconds": 751.02,
+              "inS": 0,
+              "title": "0191 Dating Dos and Donts E00191 10 26 50 00"
+            },
+            {
+              "archiveID": "0241_Office_Etiquette_E00923_12_00_57_00",
+              "file": "0241_Office_Etiquette_E00923_12_00_57_00.mp4",
+              "duration": 801,
+              "measuredSeconds": 801.01,
+              "inS": 0,
+              "title": "0241 Office Etiquette E00923 12 00 57 00"
+            },
+            {
+              "archiveID": "0038_Johnny_Learns_His_Manners_14_30_18_00",
+              "file": "0038_Johnny_Learns_His_Manners_14_30_18_00.mp4",
+              "duration": 1103,
+              "measuredSeconds": 1103.15,
+              "inS": 0,
+              "title": "0038 Johnny Learns His Manners 14 30 18 00"
+            },
+            {
+              "archiveID": "TableMan1947",
+              "file": "TableMan1947.mp4",
+              "duration": 607,
+              "measuredSeconds": 607.67,
+              "inS": 0,
+              "title": "TableMan1947"
+            },
+            {
+              "archiveID": "0830_Telephone_Courtesy_14_36_57_00",
+              "file": "0830_Telephone_Courtesy_14_36_57_00.mp4",
+              "duration": 1450,
+              "measuredSeconds": 1450.03,
+              "inS": 0,
+              "title": "0830 Telephone Courtesy 14 36 57 00"
+            }
+          ]
+        }
+      ],
+      "block": {
+        "lengthSeconds": 1200,
+        "cardSeconds": 5
+      }
+    },
+    {
+      "id": "mandatory-viewing",
+      "dial": 96,
+      "name": "Mandatory Viewing",
+      "theme": "Corporate and workplace training films",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "safety_in_offices",
+              "file": "safety_in_offices.mp4",
+              "duration": 585,
+              "measuredSeconds": 585.79,
+              "inS": 0,
+              "title": "safety in offices"
+            },
+            {
+              "archiveID": "safety_harm_hides",
+              "file": "safety_harm_hides.mp4",
+              "duration": 965,
+              "measuredSeconds": 965.98,
+              "inS": 0,
+              "title": "safety harm hides"
+            },
+            {
+              "archiveID": "your_safety_first",
+              "file": "your_safety_first.mp4",
+              "duration": 758,
+              "measuredSeconds": 758.76,
+              "inS": 0,
+              "title": "your safety first"
+            },
+            {
+              "archiveID": "098669",
+              "file": "098669.mp4",
+              "duration": 2449,
+              "measuredSeconds": 2449.88,
+              "inS": 0,
+              "title": "098669"
+            },
+            {
+              "archiveID": "098443",
+              "file": "098443.mp4",
+              "duration": 1020,
+              "measuredSeconds": 1020.06,
+              "inS": 0,
+              "title": "098443"
+            },
+            {
+              "archiveID": "safety_through_seat_belts",
+              "file": "safety_through_seat_belts.mp4",
+              "duration": 774,
+              "measuredSeconds": 774.48,
+              "inS": 0,
+              "title": "safety through seat belts"
+            },
+            {
+              "archiveID": "safety_in_danger",
+              "file": "safety_in_danger.mp4",
+              "duration": 885,
+              "measuredSeconds": 885.96,
+              "inS": 0,
+              "title": "safety in danger"
+            },
+            {
+              "archiveID": "202208_Everywhere_All_the_Time",
+              "file": "202208_Everywhere_All_the_Time_master.intros.mp4",
+              "duration": 762,
+              "measuredSeconds": 762.0,
+              "inS": 0,
+              "title": "202208 Everywhere All the Time master intros"
+            },
+            {
+              "archiveID": "0872_Safety_Belt_for_Susie_05_45_39_00",
+              "file": "0872_Safety_Belt_for_Susie_05_45_39_00_3mb.mp4",
+              "duration": 652,
+              "measuredSeconds": 652.03,
+              "inS": 0,
+              "title": "0872 Safety Belt for Susie 05 45 39 00 3mb"
+            },
+            {
+              "archiveID": "0978IndustrialWorker",
+              "file": "0978_Industrial_Worker.mp4",
+              "duration": 932,
+              "measuredSeconds": 932.91,
+              "inS": 0,
+              "title": "0978 Industrial Worker"
+            },
+            {
+              "archiveID": "1005_Safety_Patrol_1955_10_15_41_00",
+              "file": "1005_Safety_Patrol_1955_10_15_41_00_3mb.mp4",
+              "duration": 590,
+              "measuredSeconds": 590.99,
+              "inS": 0,
+              "title": "1005 Safety Patrol 1955 10 15 41 00 3mb"
+            },
+            {
+              "archiveID": "0236_Safety_Patrol_1937_M00392_07_31_39_00",
+              "file": "0236_Safety_Patrol_1937_M00392_07_31_39_00.mp4",
+              "duration": 569,
+              "measuredSeconds": 569.05,
+              "inS": 0,
+              "title": "0236 Safety Patrol 1937 M00392 07 31 39 00"
             }
           ]
         }
@@ -202,7 +2827,7 @@
       "id": "fallout-shelter",
       "dial": 97,
       "name": "Fallout Shelter",
-      "theme": "Civil-defense instruction from the Cold War",
+      "theme": "Civil-defense and Cold War instruction",
       "versions": [
         {
           "effectiveAt": "2024-01-01T00:00:00Z",
@@ -232,6 +2857,86 @@
               "measuredSeconds": 525.73,
               "inS": 0,
               "title": "Survival Under Atomic Attack"
+            },
+            {
+              "archiveID": "a-bomb_blast_effects",
+              "file": "a-bomb_blast_effects.mp4",
+              "duration": 498,
+              "measuredSeconds": 498.55,
+              "inS": 0,
+              "title": "a-bomb blast effects"
+            },
+            {
+              "archiveID": "AboutFal1955",
+              "file": "AboutFal1955.mp4",
+              "duration": 500,
+              "measuredSeconds": 500.53,
+              "inS": 0,
+              "title": "AboutFal1955"
+            },
+            {
+              "archiveID": "0315_Self-Preservation_in_an_Atomic_Bomb_Attack_16_20_36_05",
+              "file": "0315_Self-Preservation_in_an_Atomic_Bomb_Attack_16_20_36_05.mp4",
+              "duration": 1066,
+              "measuredSeconds": 1066.35,
+              "inS": 0,
+              "title": "0315 Self-Preservation in an Atomic Bomb Attack 16 20 36 05"
+            },
+            {
+              "archiveID": "preserve",
+              "file": "preserve.mp4",
+              "duration": 1061,
+              "measuredSeconds": 1061.39,
+              "inS": 0,
+              "title": "preserve"
+            },
+            {
+              "archiveID": "0782_Magic_of_the_Atom_The_The_Atomic_Zoo_21_47_28_00",
+              "file": "0782_Magic_of_the_Atom_The_The_Atomic_Zoo_21_47_28_00.mp4",
+              "duration": 756,
+              "measuredSeconds": 756.08,
+              "inS": 0,
+              "title": "0782 Magic of the Atom The The Atomic Zoo 21 47 28 00"
+            },
+            {
+              "archiveID": "AtomicPo1958_2",
+              "file": "AtomicPo1958_2.mp4",
+              "duration": 854,
+              "measuredSeconds": 854.99,
+              "inS": 0,
+              "title": "AtomicPo1958 2"
+            },
+            {
+              "archiveID": "203184_The_Effects_of_Atomic_Bomb_Explosions",
+              "file": "203184_The_Effects_of_Atomic_Bomb_Explosions_master.intros.mp4",
+              "duration": 839,
+              "measuredSeconds": 839.08,
+              "inS": 0,
+              "title": "203184 The Effects of Atomic Bomb Explosions master intros"
+            },
+            {
+              "archiveID": "AtomicPo1958",
+              "file": "AtomicPo1958.mp4",
+              "duration": 885,
+              "measuredSeconds": 885.19,
+              "inS": 0,
+              "title": "AtomicPo1958"
+            },
+            {
+              "archiveID": "radiation_safety_1",
+              "file": "radiation_safety_1.mp4",
+              "duration": 708,
+              "measuredSeconds": 708.71,
+              "inS": 0,
+              "title": "radiation safety 1"
+            },
+            {
+              "archiveID": "202522_Walt_Builds_a_Family_Fallout_Shelter",
+              "file": "202522_Walt_Builds_a_Family_Fallout_Shelter_master.intros.mp4",
+              "duration": 974,
+              "measuredSeconds": 974.5,
+              "inS": 0,
+              "title": "202522 Walt Builds a Family Fallout Shelter master intros"
             }
           ]
         },
@@ -263,6 +2968,879 @@
               "measuredSeconds": 525.73,
               "inS": 0,
               "title": "Survival Under Atomic Attack"
+            },
+            {
+              "archiveID": "a-bomb_blast_effects",
+              "file": "a-bomb_blast_effects.mp4",
+              "duration": 498,
+              "measuredSeconds": 498.55,
+              "inS": 0,
+              "title": "a-bomb blast effects"
+            },
+            {
+              "archiveID": "AboutFal1955",
+              "file": "AboutFal1955.mp4",
+              "duration": 500,
+              "measuredSeconds": 500.53,
+              "inS": 0,
+              "title": "AboutFal1955"
+            },
+            {
+              "archiveID": "0315_Self-Preservation_in_an_Atomic_Bomb_Attack_16_20_36_05",
+              "file": "0315_Self-Preservation_in_an_Atomic_Bomb_Attack_16_20_36_05.mp4",
+              "duration": 1066,
+              "measuredSeconds": 1066.35,
+              "inS": 0,
+              "title": "0315 Self-Preservation in an Atomic Bomb Attack 16 20 36 05"
+            },
+            {
+              "archiveID": "preserve",
+              "file": "preserve.mp4",
+              "duration": 1061,
+              "measuredSeconds": 1061.39,
+              "inS": 0,
+              "title": "preserve"
+            },
+            {
+              "archiveID": "0782_Magic_of_the_Atom_The_The_Atomic_Zoo_21_47_28_00",
+              "file": "0782_Magic_of_the_Atom_The_The_Atomic_Zoo_21_47_28_00.mp4",
+              "duration": 756,
+              "measuredSeconds": 756.08,
+              "inS": 0,
+              "title": "0782 Magic of the Atom The The Atomic Zoo 21 47 28 00"
+            },
+            {
+              "archiveID": "AtomicPo1958_2",
+              "file": "AtomicPo1958_2.mp4",
+              "duration": 854,
+              "measuredSeconds": 854.99,
+              "inS": 0,
+              "title": "AtomicPo1958 2"
+            },
+            {
+              "archiveID": "203184_The_Effects_of_Atomic_Bomb_Explosions",
+              "file": "203184_The_Effects_of_Atomic_Bomb_Explosions_master.intros.mp4",
+              "duration": 839,
+              "measuredSeconds": 839.08,
+              "inS": 0,
+              "title": "203184 The Effects of Atomic Bomb Explosions master intros"
+            },
+            {
+              "archiveID": "AtomicPo1958",
+              "file": "AtomicPo1958.mp4",
+              "duration": 885,
+              "measuredSeconds": 885.19,
+              "inS": 0,
+              "title": "AtomicPo1958"
+            },
+            {
+              "archiveID": "radiation_safety_1",
+              "file": "radiation_safety_1.mp4",
+              "duration": 708,
+              "measuredSeconds": 708.71,
+              "inS": 0,
+              "title": "radiation safety 1"
+            },
+            {
+              "archiveID": "202522_Walt_Builds_a_Family_Fallout_Shelter",
+              "file": "202522_Walt_Builds_a_Family_Fallout_Shelter_master.intros.mp4",
+              "duration": 974,
+              "measuredSeconds": 974.5,
+              "inS": 0,
+              "title": "202522 Walt Builds a Family Fallout Shelter master intros"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dusty-trails",
+      "dial": 100,
+      "name": "Dusty Trails",
+      "theme": "Western films",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "RidersofDestiny_",
+              "file": "RidersofDestiny.mp4",
+              "duration": 3165,
+              "measuredSeconds": 3165.58,
+              "inS": 0,
+              "title": "RidersofDestiny"
+            },
+            {
+              "archiveID": "ParadiseCanyon",
+              "file": "ParadiseCanyon.mp4",
+              "duration": 3187,
+              "measuredSeconds": 3187.32,
+              "inS": 0,
+              "title": "ParadiseCanyon"
+            },
+            {
+              "archiveID": "TheManFromUtah",
+              "file": "TheManFromUtah.mp4",
+              "duration": 3089,
+              "measuredSeconds": 3089.55,
+              "inS": 0,
+              "title": "TheManFromUtah"
+            },
+            {
+              "archiveID": "SagebrushTrail",
+              "file": "SagebrushTrail.mp4",
+              "duration": 3208,
+              "measuredSeconds": 3208.05,
+              "inS": 0,
+              "title": "SagebrushTrail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gumshoe",
+      "dial": 101,
+      "name": "Gumshoe",
+      "theme": "Crime, noir, and detective films",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "Detour",
+              "file": "Detour.mp4",
+              "duration": 4058,
+              "measuredSeconds": 4058.32,
+              "inS": 0,
+              "title": "Detour"
+            },
+            {
+              "archiveID": "Quicksand_clear",
+              "file": "Quicksand.mp4",
+              "duration": 4742,
+              "measuredSeconds": 4742.44,
+              "inS": 0,
+              "title": "Quicksand"
+            },
+            {
+              "archiveID": "Please_Murder_Me_movie",
+              "file": "Please_Murder_Me_x264.mp4",
+              "duration": 4482,
+              "measuredSeconds": 4482.58,
+              "inS": 0,
+              "title": "Please Murder Me x264"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "it-came-from",
+      "dial": 200,
+      "name": "It Came From",
+      "theme": "Drive-in science fiction and monster pictures",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "TeenagersFromOuterSpace",
+              "file": "TeenagersFromOuterSpace.mp4",
+              "duration": 5128,
+              "measuredSeconds": 5128.96,
+              "inS": 0,
+              "title": "TeenagersFromOuterSpace"
+            },
+            {
+              "archiveID": "lost_world",
+              "file": "lost_world.mp4",
+              "duration": 4085,
+              "measuredSeconds": 4085.33,
+              "inS": 0,
+              "title": "lost world"
+            },
+            {
+              "archiveID": "plan-9-from-outer-space",
+              "file": "plan-9-from-outer-space.mp4",
+              "duration": 4700,
+              "measuredSeconds": 4700.16,
+              "inS": 0,
+              "title": "plan-9-from-outer-space"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-dread",
+      "dial": 201,
+      "name": "Daily Dread",
+      "theme": "Straight horror films",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "CarnivalofSouls",
+              "file": "CarnivalOfSouls.mp4",
+              "duration": 4979,
+              "measuredSeconds": 4979.58,
+              "inS": 0,
+              "title": "CarnivalOfSouls"
+            },
+            {
+              "archiveID": "night-of-the-living-dead-1968-720p",
+              "file": "Night of the Living Dead (1968) 720p.ia.mp4",
+              "duration": 5755,
+              "measuredSeconds": 5755.55,
+              "inS": 0,
+              "title": "Night of the Living Dead (1968) 720p"
+            },
+            {
+              "archiveID": "nosferatu.-1922",
+              "file": "Nosferatu.1922.ia.mp4",
+              "duration": 5224,
+              "measuredSeconds": 5224.0,
+              "inS": 0,
+              "title": "Nosferatu 1922"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graveyard-shift",
+      "dial": 202,
+      "name": "Graveyard Shift",
+      "theme": "Late-night horror features, standing in for hosted horror shows that are not free to air",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "The_House_On_Haunted_Hill",
+              "file": "The_House_On_Haunted_Hill.mp4",
+              "duration": 4483,
+              "measuredSeconds": 4483.15,
+              "inS": 0,
+              "title": "The House On Haunted Hill"
+            },
+            {
+              "archiveID": "WhiteZombie",
+              "file": "White_Zombie.mp4",
+              "duration": 4006,
+              "measuredSeconds": 4006.46,
+              "inS": 0,
+              "title": "White Zombie"
+            },
+            {
+              "archiveID": "night-of-the-living-dead-1968-720p",
+              "file": "Night of the Living Dead (1968) 720p.ia.mp4",
+              "duration": 5755,
+              "measuredSeconds": 5755.55,
+              "inS": 0,
+              "title": "Night of the Living Dead (1968) 720p"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ray-gun",
+      "dial": 203,
+      "name": "Ray Gun",
+      "theme": "Black-and-white science-fiction serials",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "planet_outlaws",
+              "file": "PLANET_OUTLAWS.mp4",
+              "duration": 4117,
+              "measuredSeconds": 4117.17,
+              "inS": 0,
+              "title": "PLANET OUTLAWS"
+            },
+            {
+              "archiveID": "TheAdventuresOfFlashGordon",
+              "file": "TheAdventuresOfFlashGordon7-15-1955.mp4",
+              "duration": 1561,
+              "measuredSeconds": 1561.57,
+              "inS": 0,
+              "title": "TheAdventuresOfFlashGordon7-15-1955"
+            },
+            {
+              "archiveID": "TheSpaceAdventuresOfFlashGordon_981",
+              "file": "TheSpaceAdventuresOfFlashGordon11-5-1954.mp4",
+              "duration": 1572,
+              "measuredSeconds": 1572.64,
+              "inS": 0,
+              "title": "TheSpaceAdventuresOfFlashGordon11-5-1954"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signpost",
+      "dial": 204,
+      "name": "Signpost",
+      "theme": "Uncanny anthology television",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "Tales_Of_Tomorrow_-_Ahead_Of_His_Time",
+              "file": "TOT_Ahead_Of_His_Time.mp4",
+              "duration": 1387,
+              "measuredSeconds": 1387.7,
+              "inS": 0,
+              "title": "TOT Ahead Of His Time"
+            },
+            {
+              "archiveID": "Tales_Of_Tomorrow_-_Sneak_Attack",
+              "file": "TOT_Sneak_Attack.mp4",
+              "duration": 1611,
+              "measuredSeconds": 1611.07,
+              "inS": 0,
+              "title": "TOT Sneak Attack"
+            },
+            {
+              "archiveID": "Tales_Of_Tomorrow_-_World_Of_Water",
+              "file": "TOT_World_Of_Water.mp4",
+              "duration": 1631,
+              "measuredSeconds": 1631.52,
+              "inS": 0,
+              "title": "TOT World Of Water"
+            },
+            {
+              "archiveID": "Tales_Of_Tomorrow_-_Verdict_From_Space",
+              "file": "TOT_Verdict_From_Space.mp4",
+              "duration": 1593,
+              "measuredSeconds": 1593.36,
+              "inS": 0,
+              "title": "TOT Verdict From Space"
+            },
+            {
+              "archiveID": "Tales_of_Tomorrow--Youth_on_Tap",
+              "file": "TalesOfTomorrow204_Youth_on_Tap.mp4",
+              "duration": 1264,
+              "measuredSeconds": 1264.89,
+              "inS": 0,
+              "title": "TalesOfTomorrow204 Youth on Tap"
+            },
+            {
+              "archiveID": "Tales_of_Tomorrow--The_Spiders_Web",
+              "file": "TalesOfTomorrow240_Spiders_Web.mp4",
+              "duration": 1582,
+              "measuredSeconds": 1582.28,
+              "inS": 0,
+              "title": "TalesOfTomorrow240 Spiders Web"
+            },
+            {
+              "archiveID": "tales_of_tomorrow_15_the_dune_roller_201805",
+              "file": "tales_of_tomorrow_15_the_dune_roller.mp4",
+              "duration": 1379,
+              "measuredSeconds": 1379.92,
+              "inS": 0,
+              "title": "tales of tomorrow 15 the dune roller"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robot-roll-call",
+      "dial": 205,
+      "name": "Robot Roll Call",
+      "theme": "The public-domain features associated with movie-riffing, the show itself is not free to air",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "Killers_from_space",
+              "file": "Killers_from_space.mp4",
+              "duration": 4254,
+              "measuredSeconds": 4254.62,
+              "inS": 0,
+              "title": "Killers from space"
+            },
+            {
+              "archiveID": "Phantom_Planet",
+              "file": "The_Phantom_Planet.mp4",
+              "duration": 4924,
+              "measuredSeconds": 4924.59,
+              "inS": 0,
+              "title": "The Phantom Planet"
+            },
+            {
+              "archiveID": "FirstSpaceshipOnVenusMPEG",
+              "file": "First_Spaceship_On_Venus.mp4",
+              "duration": 4711,
+              "measuredSeconds": 4711.61,
+              "inS": 0,
+              "title": "First Spaceship On Venus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "waku-waku",
+      "dial": 300,
+      "name": "Waku Waku",
+      "theme": "Japanese variety and game pictures, standing in where the network shows are not free to air",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "a_page_of_madness",
+              "file": "A.Page.of.Madness.1926.Bluray.1080p.x264-KG.mp4",
+              "duration": 4255,
+              "measuredSeconds": 4255.01,
+              "inS": 0,
+              "title": "A Page of Madness"
+            },
+            {
+              "archiveID": "6310_HM_Tokyo_Japan_and_Trip_to_Nikko_by_Train_01_31_31_20",
+              "file": "6310_HM_Tokyo_Japan_and_Trip_to_Nikko_by_Train_01_31_31_20.mp4",
+              "duration": 630,
+              "measuredSeconds": 630.4,
+              "inS": 0,
+              "title": "6310 HM Tokyo Japan and Trip to Nikko by Train 01 31 31 20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "henshin",
+      "dial": 301,
+      "name": "Henshin",
+      "theme": "Japanese hero and tokusatsu pictures that are free to air",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "Warning_From_Space_MPEG",
+              "file": "Warning_From_Space.mp4",
+              "duration": 5273,
+              "measuredSeconds": 5273.97,
+              "inS": 0,
+              "title": "Warning From Space"
+            },
+            {
+              "archiveID": "Attack_From_Space",
+              "file": "Attack_From_Space.mp4",
+              "duration": 4532,
+              "measuredSeconds": 4532.57,
+              "inS": 0,
+              "title": "Attack From Space"
+            },
+            {
+              "archiveID": "EvilBrainFromOuterSpace_201510",
+              "file": "EvilBrainFromOuterSpace.mp4",
+              "duration": 4689,
+              "measuredSeconds": 4689.22,
+              "inS": 0,
+              "title": "EvilBrainFromOuterSpace"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "come-on-down",
+      "dial": 302,
+      "name": "Come On Down",
+      "theme": "Classic game and luck shows",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "GrouchoChair",
+              "file": "GrouchoChair.ia.mp4",
+              "duration": 1770,
+              "measuredSeconds": 1770.0,
+              "inS": 0,
+              "title": "GrouchoChair"
+            },
+            {
+              "archiveID": "You_Bet_Your_Life_Groucho",
+              "file": "You_Bet_Your_Life_Groucho_Marx.ia.mp4",
+              "duration": 1764,
+              "measuredSeconds": 1764.67,
+              "inS": 0,
+              "title": "You Bet Your Life Groucho Marx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rubber-hose",
+      "dial": 400,
+      "name": "Rubber Hose",
+      "theme": "Pre-1940 rubber-hose cartoons",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "oswald-collection",
+              "file": "01 - Poor Papa (Disney, 1928).mp4",
+              "duration": 319,
+              "measuredSeconds": 319.66,
+              "inS": 0,
+              "title": "01 - Poor Papa (Disney, 1928)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "40 - Hold 'Em Ozzie! (Winkler, 1929) (SILENT).ia.mp4",
+              "duration": 341,
+              "measuredSeconds": 341.68,
+              "inS": 0,
+              "title": "40 - Hold 'Em Ozzie! (Winkler, 1929) (SILENT)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "61 - Snappy Salesman (Lantz, 1930).mp4",
+              "duration": 354,
+              "measuredSeconds": 354.48,
+              "inS": 0,
+              "title": "61 - Snappy Salesman (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "70 - The Hash Shop (Lantz, 1930).mp4",
+              "duration": 363,
+              "measuredSeconds": 363.5,
+              "inS": 0,
+              "title": "70 - The Hash Shop (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "50 - Jungle Jingles (Winkler, 1929) (SILENT).mp4",
+              "duration": 390,
+              "measuredSeconds": 390.63,
+              "inS": 0,
+              "title": "50 - Jungle Jingles (Winkler, 1929) (SILENT)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "56 - Oil's Well (Lantz, 1929).mp4",
+              "duration": 402,
+              "measuredSeconds": 402.54,
+              "inS": 0,
+              "title": "56 - Oil's Well (Lantz, 1929)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "74 - My Pal Paul (Lantz, 1930).mp4",
+              "duration": 411,
+              "measuredSeconds": 411.47,
+              "inS": 0,
+              "title": "74 - My Pal Paul (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "64 - Chilly Con Carmen (Lantz, 1930).mp4",
+              "duration": 442,
+              "measuredSeconds": 442.54,
+              "inS": 0,
+              "title": "64 - Chilly Con Carmen (Lantz, 1930)"
+            },
+            {
+              "archiveID": "oswald-collection",
+              "file": "15 - Bright Lights (Disney, 1928).mp4",
+              "duration": 462,
+              "measuredSeconds": 462.03,
+              "inS": 0,
+              "title": "15 - Bright Lights (Disney, 1928)"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "Plane Crazy (1928) - Public Domain Mickey Mouse-3.ia.mp4",
+              "duration": 365,
+              "measuredSeconds": 365.89,
+              "inS": 0,
+              "title": "Plane Crazy (1928) - Public Domain Mickey Mouse-3"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Plowboy (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 387,
+              "measuredSeconds": 387.57,
+              "inS": 0,
+              "title": "The Plowboy (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Gallopin' Gaucho (1928) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 395,
+              "measuredSeconds": 395.67,
+              "inS": 0,
+              "title": "The Gallopin' Gaucho (1928) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Barnyard Battle (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 452,
+              "measuredSeconds": 452.02,
+              "inS": 0,
+              "title": "The Barnyard Battle (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "The Opry House (1929) - Public Domain Mickey Mouse-2.ia.mp4",
+              "duration": 460,
+              "measuredSeconds": 460.37,
+              "inS": 0,
+              "title": "The Opry House (1929) - Public Domain Mickey Mouse-2"
+            },
+            {
+              "archiveID": "mickey-mouse-public-domain-cartoons-season-1-1928-1929",
+              "file": "Steamboat Willie (1928) - Public Domain Mickey Mouse-6.ia.mp4",
+              "duration": 469,
+              "measuredSeconds": 469.71,
+              "inS": 0,
+              "title": "Steamboat Willie (1928) - Public Domain Mickey Mouse-6"
+            },
+            {
+              "archiveID": "SinkinInTheBathtub1930HarmanIsing",
+              "file": "Sinkin' in the Bathtub 1930 Harman & Ising.mp4",
+              "duration": 478,
+              "measuredSeconds": 478.21,
+              "inS": 0,
+              "title": "Sinkin' in the Bathtub 1930 Harman & Ising"
+            },
+            {
+              "archiveID": "TheBoozeHangsHigh1930HughHarmanRudolfIsing",
+              "file": "The Booze Hangs High 1930 Harman & Ising.mp4",
+              "duration": 367,
+              "measuredSeconds": 367.4,
+              "inS": 0,
+              "title": "The Booze Hangs High 1930 Harman & Ising"
+            },
+            {
+              "archiveID": "Fiddlesticks1930UbIwerks",
+              "file": "Fiddlesticks 1930  Ub Iwerks.mp4",
+              "duration": 371,
+              "measuredSeconds": 371.14,
+              "inS": 0,
+              "title": "Fiddlesticks 1930 Ub Iwerks"
+            },
+            {
+              "archiveID": "PuddlePranks1930UbIwerks",
+              "file": "Puddle Pranks 1930  Ub Iwerks.mp4",
+              "duration": 371,
+              "measuredSeconds": 371.9,
+              "inS": 0,
+              "title": "Puddle Pranks 1930 Ub Iwerks"
+            },
+            {
+              "archiveID": "LittleOrphanWillie1930UbIwerks",
+              "file": "Little Orphan Willie 1930 Ub Iwerks.mp4",
+              "duration": 342,
+              "measuredSeconds": 342.31,
+              "inS": 0,
+              "title": "Little Orphan Willie 1930 Ub Iwerks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meddling-kids",
+      "dial": 401,
+      "name": "Meddling Kids",
+      "theme": "Mystery pictures, standing in for mystery cartoons that are not free to air",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "TheMostDangerousGame",
+              "file": "TheMostDangerousGame.mp4",
+              "duration": 3753,
+              "measuredSeconds": 3753.87,
+              "inS": 0,
+              "title": "TheMostDangerousGame"
+            },
+            {
+              "archiveID": "the_gorilla",
+              "file": "the_gorilla.mp4",
+              "duration": 3963,
+              "measuredSeconds": 3963.05,
+              "inS": 0,
+              "title": "the gorilla"
+            },
+            {
+              "archiveID": "rogues_tavern",
+              "file": "rogues_tavern.mp4",
+              "duration": 4158,
+              "measuredSeconds": 4158.22,
+              "inS": 0,
+              "title": "rogues tavern"
+            },
+            {
+              "archiveID": "phantom_ship",
+              "file": "phantom_ship.mp4",
+              "duration": 3681,
+              "measuredSeconds": 3681.89,
+              "inS": 0,
+              "title": "phantom ship"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suplex",
+      "dial": 500,
+      "name": "Suplex",
+      "theme": "Wrestling pictures and matches that are free to air",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "sportsbeamswrestlingthrills",
+              "file": "OfficialFilmsCompilation001_part2_WrestlingMatch_1940_fromMCMreel01.mp4",
+              "duration": 492,
+              "measuredSeconds": 492.48,
+              "inS": 0,
+              "title": "OfficialFilmsCompilation001 part2 WrestlingMatch 1940 fromMCMreel01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vacation-slides",
+      "dial": 600,
+      "name": "Vacation Slides",
+      "theme": "Silent family travel film, 1930s through the 1970s",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "97325_hm_family_scenes_1963",
+              "file": "97325.mp4",
+              "duration": 940,
+              "measuredSeconds": 940.28,
+              "inS": 0,
+              "title": "97325"
+            },
+            {
+              "archiveID": "201763_Home_Movie_000257",
+              "file": "201763_Home_Movie_000257_master.intros.mp4",
+              "duration": 884,
+              "measuredSeconds": 884.44,
+              "inS": 0,
+              "title": "201763 Home Movie 000257 master intros"
+            },
+            {
+              "archiveID": "202675_Clark_Collection_004796",
+              "file": "202675_Clark_Collection_004796_master.intros.mp4",
+              "duration": 1722,
+              "measuredSeconds": 1722.81,
+              "inS": 0,
+              "title": "202675 Clark Collection 004796 master intros"
+            },
+            {
+              "archiveID": "204597_Home_Movie_098400",
+              "file": "204597_Home_Movie_098400_master.intros.mp4",
+              "duration": 671,
+              "measuredSeconds": 671.69,
+              "inS": 0,
+              "title": "204597 Home Movie 098400 master intros"
+            },
+            {
+              "archiveID": "206972_Koura_Collection_006119",
+              "file": "206972_Koura_Collection_006119_master.intros.mp4",
+              "duration": 976,
+              "measuredSeconds": 976.13,
+              "inS": 0,
+              "title": "206972 Koura Collection 006119 master intros"
+            },
+            {
+              "archiveID": "202945_Home_Movie_001500",
+              "file": "202945_Home_Movie_001500_master.intros.mp4",
+              "duration": 1836,
+              "measuredSeconds": 1836.39,
+              "inS": 0,
+              "title": "202945 Home Movie 001500 master intros"
+            },
+            {
+              "archiveID": "203028_Home_Movie_001497",
+              "file": "203028_Home_Movie_001497_master.intros.mp4",
+              "duration": 941,
+              "measuredSeconds": 941.67,
+              "inS": 0,
+              "title": "203028 Home Movie 001497 master intros"
+            },
+            {
+              "archiveID": "203047_Home_Movie_071175",
+              "file": "203047_Home_Movie_071175_master.intros.mp4",
+              "duration": 1463,
+              "measuredSeconds": 1463.72,
+              "inS": 0,
+              "title": "203047 Home Movie 071175 master intros"
+            },
+            {
+              "archiveID": "204020_Home_Movie_071158",
+              "file": "204020_Home_Movie_071158_master.intros.mp4",
+              "duration": 1112,
+              "measuredSeconds": 1112.96,
+              "inS": 0,
+              "title": "204020 Home Movie 071158 master intros"
+            },
+            {
+              "archiveID": "204058_Villareal_Collection_000414",
+              "file": "204058_Villareal_Collection_000414_master.intros.mp4",
+              "duration": 1032,
+              "measuredSeconds": 1032.31,
+              "inS": 0,
+              "title": "204058 Villareal Collection 000414 master intros"
             }
           ]
         }

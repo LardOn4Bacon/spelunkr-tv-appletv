@@ -1,0 +1,16 @@
+name: Lineup URLs
+
+# Optional. This workflow does not run on push or pull_request.
+# Start it from the Actions tab when you want to HEAD-check the lineup.
+on:
+  workflow_dispatch:
+
+jobs:
+  head:
+    name: HEAD-check lineup URLs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: HEAD-check archive.org files
+        run: python3 scripts/check_lineup_urls.py

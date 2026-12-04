@@ -69,34 +69,11 @@ This package does not send the request. It only decides what a measured header m
 
 ## Sample lineup
 
-`Sources/SpelunkrCore/Resources/lineup.json` is our own lineup. The default break is 8 seconds. Homeroom is a block of 1200 seconds with a 5 second up-next card. Fallout Shelter has a second version, effective 2026-06-01, whose first cycle starts on the second tape.
+`Sources/SpelunkrCore/Resources/lineup.json` is our own lineup: all 39 dials, with our own archive.org tapes. The default break is 8 seconds. Homeroom is a block of 1200 seconds with a 5 second up-next card. Fallout Shelter has a second version, effective 2026-06-01, whose first cycle starts on the second tape.
 
-Every file below was fetched from archive.org. Each answered a byte-range request with `video/mp4`, and the first 8 KB contained `ftyp`, `moov`, and `avc1`, so the file is a faststart h.264 mp4. `duration` is the measured length rounded down. `measuredSeconds` in the file is the measurement the scheduler does not read. Where ffprobe was run, that duration is the one recorded. Otherwise the length is archive.org's metadata length.
+`duration` is the archive.org length rounded down. `measuredSeconds` is that measurement and is not read by the scheduler. Each file we shipped answered a byte-range request as `video/mp4` with `ftyp` and `avc1` in the first 64 KB. The package test checks that every channel has at least one tape, every duration is a positive whole number of seconds, and every file name ends in `.mp4`. `scripts/check_lineup_urls.py` sends a HEAD request for each file. That script is not part of the pull-request build. Run it with the Lineup URLs workflow when you want to recheck the links.
 
-| Channel | File | Measured seconds | On air |
-| --- | --- | --- | --- |
-| Saturday Morning | `the-skeleton-dance_1929.ia.mp4` | 331.276063 (ffprobe) | 331 |
-| Saturday Morning | `wacky tunes episode 9 the karnival kid.mp4` | 470.35 | 470 |
-| Saturday Morning | `The Barn Dance.mp4` | 417.448345 (ffprobe) | 417 |
-| Happy Trees | `Fanmade Tape 1 - CHAPTER I.ia.mp4` | 4647.77 | 4647 |
-| Happy Trees | `Fanmade Tape 2 - CHAPTER II.ia.mp4` | 3203.64 (ffprobe) | 3203 |
-| Happy Trees | `Fanmade Tape 3 - CHAPTER III.ia.mp4` | 3192.58 | 3192 |
-| Computer Chronicles | `CC517_commodore_64.mp4` | 1711.65 | 1711 |
-| Computer Chronicles | `TheMacin1985.mp4` | 1773.31 | 1773 |
-| Computer Chronicles | `Computer1984_4.mp4` | 1732.752 (ffprobe) | 1732 |
-| Nature Preserve | `yellowstone_national_park.mp4` | 419.886133 (ffprobe) | 419 |
-| Nature Preserve | `Dayatthe1928.mp4` | 534.43 | 534 |
-| Nature Preserve | `BirdsofP1938.mp4` | 624.12 | 624 |
-| Homeroom | `DateWith1950.mp4` | 600.132867 (ffprobe) | 600 |
-| Homeroom | `SocialCo1951.mp4` | 617.05 | 617 |
-| Homeroom | `FoodDoesntFly.mp4` | 460.48 | 460 |
-| Fallout Shelter | `DuckandC1951.ia.mp4` | 554.988322 (ffprobe) | 554 |
-| Fallout Shelter | `AtomicAl1951.mp4` | 634.03 | 634 |
-| Fallout Shelter | `Survival1951.mp4` | 525.73 | 525 |
-
-The Barn Dance is labeled `MPEG4` in the archive.org metadata. The video sample is `avc1`. The other files are labeled `h.264` or `h.264 IA`.
-
-Happy Trees uses three chapter-length tapes from one archive.org item. Single Joy of Painting episodes found there were WebM, which is not an h.264 mp4, so they are not in this lineup. The chapters are long (about 53 to 77 minutes) and are scheduled as whole tapes.
+Saturday Morning still opens on The Skeleton Dance (331 seconds), then an 8 second gap, then The Karnival Kid. Happy Trees is three chapter-length tapes from one item, because the single-episode files found for that show were WebM rather than h.264 mp4.
 
 Playback asks `https://archive.org/download/{id}/{file}` with the file name percent-encoded, and follows the redirect. The data-node host is not saved.
 
