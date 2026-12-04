@@ -203,6 +203,7 @@ enum LineupTitleRules {
         let words = text.split { !$0.isLetter && !$0.isNumber }
         if words.contains(where: { word in word.allSatisfy(\.isNumber) && word.count >= 5 }) { return true }
         if !text.contains(" "), text.count >= 8, text == text.uppercased() { return true }
+        if !text.contains(" "), text.count >= 10, text == text.lowercased() { return true }
         return false
     }
 }
