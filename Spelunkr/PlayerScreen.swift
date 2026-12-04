@@ -80,6 +80,7 @@ struct PlayerScreen: View {
             .ignoresSafeArea()
             .allowsHitTesting(!showGuide)
             .focused($playerFocus, equals: .surf)
+            .focusEffectDisabled()
             .prefersDefaultFocus(!showGuide, in: screenFocus)
             .zIndex(showGuide ? 2 : 0)
             if !showGuide {

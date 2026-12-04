@@ -233,8 +233,9 @@ private struct GuideRow: View {
                     }
                     ForEach(cells) { cell in
                         let highlighted = guideFocus.wrappedValue == cell.program.id
-                        let isNow = isTuned && cell.program.startsAt.unixMilliseconds <= now.unixMilliseconds
-                            && cell.program.endsAt.unixMilliseconds > now.unixMilliseconds
+                        let sliceStart = window.start.unixMilliseconds + Int64(cell.fractionX * Double(window.zoom.milliseconds))
+                        let sliceEnd = sliceStart + Int64(cell.fractionWidth * Double(window.zoom.milliseconds))
+                        let isNow = isTuned && sliceStart <= now.unixMilliseconds && now.unixMilliseconds < sliceEnd
                         let width = max(geo.size.width * cell.fractionWidth - GuideMetrics.cellSpacing, GuideMetrics.minimumCellWidth)
                         let leading = geo.size.width * cell.fractionX
                         Button {

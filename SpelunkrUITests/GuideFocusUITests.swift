@@ -5,7 +5,7 @@ final class GuideFocusUITests: XCTestCase {
     func testGuideFocusStartsOnTheCurrentProgramAndMoves() {
         let app = launch()
         XCUIRemote.shared.press(.menu)
-        let now = app.buttons["guide-now"]
+        let now = app.descendants(matching: .any)["guide-now"]
         XCTAssertTrue(now.waitForExistence(timeout: 8))
         let focused = NSPredicate(format: "hasFocus == true")
         expectation(for: focused, evaluatedWith: now, handler: nil)
@@ -39,7 +39,7 @@ final class GuideFocusUITests: XCTestCase {
 
     private func focusedGridCell(in app: XCUIApplication) -> XCUIElement? {
         for identifier in ["guide-now", "guide-cell", "guide-channel"] {
-            let matches = app.buttons.matching(identifier: identifier)
+            let matches = app.descendants(matching: .any).matching(identifier: identifier)
             let count = min(matches.count, 80)
             for index in 0..<count {
                 let element = matches.element(boundBy: index)
