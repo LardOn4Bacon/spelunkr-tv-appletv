@@ -1976,20 +1976,364 @@
           "startIndex": 0,
           "items": [
             {
-              "archiveID": "000527_202005",
-              "file": "000527.mp4",
-              "duration": 710,
-              "measuredSeconds": 710.75,
+              "archiveID": "super-sloppy-double-dare-valentine-special-master-tape",
+              "file": "Super Sloppy Double Dare Episode #MD-27k Valentime Show.mp4",
+              "duration": 1763,
+              "measuredSeconds": 1763.84,
               "inS": 0,
-              "title": "Integrated Recreation, 1920s"
+              "title": "Super Sloppy Double Dare - Valentine Special (Master Tape)"
             },
             {
-              "archiveID": "0028_Chance_to_Play_A_04_29_26_00",
-              "file": "0028_Chance_to_Play_A_04_29_26_00-0001.mp4",
-              "duration": 1134,
-              "measuredSeconds": 1134.21,
+              "archiveID": "double-dare-australia-incomplete-ads-10-september-1991",
+              "file": "Double Dare (Australia) Incomplete, ADS-10, September 1991.mp4",
+              "duration": 1658,
+              "measuredSeconds": 1658.09,
               "inS": 0,
-              "title": "Chance to Play, A"
+              "title": "Double Dare (Australia) (Incomplete, ADS-10, September 1991)"
+            },
+            {
+              "archiveID": "double-dare-2000-february-7-2000-hot-spots-vs.-polyester-monkeys",
+              "file": "Doubel Dare 2000 (Feburary 7, 2000) Hot Spots vs. Polyester Monkeys.mp4",
+              "duration": 1729,
+              "measuredSeconds": 1729.88,
+              "inS": 0,
+              "title": "Double Dare 2000 (February 7, 2000) Hot Spots Vs. Polyester Monkeys"
+            },
+            {
+              "archiveID": "neighbours-family-double-dare-australia-partial-ads-10-24-07-89",
+              "file": "Neighbours, Family Double Dare (Australia) Partial, ADS-10, 24-07-89.mp4",
+              "duration": 1015,
+              "measuredSeconds": 1015.08,
+              "inS": 0,
+              "title": "Neighbours, Family Double Dare (partial, ADS-10, 24/07/89)"
+            },
+            {
+              "archiveID": "20240804_20240804_1757",
+              "file": "Double Dare - Dynamics vs. Psychedelics (Jan 1, 1987) WOC.ia.mp4",
+              "duration": 1917,
+              "measuredSeconds": 1917.88,
+              "inS": 0,
+              "title": "Double Dare Psychedelics Vs. Bodacious Befreckled Bears (Dec 31, 1986) WOC"
+            },
+            {
+              "archiveID": "uncovered-double-dare-footage-from-1986-double-dare-nickrewind",
+              "file": "Uncovered Double Dare Footage from 1986  Double Dare  NickRewind.ia.mp4",
+              "duration": 179,
+              "measuredSeconds": 179.44,
+              "inS": 0,
+              "title": "Uncovered Double Dare Footage from 1986 | Double Dare | NickRewind"
+            },
+            {
+              "archiveID": "double-dare-2000-unknown-snow-day-vs.-amanda-show",
+              "file": "Double Dare 2000 (Unknown) Snow Day vs. Amanda Show.mp4",
+              "duration": 1763,
+              "measuredSeconds": 1763.33,
+              "inS": 0,
+              "title": "Double Dare 2000 (Unknown) Snow Day Vs. Amanda Show"
+            },
+            {
+              "archiveID": "20250211_20250211_1955",
+              "file": "Double Dare - Dynamics vs. Psychedelics (Jan 1, 1987) WOC.ia.mp4",
+              "duration": 1917,
+              "measuredSeconds": 1917.88,
+              "inS": 0,
+              "title": "Double Dare Dynamics Vs. Psychedelics (Janurary 1, 1987) WOC"
+            },
+            {
+              "archiveID": "super-sloppy-double-dare-1989-home-chickens-vs.-psychedelic-spitballs",
+              "file": "Super Sloppy Double Dare (1989) Home Chickens vs. Psychedelic Spitballs.mp4",
+              "duration": 1303,
+              "measuredSeconds": 1303.17,
+              "inS": 0,
+              "title": "Super Sloppy Double Dare (1989) Home Chickens Vs. Psychedelic Spitballs"
+            },
+            {
+              "archiveID": "double-dare-the-inside-scoop",
+              "file": "y2mate.com - Double Dare The Inside Scoop 1988 VHS_480p.ia.mp4",
+              "duration": 2710,
+              "measuredSeconds": 2710.72,
+              "inS": 0,
+              "title": "Double Dare The Inside Scoop or Double Dare The Inside Slop"
+            },
+            {
+              "archiveID": "double-dare-the-quad-squad-vs.-the-colossal-shoes-1992",
+              "file": "Double Dare - The Quad Squad vs. The Colossal Shoes (1992).mp4",
+              "duration": 1461,
+              "measuredSeconds": 1461.46,
+              "inS": 0,
+              "title": "Double Dare The Quad Squad Vs. The Colossal Shoes ( 1992)"
+            },
+            {
+              "archiveID": "bobby-heenan-and-gorilla-monsoon-on-an-old-kids-favorite-you-know-the-one-hosted-by-marc-summers",
+              "file": "Bobby Heenan and Gorilla Monsoon - on an old kids favorite (you know the one) hosted by Marc Summers.mp4",
+              "duration": 1302,
+              "measuredSeconds": 1302.85,
+              "inS": 0,
+              "title": "Bobby Heenan And Gorilla Monsoon On Double Dare Game Show"
+            },
+            {
+              "archiveID": "double-dare-dynamics-vs.-psychedelics-jan-1-1987-woc",
+              "file": "Double Dare - Dynamics vs. Psychedelics (Jan 1, 1987) WOC.ia.mp4",
+              "duration": 1917,
+              "measuredSeconds": 1917.88,
+              "inS": 0,
+              "title": "Double Dare Dynamics Vs. Psychedelics ( Jan 1, 1987) WOC"
+            },
+            {
+              "archiveID": "FunHouseUKS1",
+              "file": "Fun House (1989) S01E12_apf2_iris1.ia.mp4",
+              "duration": 1473,
+              "measuredSeconds": 1473.26,
+              "inS": 0,
+              "title": "Fun House UK Season 01 (1989)"
+            },
+            {
+              "archiveID": "fun-house-1989-episode-b-with-breaks",
+              "file": "Fun House 1989 Episode B with breaks.mp4",
+              "duration": 1520,
+              "measuredSeconds": 1520.17,
+              "inS": 0,
+              "title": "Fun House 1989 Episode B"
+            },
+            {
+              "archiveID": "fun-house-1989-episode-a-with-breaks",
+              "file": "Fun House 1989 Episode A with breaks.mp4",
+              "duration": 1545,
+              "measuredSeconds": 1545.26,
+              "inS": 0,
+              "title": "Fun House 1989 Episode A"
+            },
+            {
+              "archiveID": "fun-house-1989-episode-c-with-breaks",
+              "file": "Fun House 1989 Episode C with breaks.mp4",
+              "duration": 1549,
+              "measuredSeconds": 1549.07,
+              "inS": 0,
+              "title": "Fun House 1989 Episode C"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-1",
+              "file": "Episode 139.ia.mp4",
+              "duration": 1464,
+              "measuredSeconds": 1464.96,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Season 1"
+            },
+            {
+              "archiveID": "nickelodeon-guts-GaS",
+              "file": "Nickelodeon GUTS (1992)/Season 4/Nickelodeon GUTS (1992) - S04E01 - Marco - Jenifer - Lorraine.ia.mp4",
+              "duration": 1480,
+              "measuredSeconds": 1480.71,
+              "inS": 0,
+              "title": "Nickelodeon GUTS (GaS) (1992) [Incomplete"
+            },
+            {
+              "archiveID": "7543-fdbd-d-53-a-46-af-ad-68-008451124-b-3-f",
+              "file": "7543FDBD-D53A-46AF-AD68-008451124B3F.mp4",
+              "duration": 1490,
+              "measuredSeconds": 1490.63,
+              "inS": 0,
+              "title": "Legends of The Hidden Temple: Ord\u2019s Lucky Stone"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-3",
+              "file": "Episode 335.ia.mp4",
+              "duration": 1466,
+              "measuredSeconds": 1466.3,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Season 3"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-2",
+              "file": "Episode 200.ia.mp4",
+              "duration": 2999,
+              "measuredSeconds": 2999.66,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Season 2"
+            },
+            {
+              "archiveID": "jungle-run-game-show",
+              "file": "4x03.ia.mp4",
+              "duration": 1546,
+              "measuredSeconds": 1546.24,
+              "inS": 0,
+              "title": "Jungle Run (British Game Show)"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-1",
+              "file": "Episode 144.ia.mp4",
+              "duration": 1464,
+              "measuredSeconds": 1464.88,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 144"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-1",
+              "file": "Episode 109.ia.mp4",
+              "duration": 1463,
+              "measuredSeconds": 1463.42,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 109"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-1",
+              "file": "Episode 111.ia.mp4",
+              "duration": 1463,
+              "measuredSeconds": 1463.3,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 111"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-1",
+              "file": "Episode 134.ia.mp4",
+              "duration": 1450,
+              "measuredSeconds": 1450.03,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 134"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-1",
+              "file": "Episode 126.ia.mp4",
+              "duration": 1445,
+              "measuredSeconds": 1445.07,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 126"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-1",
+              "file": "Episode 133.ia.mp4",
+              "duration": 1443,
+              "measuredSeconds": 1443.48,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 133"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-2",
+              "file": "Episode 221.ia.mp4",
+              "duration": 1463,
+              "measuredSeconds": 1463.75,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 221"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-2",
+              "file": "Episode 225.ia.mp4",
+              "duration": 1463,
+              "measuredSeconds": 1463.63,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 225"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-2",
+              "file": "Episode 235.ia.mp4",
+              "duration": 1463,
+              "measuredSeconds": 1463.6,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 235"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-2",
+              "file": "Episode 217.ia.mp4",
+              "duration": 1463,
+              "measuredSeconds": 1463.59,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 217"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-2",
+              "file": "Episode 234.ia.mp4",
+              "duration": 1456,
+              "measuredSeconds": 1456.52,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 234"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-2",
+              "file": "Episode 210.ia.mp4",
+              "duration": 1453,
+              "measuredSeconds": 1453.62,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 210"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-2",
+              "file": "Episode 201.ia.mp4",
+              "duration": 1451,
+              "measuredSeconds": 1451.95,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 201"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-2",
+              "file": "Episode 219.ia.mp4",
+              "duration": 1446,
+              "measuredSeconds": 1446.03,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 219"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-3",
+              "file": "Episode 303.ia.mp4",
+              "duration": 1466,
+              "measuredSeconds": 1466.1,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 303"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-3",
+              "file": "Episode 321.ia.mp4",
+              "duration": 1466,
+              "measuredSeconds": 1466.0,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 321"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-3",
+              "file": "Episode 333.ia.mp4",
+              "duration": 1465,
+              "measuredSeconds": 1465.8,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 333"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-3",
+              "file": "Episode 307.ia.mp4",
+              "duration": 1465,
+              "measuredSeconds": 1465.77,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 307"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-3",
+              "file": "Episode 323.ia.mp4",
+              "duration": 1457,
+              "measuredSeconds": 1457.32,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 323"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-3",
+              "file": "Episode 312.ia.mp4",
+              "duration": 1456,
+              "measuredSeconds": 1456.62,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 312"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-3",
+              "file": "Episode 318.ia.mp4",
+              "duration": 1455,
+              "measuredSeconds": 1455.92,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 318"
+            },
+            {
+              "archiveID": "nickelodeon-guts-season-3",
+              "file": "Episode 320.ia.mp4",
+              "duration": 1455,
+              "measuredSeconds": 1455.39,
+              "inS": 0,
+              "title": "Nickelodeon GUTS Episode 320"
             }
           ]
         }
@@ -2483,52 +2827,44 @@
           "startIndex": 0,
           "items": [
             {
-              "archiveID": "private-snafu-1080p",
-              "file": "The Goldbrick.mp4",
-              "duration": 319,
-              "measuredSeconds": 319.34,
-              "inS": 0,
-              "title": "The Goldbrick"
-            },
-            {
-              "archiveID": "private-snafu-1080p",
-              "file": "Censored.mp4",
+              "archiveID": "private-snafu-the-home-front-wwii-dr.-seuss",
+              "file": "Private SNAFU -The Home Front- - WWII , Dr. Seuss.ia.mp4",
               "duration": 275,
-              "measuredSeconds": 275.31,
+              "measuredSeconds": 275.6,
               "inS": 0,
-              "title": "Censored"
+              "title": "Private SNAFU The Home Front WWII , Dr. Seuss"
             },
             {
-              "archiveID": "private-snafu-1080p",
-              "file": "The Home Front.mp4",
-              "duration": 261,
-              "measuredSeconds": 261.61,
+              "archiveID": "private-snafu",
+              "file": "Private Snafu S03E06 No Buddy Atoll_x264.ia.mp4",
+              "duration": 321,
+              "measuredSeconds": 321.64,
               "inS": 0,
-              "title": "The Home Front"
+              "title": "Private Snafu"
             },
             {
-              "archiveID": "private-snafu-1080p",
-              "file": "Gripes.mp4",
-              "duration": 252,
-              "measuredSeconds": 252.59,
+              "archiveID": "private-snafu-hot-spot-1945",
+              "file": "Private Snafu - Hot Spot (1945).ia.mp4",
+              "duration": 290,
+              "measuredSeconds": 290.44,
               "inS": 0,
-              "title": "Gripes"
+              "title": "Private Snafu: Hot Spot (1945)"
             },
             {
-              "archiveID": "private-snafu-1080p",
-              "file": "Spies.mp4",
-              "duration": 216,
-              "measuredSeconds": 216.23,
+              "archiveID": "45624-hollywood-overseas-special",
+              "file": "45624+Hollywood+Overseas+Special.mp4",
+              "duration": 605,
+              "measuredSeconds": 605.82,
               "inS": 0,
-              "title": "Spies"
+              "title": "\" HOLLYWOOD CANTEEN \" \" PRIVATE SNAFU IN THE CHOWHOUND \" WWII SHORT FILM & CARTO"
             },
             {
-              "archiveID": "private-snafu-1080p",
-              "file": "Coming!! Snafu.mp4",
-              "duration": 179,
-              "measuredSeconds": 179.68,
+              "archiveID": "PrivateSnafuVolume2",
+              "file": "TheCompleteUncensoredPrivateSnafu1943-1945Vol2.mp4",
+              "duration": 3948,
+              "measuredSeconds": 3948.41,
               "inS": 0,
-              "title": "Coming!! Snafu"
+              "title": "Private Snafu Volume 2"
             },
             {
               "archiveID": "private-snafu-presents-seaman-tarfu-in-the-navy-d.-d.-teoli-jr.-a.-c.",
@@ -2536,7 +2872,399 @@
               "duration": 314,
               "measuredSeconds": 314.5,
               "inS": 0,
-              "title": "Private Snafu Presents Seaman Tarfu in the Navy D D Teoli Jr A C"
+              "title": "Private Snafu Presents Seaman Tarfu In The Navy D. D. Teoli Jr. A. C."
+            },
+            {
+              "archiveID": "PrivateSnafuVolume1",
+              "file": "BannedCartoons-PrivateSnafu-TheCompleteUncensoredPrivateSnafuCartoonsFromWwiiVol1.mp4",
+              "duration": 3740,
+              "measuredSeconds": 3740.24,
+              "inS": 0,
+              "title": "Private Snafu Volume 1"
+            },
+            {
+              "archiveID": "privatesnafu",
+              "file": "Private Snafu/A Few Quick Facts/Voting for Servicemen Overseas .mp4",
+              "duration": 343,
+              "measuredSeconds": 343.82,
+              "inS": 0,
+              "title": "Private Snafu Cartoons Restored"
+            },
+            {
+              "archiveID": "private-snafu-censored-d.-d.-teoli-jr.-a.-c.",
+              "file": "Private SNAFU 'Censored' D.D.Teoli Jr. A.C..ia.mp4",
+              "duration": 299,
+              "measuredSeconds": 299.7,
+              "inS": 0,
+              "title": "Private SNAFU 'Censored' D.D.Teoli Jr. A.C."
+            },
+            {
+              "archiveID": "111-m-930",
+              "file": "111-m-930.ia.mp4",
+              "duration": 283,
+              "measuredSeconds": 283.24,
+              "inS": 0,
+              "title": "PRIVATE SNAFU, IN \"RUMORS.\""
+            },
+            {
+              "archiveID": "xd-14004-sanfu-censored-vwr-1",
+              "file": "XD14004+SANFU+Censored_vwr (1).ia.mp4",
+              "duration": 308,
+              "measuredSeconds": 308.35,
+              "inS": 0,
+              "title": "PRIVATE SNAFU WWII CARTOON \" CENSORED \" CENSORSHIP OF U.S. ARMY MAIL THEODORE GE"
+            },
+            {
+              "archiveID": "11424TheWar9FOBAmericaVwr",
+              "file": "11424+The+War+9+FOB+America_vwr.mp4",
+              "duration": 1192,
+              "measuredSeconds": 1192.45,
+              "inS": 0,
+              "title": "WWII WAR FILM #9 BATTLE OF BISMARCK SEA, MOBILE ALABAMA, PRIVATE SNAFU \"THE GOLD"
+            },
+            {
+              "archiveID": "PrivateSnafuVolume2_726",
+              "file": "TheCompleteUncensoredPrivateSnafu1943-1945Vol2.mp4",
+              "duration": 3948,
+              "measuredSeconds": 3948.41,
+              "inS": 0,
+              "title": "Private Snafu Volume 2"
+            },
+            {
+              "archiveID": "BettyBoop_201807",
+              "file": "Betty Boop.mp4",
+              "duration": 393,
+              "measuredSeconds": 393.6,
+              "inS": 0,
+              "title": "Betty Boop: Betty dans le Blunderland (1933)"
+            },
+            {
+              "archiveID": "betty-boop-shorts-pre-hays-code",
+              "file": "1934e5 Betty Boop's Rise to Fame (1080p).ia.mp4",
+              "duration": 530,
+              "measuredSeconds": 530.05,
+              "inS": 0,
+              "title": "Betty Boop shorts (Pre hays code)"
+            },
+            {
+              "archiveID": "looneytuneswithbettyboopcartoons4",
+              "file": "looneytuneswithbettyboopcartoons4.ia.mp4",
+              "duration": 487,
+              "measuredSeconds": 487.53,
+              "inS": 0,
+              "title": "Betty Boop in Minnie the Moocher (1932, 2021)"
+            },
+            {
+              "archiveID": "betty-boop-for-president-1932",
+              "file": "Betty Boop for President (1932).mp4",
+              "duration": 390,
+              "measuredSeconds": 390.05,
+              "inS": 0,
+              "title": "Betty Boop for President (1932)"
+            },
+            {
+              "archiveID": "betty-boop-57-grampys-indoor-outing-1936-cartoon-akdoxkxjdyw",
+              "file": "Betty Boop # 57 Grampy's Indoor Outing (1936) Cartoon [akdOxkXjdyw].mp4",
+              "duration": 374,
+              "measuredSeconds": 374.09,
+              "inS": 0,
+              "title": "Betty Boop - Grampy's Indoor Outing"
+            },
+            {
+              "archiveID": "betty-boop-and-pudgy-making-friends-1936-xs2h7ebrsy0",
+              "file": "Betty Boop and Pudgy Making Friends (1936) [xS2h7EBRsy0].mp4",
+              "duration": 417,
+              "measuredSeconds": 417.41,
+              "inS": 0,
+              "title": "Betty Boop - Making Friends"
+            },
+            {
+              "archiveID": "bimbos.-initiation",
+              "file": "Bimbo's.Initiation.mp4",
+              "duration": 391,
+              "measuredSeconds": 391.05,
+              "inS": 0,
+              "title": "Bimbo's Initiation | Betty Boop"
+            },
+            {
+              "archiveID": "betty-boop_202605",
+              "file": "Betty Boop - 1934x08 - Poor Cinderella.mp4",
+              "duration": 635,
+              "measuredSeconds": 635.01,
+              "inS": 0,
+              "title": "Betty Boop Animation of Most Beautiful"
+            },
+            {
+              "archiveID": "1934-USA-Archives-1934-00-00-Betty-Boop-Cartoon-Banned-For-Drug-Use-Film",
+              "file": "1934-USA-Archives-1934-00-00-Betty-Boop-Cartoon-Banned-For-Drug-Use-Film.mp4",
+              "duration": 388,
+              "measuredSeconds": 388.56,
+              "inS": 0,
+              "title": "Betty Boop Cartoon Banned For Drug Use Film"
+            },
+            {
+              "archiveID": "1932e-04-betty-boops-bamboo-isle",
+              "file": "1932e04-Betty Boop's Bamboo Isle.ia.mp4",
+              "duration": 493,
+              "measuredSeconds": 493.08,
+              "inS": 0,
+              "title": "Betty Boop: The Complete Collection"
+            },
+            {
+              "archiveID": "betty-boop-ill-be-glad-when-youre-dead-you-rascal-you-1932",
+              "file": "SnapSave.io-Betty Boop - I'll Be Glad When You're Dead You Rascal You - 1932 HD-(1080p).ia.mp4",
+              "duration": 430,
+              "measuredSeconds": 430.1,
+              "inS": 0,
+              "title": "Betty Boop. I\u2019ll be Glad When You\u2019re Dead, You Rascal You! (1932)"
+            },
+            {
+              "archiveID": "dizzy-dishes-betty-boop-cartoon",
+              "file": "Dizzy Dishes.ia.mp4",
+              "duration": 376,
+              "measuredSeconds": 376.05,
+              "inS": 0,
+              "title": "Dizzy Dishes First Betty Boop Cartoon In Full"
+            },
+            {
+              "archiveID": "BimbosInitiation1931Talkartoon",
+              "file": "Bimbo's Initiation 1931.mp4",
+              "duration": 388,
+              "measuredSeconds": 388.44,
+              "inS": 0,
+              "title": "Bimbo's Initiation 1931 Talkartoon"
+            },
+            {
+              "archiveID": "LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+              "file": "Little Orphan Willie 1930 Flip The Frog Sound Cartoon.mp4",
+              "duration": 356,
+              "measuredSeconds": 356.55,
+              "inS": 0,
+              "title": "Little Orphan Willie 1930 Flip The Frog Sound Cartoon"
+            },
+            {
+              "archiveID": "flip-the-frog-in-fiddlesticks-public-domain-color-animation",
+              "file": "Flip the Frog in Fiddlesticks - Public Domain color animation.ia.mp4",
+              "duration": 367,
+              "measuredSeconds": 367.77,
+              "inS": 0,
+              "title": "Flip The Frog In Fiddlesticks Public Domain Color Animation"
+            },
+            {
+              "archiveID": "flip-the-frog-4x-04-bulloney",
+              "file": "Flip the Frog/Flip the Frog - 3x09 - Stormy Seas.ia.mp4",
+              "duration": 502,
+              "measuredSeconds": 502.92,
+              "inS": 0,
+              "title": "Flip The Frog (All 38 Shorts)"
+            },
+            {
+              "archiveID": "flip-the-frog-in-puddle-pranks-public-domain-cartoon-animation",
+              "file": "Flip the Frog in Puddle Pranks Public Domain cartoon animation.ia.mp4",
+              "duration": 347,
+              "measuredSeconds": 347.37,
+              "inS": 0,
+              "title": "Flip The Frog In Puddle Pranks Public Domain Cartoon Animation"
+            },
+            {
+              "archiveID": "flipthe-frog-fiddlesticks-blackhawk",
+              "file": "FliptheFrogFiddlesticksBlackhawk.mp4",
+              "duration": 384,
+              "measuredSeconds": 384.13,
+              "inS": 0,
+              "title": "Flip the Frog: Fiddlesticks (Blackhawk Films release)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "Hot Spot (1945).ia.mp4",
+              "duration": 340,
+              "measuredSeconds": 340.52,
+              "inS": 0,
+              "title": "Private Snafu: Hot Spot (1945)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "Private Snafu Presents Seaman Tarfu in the Navy (1945).ia.mp4",
+              "duration": 313,
+              "measuredSeconds": 313.94,
+              "inS": 0,
+              "title": "Private Snafu Presents Seaman Tarfu in the Navy (1945)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "No Buddy Atoll (1945).ia.mp4",
+              "duration": 313,
+              "measuredSeconds": 313.74,
+              "inS": 0,
+              "title": "Private Snafu: No Buddy Atoll (1945)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "The Outpost (1944).ia.mp4",
+              "duration": 305,
+              "measuredSeconds": 305.12,
+              "inS": 0,
+              "title": "Private Snafu: The Outpost (1944)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "Operation Snafu (1945).ia.mp4",
+              "duration": 302,
+              "measuredSeconds": 302.68,
+              "inS": 0,
+              "title": "Private Snafu: Operation Snafu (1945)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "It's Murder She Says (1945).ia.mp4",
+              "duration": 302,
+              "measuredSeconds": 302.21,
+              "inS": 0,
+              "title": "Private Snafu: It's Murder She Says (1945)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "Private Snafu vs. Malaria Mike (1944).ia.mp4",
+              "duration": 299,
+              "measuredSeconds": 299.32,
+              "inS": 0,
+              "title": "Private Snafu vs. Malaria Mike (1944)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "In The Aleutians - Isles Of Enchantment (1945).ia.mp4",
+              "duration": 291,
+              "measuredSeconds": 291.52,
+              "inS": 0,
+              "title": "Private Snafu: In The Aleutians - Isles Of Enchantment (1945)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "Censored (1944).ia.mp4",
+              "duration": 288,
+              "measuredSeconds": 288.85,
+              "inS": 0,
+              "title": "Private Snafu: Censored (1944)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "Gas (1944).ia.mp4",
+              "duration": 285,
+              "measuredSeconds": 285.79,
+              "inS": 0,
+              "title": "Private Snafu: Gas (1944)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "The Home Front (1943).ia.mp4",
+              "duration": 284,
+              "measuredSeconds": 284.19,
+              "inS": 0,
+              "title": "Private Snafu: The Home Front (1943)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "Rumors (1943).ia.mp4",
+              "duration": 277,
+              "measuredSeconds": 277.03,
+              "inS": 0,
+              "title": "Private Snafu: Rumors (1943)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "Target Snafu (1944).ia.mp4",
+              "duration": 276,
+              "measuredSeconds": 276.82,
+              "inS": 0,
+              "title": "Private Snafu: Target Snafu (1944)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "The Chow Hound (1944).ia.mp4",
+              "duration": 276,
+              "measuredSeconds": 276.33,
+              "inS": 0,
+              "title": "Private Snafu: The Chow Hound (1944)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "Booby Traps (1944).ia.mp4",
+              "duration": 275,
+              "measuredSeconds": 275.82,
+              "inS": 0,
+              "title": "Private Snafu: Booby Traps (1944)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "Gripes (1943).ia.mp4",
+              "duration": 267,
+              "measuredSeconds": 267.89,
+              "inS": 0,
+              "title": "Private Snafu: Gripes (1943)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "Fighting Tools (1943).ia.mp4",
+              "duration": 267,
+              "measuredSeconds": 267.49,
+              "inS": 0,
+              "title": "Private Snafu: Fighting Tools (1943)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "The Infantry Blues (1943).ia.mp4",
+              "duration": 264,
+              "measuredSeconds": 264.29,
+              "inS": 0,
+              "title": "Private Snafu: The Infantry Blues (1943)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "A Lecture On Camouflage (1944).ia.mp4",
+              "duration": 259,
+              "measuredSeconds": 259.2,
+              "inS": 0,
+              "title": "Private Snafu: A Lecture On Camouflage (1944)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "The Goldbrick (1943).ia.mp4",
+              "duration": 257,
+              "measuredSeconds": 257.08,
+              "inS": 0,
+              "title": "Private Snafu: The Goldbrick (1943)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "Spies (1943).ia.mp4",
+              "duration": 227,
+              "measuredSeconds": 227.4,
+              "inS": 0,
+              "title": "Private Snafu: Spies (1943)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "Going Home (1944).ia.mp4",
+              "duration": 227,
+              "measuredSeconds": 227.34,
+              "inS": 0,
+              "title": "Private Snafu: Going Home (1944)"
+            },
+            {
+              "archiveID": "private-snafu-collection",
+              "file": "Coming!! Snafu (1943).ia.mp4",
+              "duration": 201,
+              "measuredSeconds": 201.55,
+              "inS": 0,
+              "title": "Private Snafu: Coming!! Snafu (1943)"
+            },
+            {
+              "archiveID": "private-snafu-1080p",
+              "file": "The Goldbrick.mp4",
+              "duration": 319,
+              "measuredSeconds": 319.34,
+              "inS": 0,
+              "title": "Private Snafu: The Goldbrick"
             }
           ]
         }
@@ -3740,12 +4468,292 @@
           "startIndex": 0,
           "items": [
             {
-              "archiveID": "sportsbeamswrestlingthrills",
-              "file": "OfficialFilmsCompilation001_part2_WrestlingMatch_1940_fromMCMreel01.mp4",
-              "duration": 492,
-              "measuredSeconds": 492.48,
+              "archiveID": "wrestling-at-the-chase",
+              "file": "Wrestling At The Chase - A Look Back.ia.mp4",
+              "duration": 2863,
+              "measuredSeconds": 2863.7,
               "inS": 0,
-              "title": "Sportsbeams: Wrestling Match"
+              "title": "Wrestling At The Chase: A Look Back - Documentary"
+            },
+            {
+              "archiveID": "04-20-1985-nwa-worldwide-wrestling",
+              "file": "04-20-1985 NWA Worldwide Wrestling.ia.mp4",
+              "duration": 3146,
+              "measuredSeconds": 3146.41,
+              "inS": 0,
+              "title": "April 20, 1985 NWA Worldwide Wrestling"
+            },
+            {
+              "archiveID": "hitman-hart-1998-vhs-wrestling-with-shadows.ia",
+              "file": "Hitman Hart 1998 vhs- Wrestling With Shadows.ia.mp4",
+              "duration": 5625,
+              "measuredSeconds": 5625.15,
+              "inS": 0,
+              "title": "Wrestling With Shadows (1998) vhs."
+            },
+            {
+              "archiveID": "living-dangerously-hard-hits",
+              "file": "B1_t00.mp4",
+              "duration": 3162,
+              "measuredSeconds": 3162.28,
+              "inS": 0,
+              "title": "Extreme Championship Wrestling - Living Dangerously Hard Hits"
+            },
+            {
+              "archiveID": "AshCCWATitle1",
+              "file": "AshCCWA_Title_ 1.mp4",
+              "duration": 1509,
+              "measuredSeconds": 1509.48,
+              "inS": 0,
+              "title": "Mean Marc Ash vs Ironman Mike Majors CCWA Wrestling"
+            },
+            {
+              "archiveID": "Superstars_of_Wrestling_ATV-10_27_4_88",
+              "file": "Superstars of Wrestling (ATV-10, 27_4_88)-H8GBpXPmqWM.mp4",
+              "duration": 885,
+              "measuredSeconds": 885.47,
+              "inS": 0,
+              "title": "Superstars of Wrestling (ATV-10, 27/4/88)"
+            },
+            {
+              "archiveID": "florida-bush-league-wrestling-the-movie",
+              "file": "Florida Bush League Wrestling - The Movie .mp4",
+              "duration": 3184,
+              "measuredSeconds": 3184.11,
+              "inS": 0,
+              "title": "Florida Bush League Wrestling The Movie"
+            },
+            {
+              "archiveID": "wrestling_with_shadows",
+              "file": "Video 399.ia.mp4",
+              "duration": 5620,
+              "measuredSeconds": 5620.15,
+              "inS": 0,
+              "title": "Hitman Hart: Wrestling With Shadows (1998) (HD)"
+            },
+            {
+              "archiveID": "vhs-tv-woc-1985-04-18-wwf-wrestling-city-tv-donahue-wkbw-tv-buffalo",
+              "file": "VHS TV WOC - 1985-04-18 - WWF Wrestling - CITY TV - Donahue - WKBW-TV Buffalo.ia.mp4",
+              "duration": 3654,
+              "measuredSeconds": 3654.89,
+              "inS": 0,
+              "title": "VHS TV - 1985-04-18 WWF Wrestling - CITY TV Donahue - WKBW TV Buffalo"
+            },
+            {
+              "archiveID": "1996-08-25-tokyo-pro-wrestling-in-yokohama-maze-master-commercial-tape-1",
+              "file": "1996 08 25 Tokyo Pro Wrestling In Yokohama Maze Master Commercial Tape-1.ia.mp4",
+              "duration": 4479,
+              "measuredSeconds": 4479.29,
+              "inS": 0,
+              "title": "Tokyo Pro Wrestling In Yokohama Maze Master 08/25/1996"
+            },
+            {
+              "archiveID": "nwa-g1-climax-and-nwa-g1-climax-special-world-pro-wrestling",
+              "file": "1992.08.06f-NJPW-Riki Choshu, Kensuke Sasaki VS Rick Rude, The Barbarian.ia.mp4",
+              "duration": 935,
+              "measuredSeconds": 935.0,
+              "inS": 0,
+              "title": "NJPW NWA G1 Climax & NWA G1 Climax SPECIAL ~ World Pro-Wrestling"
+            },
+            {
+              "archiveID": "tokyo-pro-wrestling-1996.08.25",
+              "file": "Tokyo Pro Wrestling - 1996.08.25.ia.mp4",
+              "duration": 4479,
+              "measuredSeconds": 4479.28,
+              "inS": 0,
+              "title": "Tokyo Pro Wrestling - 1996/08/25 - I Shall Return To Yokohama VHS"
+            },
+            {
+              "archiveID": "full-vhs-hulk-hogans-rock-n-wrestling-amazons-just-wanna-have-fun-1987-lorimar-h",
+              "file": "FULL VHS Hulk Hogan's Rock n Wrestling Amazons Just Wanna Have Fun (1987) [Lorimar Home Video Kideo Video].mp4",
+              "duration": 1567,
+              "measuredSeconds": 1567.8,
+              "inS": 0,
+              "title": "FULL VHS: Hulk Hogan's Rock 'n' Wrestling - Amazons Just Wanna Have Fun (1987) ["
+            },
+            {
+              "archiveID": "wwe-wrestlemania-the-greatest-hits-1992_202407",
+              "file": "WWE Wrestlemania The Greatest Hits 1992.ia.mp4",
+              "duration": 3550,
+              "measuredSeconds": 3550.05,
+              "inS": 0,
+              "title": "WWE Wrestlemania The Greatest Hits 1992-VHS Copy"
+            },
+            {
+              "archiveID": "pressing-catch-wrestlemania-vi-1-parte-24-12-1990",
+              "file": "Pressing Catch (Wrestlemania VI - 1 Parte 24-12-1990).ia.mp4",
+              "duration": 3080,
+              "measuredSeconds": 3080.28,
+              "inS": 0,
+              "title": "Pressing Catch (Wrestlemania VI)"
+            },
+            {
+              "archiveID": "copy-of-wrestle-mania-all-day-long-14-edited",
+              "file": "Copy of WrestleMania All Day Long #14 (Edited).ia.mp4",
+              "duration": 1117,
+              "measuredSeconds": 1117.7,
+              "inS": 0,
+              "title": "WrestleMania All Day Long (WM XIV) segment w/ restored audio"
+            },
+            {
+              "archiveID": "nwa-clash-of-the-champions-4-seasons-beatings-07-12-1988",
+              "file": "NWA Clash Of The Champions 4 Season's Beatings 07-12-1988.ia.mp4",
+              "duration": 6555,
+              "measuredSeconds": 6555.6,
+              "inS": 0,
+              "title": "NWA Clash Of The Champions 4 Season's Beatings 07-12-1988"
+            },
+            {
+              "archiveID": "nwa-clash-of-the-champions-3-fall-brawl-07-09-1988",
+              "file": "NWA Clash Of The Champions 3 Fall Brawl 07-09-1988.ia.mp4",
+              "duration": 6347,
+              "measuredSeconds": 6347.67,
+              "inS": 0,
+              "title": "NWA Clash Of The Champions 3 Fall Brawl 07-09-1988"
+            },
+            {
+              "archiveID": "wcw-monday-nitro-2001-03-26-sd",
+              "file": "WCW_Monday_Nitro_2001_03_26_SD.ia.mp4",
+              "duration": 5293,
+              "measuredSeconds": 5293.73,
+              "inS": 0,
+              "title": "WCW Monday Nitro 2001 03 26 SD"
+            },
+            {
+              "archiveID": "nwa-clash-of-the-champions-5-st.-valentines-massacre-15-02-1989",
+              "file": "NWA Clash Of The Champions 5  St. Valentine's Massacre 15-02-1989.ia.mp4",
+              "duration": 6820,
+              "measuredSeconds": 6820.8,
+              "inS": 0,
+              "title": "NWA Clash Of The Champions 5 St. Valentine's Massacre 15-02-1989"
+            },
+            {
+              "archiveID": "nwa-clash-of-the-champions-1-27-03-1988",
+              "file": "NWA Clash of the Champions 1 27-03-1988.ia.mp4",
+              "duration": 6848,
+              "measuredSeconds": 6848.3,
+              "inS": 0,
+              "title": "NWA Clash of the Champions 1 27-03-1988"
+            },
+            {
+              "archiveID": "nwa-clash-of-the-champions-8-fall-brawl-1989-12-09-1989",
+              "file": "NWA Clash Of The Champions 8 Fall Brawl 1989 12-09-1989.ia.mp4",
+              "duration": 6296,
+              "measuredSeconds": 6296.87,
+              "inS": 0,
+              "title": "NWA Clash Of The Champions 8 Fall Brawl 1989 12-09-1989"
+            },
+            {
+              "archiveID": "nwa-clash-of-the-champions-7-guts-and-glory-14-06-1989",
+              "file": "NWA Clash Of The Champions 7 Guts And Glory 14-06-1989.ia.mp4",
+              "duration": 7710,
+              "measuredSeconds": 7710.4,
+              "inS": 0,
+              "title": "NWA Clash Of The Champions 7 Guts And Glory 14-06-1989"
+            },
+            {
+              "archiveID": "wcw-monday-nitro-9-4-1995-hd",
+              "file": "WCW_Monday_Nitro_9_4_1995_HD.ia.mp4",
+              "duration": 2704,
+              "measuredSeconds": 2704.2,
+              "inS": 0,
+              "title": "WCW Monday Nitro Ep.1 1995 HD"
+            },
+            {
+              "archiveID": "nwa-clash-of-the-champions-2-miami-mayhem-08-06-1988",
+              "file": "NWA Clash Of The Champions 2  Miami Mayhem 08-06-1988.ia.mp4",
+              "duration": 6356,
+              "measuredSeconds": 6356.13,
+              "inS": 0,
+              "title": "NWA Clash Of The Champions 2 Miami Mayhem 08-06-1988"
+            },
+            {
+              "archiveID": "nwa-clash-of-the-champions-6-ragin-cajun-02-04-1989",
+              "file": "NWA Clash Of The Champions 6 Ragin' Cajun 02-04-1989.ia.mp4",
+              "duration": 7770,
+              "measuredSeconds": 7770.7,
+              "inS": 0,
+              "title": "NWA Clash Of The Champions 6 Ragin' Cajun 02-04-1989"
+            },
+            {
+              "archiveID": "nwa-clash-of-the-champions-9-new-york-knock-out-15-11-1989",
+              "file": "NWA Clash Of The Champions 9 New York Knock Out 15-11-1989.ia.mp4",
+              "duration": 6757,
+              "measuredSeconds": 6757.13,
+              "inS": 0,
+              "title": "NWA Clash Of The Champions 9 New York Knock Out 15-11-1989"
+            },
+            {
+              "archiveID": "glow_s1_ep22",
+              "file": "glow_s1_ep22.mp4",
+              "duration": 3070,
+              "measuredSeconds": 3070.7,
+              "inS": 0,
+              "title": "GLOW Season 1 Episode 22 VHS recording with commercials 1986"
+            },
+            {
+              "archiveID": "nitro-girls-swimsuit-calendar-special-vhs",
+              "file": "Nitro Girls Swimsuit Calendar Special VHS.mp4",
+              "duration": 3524,
+              "measuredSeconds": 3524.72,
+              "inS": 0,
+              "title": "Nitro Girls Swimsuit Calendar Special (VHS) - 1999"
+            },
+            {
+              "archiveID": "tele91-_kecNpQPRp8",
+              "file": "_kecNpQPRp8.mp4",
+              "duration": 527,
+              "measuredSeconds": 527.17,
+              "inS": 0,
+              "title": "WWF Undertaker vs Bam Bam Bigelow Superstars 1993"
+            },
+            {
+              "archiveID": "mid-south-promos-hd",
+              "file": "mid south promosHD.ia.mp4",
+              "duration": 805,
+              "measuredSeconds": 805.76,
+              "inS": 0,
+              "title": "Restored Mid-South Wrestling Promo Segment - July 1984"
+            },
+            {
+              "archiveID": "wwfoldschooltitles",
+              "file": "02. WWF Intercontinental Belt.ia.mp4",
+              "duration": 6053,
+              "measuredSeconds": 6053.59,
+              "inS": 0,
+              "title": "WWF Tag Team Champions & Intercontinental Belt VHS Comps 1986 - 1987"
+            },
+            {
+              "archiveID": "wwfoldschooltitles",
+              "file": "01. WWF Tag Team Champions.ia.mp4",
+              "duration": 6875,
+              "measuredSeconds": 6875.87,
+              "inS": 0,
+              "title": "WWF Tag Team Champions & Intercontinental Belt VHS Comps 1986 - 1987"
+            },
+            {
+              "archiveID": "wwf-this-tuesday-in-texas",
+              "file": "WWF This Tuesday In Texas.mp4",
+              "duration": 5544,
+              "measuredSeconds": 5544.99,
+              "inS": 0,
+              "title": "WWF This Tuesday In Texas"
+            },
+            {
+              "archiveID": "wwf-shotgun-kurrgan-vs-es-9-12-98",
+              "file": "WWF Shotgun Kurrgan vs ES.mp4",
+              "duration": 272,
+              "measuredSeconds": 272.28,
+              "inS": 0,
+              "title": "WWF Shotgun Kurrgan Match (9/12/98)"
+            },
+            {
+              "archiveID": "the-rock-in-a-battle-royal-wwf-raw-is-war-san-jose-9-14-98-wwf-satellite-feed-leak",
+              "file": "The Rock in a Battle Royal WWF RAW IS WAR San Jose, 9-14-98 WWF Satellite Feed (Leak).ia.mp4",
+              "duration": 679,
+              "measuredSeconds": 679.16,
+              "inS": 0,
+              "title": "The Rock in a Battle Royal WWF RAW IS WAR San Jose, 9-14-98 WWF Satellite Feed ("
             }
           ]
         }
