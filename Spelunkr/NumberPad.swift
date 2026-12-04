@@ -9,7 +9,12 @@ struct NumberPad: View {
 
     @FocusState private var focusedKey: String?
 
-    private let keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "OK"]
+    private let rows = [
+        ["1", "2", "3"],
+        ["4", "5", "6"],
+        ["7", "8", "9"],
+        ["⌫", "0", "OK"],
+    ]
 
     var body: some View {
         VStack(alignment: .trailing, spacing: 14) {
@@ -23,31 +28,61 @@ struct NumberPad: View {
                     .font(.system(size: 20, weight: .medium, design: .rounded))
                     .foregroundStyle(Color(red: 0.95, green: 0.55, blue: 0.42))
             }
-            LazyVGrid(columns: Array(repeating: GridItem(.fixed(88), spacing: 10), count: 3), spacing: 10) {
-                ForEach(keys, id: \.self) { key in
-                    Button(key) {
-                        switch key {
-                        case "⌫":
-                            onBackspace()
-                        case "OK":
-                            onConfirm()
-                        default:
-                            if let digit = Int(key) {
-                                onDigit(digit)
+            VStack(spacing: 10) {
+                ForEach(rows, id: \.self) { row in
+                    HStack(spacing: 10) {
+                        ForEach(row, id: \.self) { key in
+                            Button(key) {
+                                press(key)
+                            }
+                            .buttonStyle(PadKeyStyle())
+                            .focused($focusedKey, equals: key)
+                            .accessibilityIdentifier("pad-\(key)")
+                            .onMoveCommand { direction in
+                                if let next = neighbor(of: key, moving: direction) {
+                                    focusedKey = next
+                                }
                             }
                         }
                     }
-                    .buttonStyle(PadKeyStyle())
-                    .focused($focusedKey, equals: key)
-                    .accessibilityIdentifier("pad-\(key)")
                 }
             }
         }
         .padding(22)
         .background(Color(red: 0.08, green: 0.09, blue: 0.13).opacity(0.94), in: RoundedRectangle(cornerRadius: 18))
         .accessibilityIdentifier("number-pad")
+        .focusSection()
         .onAppear { focusedKey = "1" }
         .defaultFocus($focusedKey, "1")
+    }
+
+    private func press(_ key: String) {
+        switch key {
+        case "⌫":
+            onBackspace()
+        case "OK":
+            onConfirm()
+        default:
+            if let digit = Int(key) {
+                onDigit(digit)
+            }
+        }
+    }
+
+    /// Remote moves stay on the grid. A lazy grid was dropping Down between rows.
+    private func neighbor(of key: String, moving direction: MoveCommandDirection) -> String? {
+        guard let row = rows.firstIndex(where: { $0.contains(key) }),
+              let column = rows[row].firstIndex(of: key) else { return nil }
+        let target: (row: Int, column: Int)
+        switch direction {
+        case .left: target = (row, column - 1)
+        case .right: target = (row, column + 1)
+        case .up: target = (row - 1, column)
+        case .down: target = (row + 1, column)
+        default: return nil
+        }
+        guard rows.indices.contains(target.row), rows[target.row].indices.contains(target.column) else { return nil }
+        return rows[target.row][target.column]
     }
 }
 

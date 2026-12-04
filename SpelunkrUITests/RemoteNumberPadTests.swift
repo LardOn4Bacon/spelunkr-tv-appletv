@@ -27,23 +27,26 @@ final class RemoteNumberPadTests: XCTestCase {
         waitForExpectations(timeout: 4)
 
         // 1, down, right is 5.
-        remote.press(.down)
-        Thread.sleep(forTimeInterval: 0.35)
-        remote.press(.right)
-        Thread.sleep(forTimeInterval: 0.35)
+        move(remote, .down, onto: "pad-4")
+        move(remote, .right, onto: "pad-5")
         remote.press(.select)
-        Thread.sleep(forTimeInterval: 0.35)
 
         // 5, down, down is 0. The third digit commits 500.
-        remote.press(.down)
-        Thread.sleep(forTimeInterval: 0.35)
-        remote.press(.down)
-        Thread.sleep(forTimeInterval: 0.35)
+        move(remote, .down, onto: "pad-8")
+        move(remote, .down, onto: "pad-0")
         remote.press(.select)
-        Thread.sleep(forTimeInterval: 0.35)
         remote.press(.select)
 
-        XCTAssertTrue(app.staticTexts["Suplex"].waitForExistence(timeout: 8))
-        XCTAssertTrue(app.staticTexts["500"].exists)
+        let digits = app.staticTexts["pad-digits"].label
+        XCTAssertTrue(app.staticTexts["Suplex"].waitForExistence(timeout: 8), "digits were \(digits). \(app.debugDescription)")
+        XCTAssertTrue(app.staticTexts["500"].exists, app.debugDescription)
+    }
+
+    private func move(_ remote: XCUIRemote, _ button: XCUIRemote.Button, onto identifier: String) {
+        remote.press(button)
+        let target = XCUIApplication().buttons[identifier]
+        let focused = NSPredicate(format: "hasFocus == true")
+        expectation(for: focused, evaluatedWith: target, handler: nil)
+        waitForExpectations(timeout: 3)
     }
 }
