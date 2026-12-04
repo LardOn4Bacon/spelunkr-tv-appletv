@@ -36,7 +36,11 @@ final class PlaybackUITests: XCTestCase {
         press(remote, .down, whileFocused: "pad-8")
         press(remote, .select, whileFocused: "pad-0")
         press(remote, .select, whileFocused: "pad-0")
-        XCTAssertTrue(app.staticTexts["Suplex"].waitForExistence(timeout: 8))
+        // The banner fades a few seconds after the tune. Left brings it back.
+        if !app.staticTexts["Suplex"].waitForExistence(timeout: 2) {
+            remote.press(.left)
+        }
+        XCTAssertTrue(app.staticTexts["Suplex"].waitForExistence(timeout: 6))
         waitUntilReady(app)
     }
 
