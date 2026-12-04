@@ -23,7 +23,11 @@ final class RemoteNumberPadTests: XCTestCase {
         press(remote, .select, whileFocused: "pad-0")
         press(remote, .select, whileFocused: "pad-0")
 
-        XCTAssertTrue(app.staticTexts["Suplex"].waitForExistence(timeout: 8), focusReport())
+        // The banner fades a few seconds after the tune. Left brings the name back.
+        if !app.staticTexts["Suplex"].waitForExistence(timeout: 2) {
+            remote.press(.left)
+        }
+        XCTAssertTrue(app.staticTexts["Suplex"].waitForExistence(timeout: 6), focusReport())
         XCTAssertTrue(app.staticTexts["500"].exists, focusReport())
     }
 
