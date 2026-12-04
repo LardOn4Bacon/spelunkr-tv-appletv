@@ -116,7 +116,8 @@ private final class PlayerHostView: UIView {
     var playerLayer: AVPlayerLayer { layer as! AVPlayerLayer }
 }
 
-/// StateObject needs an ObservableObject. The bridge itself stays a plain class.
+/// StateObject needs an ObservableObject. The bridge is main-actor isolated because it owns AVPlayer.
+@MainActor
 private final class PlayerBridgeHolder: ObservableObject {
     let bridge = ArchivePlayerBridge()
 }
