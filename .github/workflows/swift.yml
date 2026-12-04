@@ -1,0 +1,43 @@
+name: Swift
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: swift test (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux
+            os: ubuntu-24.04
+            setup: swift
+          - name: macOS
+            os: macos-latest
+            setup: xcode
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        if: matrix.setup == 'xcode'
+        run: |
+          if [ -d /Applications/Xcode.app ]; then
+            sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          fi
+          xcode-select -p
+          swift --version
+
+      - name: Install Swift
+        if: matrix.setup == 'swift'
+        uses: swift-actions/setup-swift@v2
+        with:
+          # Newest release this action's version list ships. The package is tools-version 5.9.
+          swift-version: "6.2.1"
+
+      - name: Test
+        run: |
+          swift --version
+          swift test

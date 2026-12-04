@@ -1,0 +1,272 @@
+{
+  "note": "Own lineup for the sync engine. duration is the on-air length in whole seconds, floored from the real file and never longer. measuredSeconds is the probed length and is not read by the scheduler. inS is the whole-second start inside the file.",
+  "gapSeconds": 8,
+  "channels": [
+    {
+      "id": "saturday-morning",
+      "dial": 2,
+      "name": "Saturday Morning",
+      "theme": "Cartoon pictures in the Saturday-morning style",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "the-skeleton-dance_1929",
+              "file": "the-skeleton-dance_1929.ia.mp4",
+              "duration": 331,
+              "measuredSeconds": 331.276063,
+              "inS": 0,
+              "title": "The Skeleton Dance"
+            },
+            {
+              "archiveID": "wacky-tunes-episode-9-the-karnival-kid",
+              "file": "wacky tunes episode 9 the karnival kid.mp4",
+              "duration": 470,
+              "measuredSeconds": 470.35,
+              "inS": 0,
+              "title": "The Karnival Kid"
+            },
+            {
+              "archiveID": "the-barn-dance",
+              "file": "The Barn Dance.mp4",
+              "duration": 417,
+              "measuredSeconds": 417.448345,
+              "inS": 0,
+              "title": "The Barn Dance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "happy-trees",
+      "dial": 12,
+      "name": "Happy Trees",
+      "theme": "Bob Ross's The Joy of Painting",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "the-joy-of-painting-ii-uk-fanmade-vhs-1987",
+              "file": "Fanmade Tape 1 - CHAPTER I.ia.mp4",
+              "duration": 4647,
+              "measuredSeconds": 4647.77,
+              "inS": 0,
+              "title": "The Joy of Painting, chapter I"
+            },
+            {
+              "archiveID": "the-joy-of-painting-ii-uk-fanmade-vhs-1987",
+              "file": "Fanmade Tape 2 - CHAPTER II.ia.mp4",
+              "duration": 3203,
+              "measuredSeconds": 3203.64,
+              "inS": 0,
+              "title": "The Joy of Painting, chapter II"
+            },
+            {
+              "archiveID": "the-joy-of-painting-ii-uk-fanmade-vhs-1987",
+              "file": "Fanmade Tape 3 - CHAPTER III.ia.mp4",
+              "duration": 3192,
+              "measuredSeconds": 3192.58,
+              "inS": 0,
+              "title": "The Joy of Painting, chapter III"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-chronicles",
+      "dial": 13,
+      "name": "Computer Chronicles",
+      "theme": "Episodes of the PBS computer series that ran from 1983 to 2002",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "CC517_commodore_64",
+              "file": "CC517_commodore_64.mp4",
+              "duration": 1711,
+              "measuredSeconds": 1711.65,
+              "inS": 0,
+              "title": "Commodore 64"
+            },
+            {
+              "archiveID": "TheMacin1985",
+              "file": "TheMacin1985.mp4",
+              "duration": 1773,
+              "measuredSeconds": 1773.31,
+              "inS": 0,
+              "title": "The Macintosh Computer"
+            },
+            {
+              "archiveID": "Computer1984_4",
+              "file": "Computer1984_4.mp4",
+              "duration": 1732,
+              "measuredSeconds": 1732.752,
+              "inS": 0,
+              "title": "Computer Games"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nature-preserve",
+      "dial": 25,
+      "name": "Nature Preserve",
+      "theme": "Nature studies and films about wild places",
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "yellowstone_national_park",
+              "file": "yellowstone_national_park.mp4",
+              "duration": 419,
+              "measuredSeconds": 419.886133,
+              "inS": 0,
+              "title": "Yellowstone National Park"
+            },
+            {
+              "archiveID": "Dayatthe1928",
+              "file": "Dayatthe1928.mp4",
+              "duration": 534,
+              "measuredSeconds": 534.43,
+              "inS": 0,
+              "title": "A Day at the River"
+            },
+            {
+              "archiveID": "BirdsofP1938",
+              "file": "BirdsofP1938.mp4",
+              "duration": 624,
+              "measuredSeconds": 624.12,
+              "inS": 0,
+              "title": "Birds of Prey"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "homeroom",
+      "dial": 95,
+      "name": "Homeroom",
+      "theme": "Classroom guidance films from the 1950s onward",
+      "block": { "lengthSeconds": 1200, "cardSeconds": 5 },
+      "versions": [
+        {
+          "effectiveAt": "2026-01-01T00:00:00Z",
+          "epoch": "2026-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "DateWith1950",
+              "file": "DateWith1950.mp4",
+              "duration": 600,
+              "measuredSeconds": 600.132867,
+              "inS": 0,
+              "title": "A Date with Your Family"
+            },
+            {
+              "archiveID": "SocialCo1951",
+              "file": "SocialCo1951.mp4",
+              "duration": 617,
+              "measuredSeconds": 617.05,
+              "inS": 0,
+              "title": "Social Courtesy"
+            },
+            {
+              "archiveID": "FoodDoesntFly",
+              "file": "FoodDoesntFly.mp4",
+              "duration": 460,
+              "measuredSeconds": 460.48,
+              "inS": 0,
+              "title": "Food Doesn't Fly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fallout-shelter",
+      "dial": 97,
+      "name": "Fallout Shelter",
+      "theme": "Civil-defense instruction from the Cold War",
+      "versions": [
+        {
+          "effectiveAt": "2024-01-01T00:00:00Z",
+          "epoch": "2024-01-01T00:00:00Z",
+          "startIndex": 0,
+          "items": [
+            {
+              "archiveID": "DuckandC1951",
+              "file": "DuckandC1951.ia.mp4",
+              "duration": 554,
+              "measuredSeconds": 554.988322,
+              "inS": 0,
+              "title": "Duck and Cover"
+            },
+            {
+              "archiveID": "AtomicAl1951",
+              "file": "AtomicAl1951.mp4",
+              "duration": 634,
+              "measuredSeconds": 634.03,
+              "inS": 0,
+              "title": "Atomic Alert"
+            },
+            {
+              "archiveID": "Survival1951",
+              "file": "Survival1951.mp4",
+              "duration": 525,
+              "measuredSeconds": 525.73,
+              "inS": 0,
+              "title": "Survival Under Atomic Attack"
+            }
+          ]
+        },
+        {
+          "effectiveAt": "2026-06-01T00:00:00Z",
+          "epoch": "2026-06-01T00:00:00Z",
+          "startIndex": 1,
+          "items": [
+            {
+              "archiveID": "DuckandC1951",
+              "file": "DuckandC1951.ia.mp4",
+              "duration": 554,
+              "measuredSeconds": 554.988322,
+              "inS": 0,
+              "title": "Duck and Cover"
+            },
+            {
+              "archiveID": "AtomicAl1951",
+              "file": "AtomicAl1951.mp4",
+              "duration": 634,
+              "measuredSeconds": 634.03,
+              "inS": 0,
+              "title": "Atomic Alert"
+            },
+            {
+              "archiveID": "Survival1951",
+              "file": "Survival1951.mp4",
+              "duration": 525,
+              "measuredSeconds": 525.73,
+              "inS": 0,
+              "title": "Survival Under Atomic Attack"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
