@@ -3,10 +3,21 @@ import SwiftUI
 import UIKit
 import SpelunkrCore
 
+private enum PlayerFocus: Hashable {
+    case surf
+}
+
 struct PlayerScreen: View {
     @StateObject private var controller: PlayerController
     @StateObject private var bridge = PlayerBridgeHolder()
+    @FocusState private var playerFocus: PlayerFocus?
     @State private var showOverlay = true
+    @State private var showGuide = false
+    @State private var showPad = false
+    @State private var digits = DigitEntry()
+    @State private var noChannelHint: String?
+    @State private var hintUntil: Date?
+    @State private var playPause = PlayPauseGesture()
 
     init(lineup: Lineup? = nil, now: @escaping () -> WallTime = SystemClock.now) {
         let resolved = lineup ?? ((try? Lineup.sample()) ?? Lineup(gapSeconds: 8, channels: []))
@@ -19,23 +30,75 @@ struct PlayerScreen: View {
             PlayerLayerView(player: bridge.bridge.player)
                 .ignoresSafeArea()
             cover
-            if showOverlay {
-                ChannelOverlay(banner: controller.channel)
+            if !showGuide && !showPad {
+                Color.clear
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .contentShape(Rectangle())
+                    .focusable()
+                    .focused($playerFocus, equals: .surf)
+                    .onMoveCommand { direction in
+                        switch direction {
+                        case .up:
+                            controller.channelUp()
+                        case .down:
+                            controller.channelDown()
+                        default:
+                            break
+                        }
+                    }
+            }
+            if showOverlay && !showGuide {
+                ChannelOverlay(banner: controller.channel, onLast: jumpToLast, onNumbers: { showPad = true })
                     .transition(.opacity)
+            }
+            if showPad && !showGuide {
+                VStack {
+                    Spacer()
+                    HStack {
+                        Spacer()
+                        NumberPad(
+                            digits: digits.digits,
+                            hint: noChannelHint,
+                            onDigit: type,
+                            onBackspace: backspace,
+                            onConfirm: confirmDigits
+                        )
+                        .padding(48)
+                    }
+                }
+            }
+            if showGuide {
+                GuideScreen(
+                    lineup: controller.scheduleLineup,
+                    now: { controller.currentTime() },
+                    tunedChannelID: controller.channel.id,
+                    onTune: tuneFromGuide
+                )
             }
         }
         .ignoresSafeArea()
-        .focusable()
-        .onMoveCommand { direction in
-            switch direction {
-            case .up:
-                controller.channelUp()
-            case .down:
-                controller.channelDown()
-            default:
-                break
+        .onExitCommand {
+            if showPad {
+                showPad = false
+            } else if showGuide {
+                showGuide = false
+            } else {
+                showGuide = true
+                showPad = false
             }
         }
+        .onPlayPauseCommand {
+            if playPause.press(at: Date()) {
+                jumpToLast()
+            }
+        }
+        .onKeyPress(characters: .decimalDigits) { press in
+            guard let digit = press.characters.first?.wholeNumberValue else { return .ignored }
+            showPad = true
+            type(digit)
+            return .handled
+        }
+        .onAppear { playerFocus = .surf }
         .task {
             bridge.bridge.onReady = { controller.noteReady() }
             bridge.bridge.onFailed = { controller.noteFailure() }
@@ -44,13 +107,69 @@ struct PlayerScreen: View {
             while !Task.isCancelled {
                 controller.sync(playerMediaSeconds: bridge.bridge.currentMediaSeconds())
                 bridge.bridge.apply(controller.playbackRequest)
+                var entry = digits
+                if let committed = entry.tick(at: controller.currentTime()) {
+                    digits = entry
+                    apply(committed)
+                }
+                if let hintUntil, Date() >= hintUntil {
+                    noChannelHint = nil
+                    self.hintUntil = nil
+                }
                 try? await Task.sleep(nanoseconds: 500_000_000)
             }
         }
         .task(id: controller.channel.id) {
             showOverlay = true
             try? await Task.sleep(nanoseconds: 4_000_000_000)
-            showOverlay = false
+            if !showPad {
+                showOverlay = false
+            }
+        }
+    }
+
+    private func type(_ digit: Int) {
+        var entry = digits
+        let result = entry.type(digit, at: controller.currentTime())
+        digits = entry
+        apply(result)
+    }
+
+    private func backspace() {
+        var entry = digits
+        _ = entry.backspace(at: controller.currentTime())
+        digits = entry
+        noChannelHint = nil
+    }
+
+    private func confirmDigits() {
+        var entry = digits
+        guard let result = entry.confirm() else { return }
+        digits = entry
+        apply(result)
+    }
+
+    private func apply(_ result: DigitEntry.Result) {
+        guard case .commit(let dial) = result else { return }
+        if controller.tune(dial: dial) {
+            noChannelHint = nil
+            showPad = false
+            showGuide = false
+        } else {
+            noChannelHint = "No channel"
+            hintUntil = Date().addingTimeInterval(1.5)
+        }
+    }
+
+    private func tuneFromGuide(_ channelID: String) {
+        controller.tune(channelID: channelID)
+        showGuide = false
+    }
+
+    private func jumpToLast() {
+        if controller.jumpToLastChannel() {
+            showPad = false
+            showGuide = false
         }
     }
 
@@ -74,6 +193,8 @@ struct PlayerScreen: View {
 
 private struct ChannelOverlay: View {
     var banner: ChannelBanner
+    var onLast: () -> Void
+    var onNumbers: () -> Void
 
     var body: some View {
         HStack(spacing: 16) {
@@ -83,6 +204,10 @@ private struct ChannelOverlay: View {
             Text(banner.name)
                 .font(.system(size: 32, weight: .medium, design: .rounded))
                 .foregroundStyle(Color(red: 0.96, green: 0.94, blue: 0.90))
+            Button("Last", action: onLast)
+                .buttonStyle(OverlayButtonStyle())
+            Button("Numbers", action: onNumbers)
+                .buttonStyle(OverlayButtonStyle())
         }
         .padding(.horizontal, 28)
         .padding(.vertical, 16)
@@ -90,6 +215,26 @@ private struct ChannelOverlay: View {
         .padding(48)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Channel \(banner.dialLabel), \(banner.name)")
+    }
+}
+
+private struct OverlayButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        OverlayButtonBody(configuration: configuration)
+    }
+}
+
+private struct OverlayButtonBody: View {
+    @Environment(\.isFocused) private var focused
+    var configuration: ButtonStyleConfiguration
+
+    var body: some View {
+        configuration.label
+            .font(.system(size: 20, weight: .semibold, design: .rounded))
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(focused ? Color(red: 0.90, green: 0.70, blue: 0.36) : Color.white.opacity(0.12), in: Capsule())
+            .foregroundStyle(focused ? Color.black : Color.white)
     }
 }
 

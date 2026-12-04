@@ -139,6 +139,28 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertEqual(request.seekGeneration, 2)
     }
 
+    func testLastChannelSwapsBackAndAnUnknownDialStaysPut() {
+        let clock = ClockBox(0)
+        let controller = PlayerController(lineup: lineup(), now: { clock.now() })
+        XCTAssertFalse(controller.jumpToLastChannel())
+        XCTAssertEqual(controller.channel.name, "First")
+        XCTAssertFalse(controller.tune(dial: 999))
+        XCTAssertEqual(controller.channel.name, "First")
+
+        controller.channelUp()
+        XCTAssertEqual(controller.channel.name, "Second")
+        XCTAssertTrue(controller.jumpToLastChannel())
+        XCTAssertEqual(controller.channel.name, "First")
+        XCTAssertTrue(controller.jumpToLastChannel())
+        XCTAssertEqual(controller.channel.name, "Second")
+
+        XCTAssertTrue(controller.tune(dial: 100))
+        XCTAssertEqual(controller.channel.name, "Third")
+        XCTAssertTrue(controller.tune(channelID: "first"))
+        XCTAssertEqual(controller.channel.name, "First")
+        XCTAssertEqual(controller.lastChannelID, "third")
+    }
+
     func testSampleLineupTunesSaturdayMorningAtItsEpoch() throws {
         let lineup = try Lineup.sample()
         let epoch = try XCTUnwrap(WallTime(iso8601: "2026-01-01T00:00:00Z")).unixMilliseconds

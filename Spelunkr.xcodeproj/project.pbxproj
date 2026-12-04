@@ -13,7 +13,13 @@
 		AA0000000000000000000033 /* StationCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000023 /* StationCards.swift */; };
 		AA0000000000000000000034 /* ArchivePlayerBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000024 /* ArchivePlayerBridge.swift */; };
 		AA0000000000000000000035 /* ArchiveClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000025 /* ArchiveClock.swift */; };
+		AA000000000000000000003A /* GuideLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000028 /* GuideLayout.swift */; };
+		AA000000000000000000003B /* DigitEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000029 /* DigitEntry.swift */; };
+		AA000000000000000000003C /* GuideScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000002A /* GuideScreen.swift */; };
+		AA000000000000000000003D /* NumberPad.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000002B /* NumberPad.swift */; };
 		AA0000000000000000000036 /* PlayerControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000026 /* PlayerControllerTests.swift */; };
+		AA000000000000000000003E /* GuideLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000002C /* GuideLayoutTests.swift */; };
+		AA000000000000000000003F /* DigitEntryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000002D /* DigitEntryTests.swift */; };
 		AA0000000000000000000037 /* ArchivePlaybackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000027 /* ArchivePlaybackTests.swift */; };
 		AA0000000000000000000038 /* SpelunkrCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA000000000000000000000F /* SpelunkrCore */; };
 /* End PBXBuildFile section */
@@ -37,7 +43,13 @@
 		AA0000000000000000000023 /* StationCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StationCards.swift; sourceTree = "<group>"; };
 		AA0000000000000000000024 /* ArchivePlayerBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchivePlayerBridge.swift; sourceTree = "<group>"; };
 		AA0000000000000000000025 /* ArchiveClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveClock.swift; sourceTree = "<group>"; };
+		AA0000000000000000000028 /* GuideLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideLayout.swift; sourceTree = "<group>"; };
+		AA0000000000000000000029 /* DigitEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DigitEntry.swift; sourceTree = "<group>"; };
+		AA000000000000000000002A /* GuideScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideScreen.swift; sourceTree = "<group>"; };
+		AA000000000000000000002B /* NumberPad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberPad.swift; sourceTree = "<group>"; };
 		AA0000000000000000000026 /* PlayerControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerControllerTests.swift; sourceTree = "<group>"; };
+		AA000000000000000000002C /* GuideLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideLayoutTests.swift; sourceTree = "<group>"; };
+		AA000000000000000000002D /* DigitEntryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DigitEntryTests.swift; sourceTree = "<group>"; };
 		AA0000000000000000000027 /* ArchivePlaybackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchivePlaybackTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -69,6 +81,10 @@
 				AA0000000000000000000023 /* StationCards.swift */,
 				AA0000000000000000000024 /* ArchivePlayerBridge.swift */,
 				AA0000000000000000000025 /* ArchiveClock.swift */,
+				AA0000000000000000000028 /* GuideLayout.swift */,
+				AA0000000000000000000029 /* DigitEntry.swift */,
+				AA000000000000000000002A /* GuideScreen.swift */,
+				AA000000000000000000002B /* NumberPad.swift */,
 			);
 			path = Spelunkr;
 			sourceTree = "<group>";
@@ -78,6 +94,8 @@
 			children = (
 				AA0000000000000000000026 /* PlayerControllerTests.swift */,
 				AA0000000000000000000027 /* ArchivePlaybackTests.swift */,
+				AA000000000000000000002C /* GuideLayoutTests.swift */,
+				AA000000000000000000002D /* DigitEntryTests.swift */,
 			);
 			path = SpelunkrTests;
 			sourceTree = "<group>";
@@ -193,6 +211,10 @@
 				AA0000000000000000000033 /* StationCards.swift in Sources */,
 				AA0000000000000000000034 /* ArchivePlayerBridge.swift in Sources */,
 				AA0000000000000000000035 /* ArchiveClock.swift in Sources */,
+				AA000000000000000000003A /* GuideLayout.swift in Sources */,
+				AA000000000000000000003B /* DigitEntry.swift in Sources */,
+				AA000000000000000000003C /* GuideScreen.swift in Sources */,
+				AA000000000000000000003D /* NumberPad.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -202,6 +224,8 @@
 			files = (
 				AA0000000000000000000036 /* PlayerControllerTests.swift in Sources */,
 				AA0000000000000000000037 /* ArchivePlaybackTests.swift in Sources */,
+				AA000000000000000000003E /* GuideLayoutTests.swift in Sources */,
+				AA000000000000000000003F /* DigitEntryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
