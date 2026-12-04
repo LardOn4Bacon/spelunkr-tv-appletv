@@ -108,11 +108,33 @@ jobs:
             -scheme Spelunkr \
             -destination "platform=tvOS Simulator,id=${UDID}" \
             -derivedDataPath build/tvos \
+            -resultBundlePath build/TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="-" \
             2>&1 | tee build/simulator-test.log
           python3 scripts/check_actool_log.py build/simulator-test.log
+
+      - name: Export guide screenshots
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p shots
+          if [ -d build/TestResults.xcresult ]; then
+            xcrun xcresulttool export attachments \
+              --path build/TestResults.xcresult \
+              --output-path shots \
+              || true
+            find shots -type f -print
+          fi
+
+      - name: Upload guide screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-screenshots
+          path: shots
+          if-no-files-found: ignore
 
       - name: Release build for a generic Apple TV
         run: |
