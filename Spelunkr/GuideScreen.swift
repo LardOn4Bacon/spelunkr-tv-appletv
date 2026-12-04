@@ -1,6 +1,20 @@
 import SwiftUI
 import SpelunkrCore
 
+enum GuideMetrics {
+    /// Overscan margin. The parent ignores the system safe area, so the guide insets itself.
+    static let horizontalInset: CGFloat = 64
+    static let verticalInset: CGFloat = 44
+    static let channelColumnWidth: CGFloat = 300
+    static let rowHeight: CGFloat = 112
+    static let rowSpacing: CGFloat = 22
+    static let cellHeight: CGFloat = 86
+    static let cellSpacing: CGFloat = 8
+    static let minimumCellWidth: CGFloat = 160
+    static let rulerHeight: CGFloat = 28
+    static let detailHeight: CGFloat = 56
+}
+
 struct GuideScreen: View {
     var lineup: Lineup
     var now: () -> WallTime
@@ -9,15 +23,24 @@ struct GuideScreen: View {
 
     @State private var zoom = GuideZoom.threeHours
     @State private var pinnedStart: WallTime?
+    @State private var focusedProgram: GuideProgram?
 
     var body: some View {
         let moment = now()
         let window = currentWindow(at: moment)
-        VStack(alignment: .leading, spacing: 12) {
+        let detail = focusedProgram ?? currentProgram(at: moment, window: window)
+        VStack(alignment: .leading, spacing: 0) {
             header(window: window, now: moment)
+            detailStrip(detail)
+                .padding(.top, 14)
             timeRuler(window: window)
+                .padding(.top, 12)
+            Rectangle()
+                .fill(Color.white.opacity(0.14))
+                .frame(height: 1)
+                .padding(.top, 8)
             ScrollView {
-                VStack(spacing: 8) {
+                VStack(spacing: GuideMetrics.rowSpacing) {
                     ForEach(lineup.channelsInDialOrder, id: \.id) { channel in
                         GuideRow(
                             channel: channel,
@@ -25,16 +48,20 @@ struct GuideScreen: View {
                             window: window,
                             now: moment,
                             isTuned: channel.id == tunedChannelID,
-                            onTune: onTune
+                            onTune: onTune,
+                            onFocus: { focusedProgram = $0 }
                         )
                         .focusSection()
                     }
                 }
-                .padding(.bottom, 24)
+                .padding(.vertical, 12)
             }
+            .padding(.top, 8)
         }
-        .padding(.horizontal, 36)
-        .padding(.top, 28)
+        .padding(.horizontal, GuideMetrics.horizontalInset)
+        .padding(.top, GuideMetrics.verticalInset)
+        .padding(.bottom, GuideMetrics.verticalInset)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(Color(red: 0.05, green: 0.06, blue: 0.09))
     }
 
@@ -43,49 +70,92 @@ struct GuideScreen: View {
         return GuideWindow(start: start, zoom: zoom).clamped(to: moment)
     }
 
-    private func header(window: GuideWindow, now moment: WallTime) -> some View {
-        HStack(spacing: 16) {
-            Text("Guide")
-                .font(.system(size: 34, weight: .semibold, design: .rounded))
-                .foregroundStyle(Color(red: 0.96, green: 0.94, blue: 0.90))
-            Spacer()
-            ForEach(GuideZoom.allCases, id: \.rawValue) { option in
-                Button(option == .oneHour ? "1h" : option == .threeHours ? "3h" : "6h") {
-                    zoom = option
-                    pinnedStart = currentWindow(at: moment).zoomed(to: option, now: moment).start
-                }
-                .buttonStyle(GuideChromeStyle(selected: option == zoom))
-            }
-            Button("Earlier") {
-                pinnedStart = window.shifted(byHalfHours: -1, now: moment).start
-            }
-            .buttonStyle(GuideChromeStyle(selected: false))
-            .disabled(window.start <= GuideWindow.floorToHalfHour(moment))
-            Button("Later") {
-                pinnedStart = window.shifted(byHalfHours: 1, now: moment).start
-            }
-            .buttonStyle(GuideChromeStyle(selected: false))
-            .disabled(window.end.unixMilliseconds >= moment.unixMilliseconds + GuideWindow.lookaheadMs)
+    private func currentProgram(at moment: WallTime, window: GuideWindow) -> GuideProgram? {
+        guard let channel = lineup.channel(id: tunedChannelID) else { return nil }
+        return GuideLayout.programs(on: channel, lineup: lineup, window: window).first { program in
+            program.startsAt.unixMilliseconds <= moment.unixMilliseconds
+                && program.endsAt.unixMilliseconds > moment.unixMilliseconds
         }
+    }
+
+    private func header(window: GuideWindow, now moment: WallTime) -> some View {
+        HStack(alignment: .center, spacing: 12) {
+            Text("Guide")
+                .font(.system(size: 32, weight: .semibold, design: .rounded))
+                .foregroundStyle(Color(red: 0.96, green: 0.94, blue: 0.90))
+                .lineLimit(1)
+                .layoutPriority(1)
+            Spacer(minLength: 20)
+            HStack(spacing: 8) {
+                ForEach(GuideZoom.allCases, id: \.rawValue) { option in
+                    Button(option == .oneHour ? "1h" : option == .threeHours ? "3h" : "6h") {
+                        zoom = option
+                        pinnedStart = currentWindow(at: moment).zoomed(to: option, now: moment).start
+                    }
+                    .buttonStyle(GuideChromeStyle(selected: option == zoom))
+                }
+                Button("Earlier") {
+                    pinnedStart = window.shifted(byHalfHours: -1, now: moment).start
+                }
+                .buttonStyle(GuideChromeStyle(selected: false))
+                .disabled(window.start <= GuideWindow.floorToHalfHour(moment))
+                Button("Later") {
+                    pinnedStart = window.shifted(byHalfHours: 1, now: moment).start
+                }
+                .buttonStyle(GuideChromeStyle(selected: false))
+                .disabled(window.end.unixMilliseconds >= moment.unixMilliseconds + GuideWindow.lookaheadMs)
+            }
+            .fixedSize(horizontal: true, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func detailStrip(_ program: GuideProgram?) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 18) {
+            Text(program?.title ?? " ")
+                .font(.system(size: 26, weight: .semibold, design: .rounded))
+                .foregroundStyle(Color(red: 0.96, green: 0.94, blue: 0.90))
+                .lineLimit(1)
+                .truncationMode(.tail)
+            Spacer(minLength: 12)
+            if let program {
+                Text("\(GuideClock.label(program.startsAt)) – \(GuideClock.label(program.endsAt))")
+                    .font(.system(size: 20, weight: .medium, design: .rounded).monospacedDigit())
+                    .foregroundStyle(Color(red: 0.90, green: 0.70, blue: 0.36))
+                    .lineLimit(1)
+            }
+        }
+        .frame(height: GuideMetrics.detailHeight, alignment: .center)
+        .accessibilityIdentifier("guide-detail")
     }
 
     private func timeRuler(window: GuideWindow) -> some View {
         HStack(spacing: 0) {
-            Color.clear.frame(width: GuideRow.labelWidth)
+            Color.clear.frame(width: GuideMetrics.channelColumnWidth, height: GuideMetrics.rulerHeight)
             GeometryReader { geo in
-                ZStack(alignment: .topLeading) {
+                ZStack(alignment: .leading) {
                     ForEach(window.columnMarks(), id: \.unixMilliseconds) { mark in
                         let x = Double(mark.unixMilliseconds - window.start.unixMilliseconds) / Double(window.zoom.milliseconds)
                         Text(GuideClock.label(mark))
                             .font(.system(size: 16, weight: .medium, design: .rounded).monospacedDigit())
-                            .foregroundStyle(Color.white.opacity(0.55))
-                            .offset(x: geo.size.width * x)
+                            .foregroundStyle(Color.white.opacity(0.62))
+                            .fixedSize()
+                            .offset(x: max(0, geo.size.width * x))
                     }
                 }
             }
-            .frame(height: 24)
+            .frame(height: GuideMetrics.rulerHeight)
         }
+        .frame(height: GuideMetrics.rulerHeight)
     }
+}
+
+private struct GuideCell: Identifiable {
+    var id: String
+    var title: String
+    var fractionX: Double
+    var fractionWidth: Double
+    var program: GuideProgram
 }
 
 private struct GuideRow: View {
@@ -95,33 +165,22 @@ private struct GuideRow: View {
     var now: WallTime
     var isTuned: Bool
     var onTune: (String) -> Void
-
-    static let labelWidth: CGFloat = 250
+    var onFocus: (GuideProgram) -> Void
 
     var body: some View {
-        HStack(spacing: 0) {
+        HStack(spacing: 12) {
             Button {
                 onTune(channel.id)
             } label: {
-                HStack(spacing: 10) {
-                    Text(channel.dial < 100 ? String(format: "%02d", channel.dial) : String(channel.dial))
-                        .font(.system(size: 26, weight: .bold, design: .rounded))
-                        .foregroundStyle(Color(red: 0.90, green: 0.70, blue: 0.36))
-                    Text(channel.name)
-                        .font(.system(size: 22, weight: .medium, design: .rounded))
-                        .lineLimit(1)
-                        .foregroundStyle(Color(red: 0.96, green: 0.94, blue: 0.90))
-                    Spacer(minLength: 0)
-                }
-                .padding(.horizontal, 12)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                ChannelNameLabel(channel: channel)
             }
             .buttonStyle(GuideChromeStyle(selected: isTuned))
-            .frame(width: Self.labelWidth, height: 72)
+            .frame(width: GuideMetrics.channelColumnWidth, height: GuideMetrics.rowHeight)
 
             GeometryReader { geo in
+                let cells = collapsed(programs, width: geo.size.width)
                 ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 8)
+                    RoundedRectangle(cornerRadius: 10)
                         .fill(Color.white.opacity(0.04))
                     ForEach(window.columnMarks(), id: \.unixMilliseconds) { mark in
                         let x = Double(mark.unixMilliseconds - window.start.unixMilliseconds) / Double(window.zoom.milliseconds)
@@ -130,26 +189,23 @@ private struct GuideRow: View {
                             .frame(width: 1)
                             .offset(x: geo.size.width * x)
                     }
-                    ForEach(window.tickMarks().filter { $0.unixMilliseconds % GuideWindow.halfHourMs != 0 }, id: \.unixMilliseconds) { mark in
-                        let x = Double(mark.unixMilliseconds - window.start.unixMilliseconds) / Double(window.zoom.milliseconds)
-                        Rectangle()
-                            .fill(Color.white.opacity(0.05))
-                            .frame(width: 1)
-                            .offset(x: geo.size.width * x)
-                    }
-                    ForEach(programs) { program in
+                    ForEach(cells) { cell in
                         Button {
-                            onTune(program.channelID)
+                            onTune(cell.program.channelID)
                         } label: {
-                            Text(program.title)
-                                .font(.system(size: 18, weight: .medium, design: .rounded))
+                            Text(cell.title)
+                                .font(.system(size: 20, weight: .medium, design: .rounded))
                                 .lineLimit(1)
-                                .padding(.horizontal, 8)
+                                .truncationMode(.tail)
+                                .padding(.horizontal, 14)
                                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                         }
-                        .buttonStyle(GuideProgramStyle())
-                        .frame(width: max(geo.size.width * program.fractionWidth - 4, 12), height: 56)
-                        .offset(x: geo.size.width * program.fractionX + 2)
+                        .buttonStyle(GuideProgramStyle(onFocus: { onFocus(cell.program) }))
+                        .frame(
+                            width: max(geo.size.width * cell.fractionWidth - GuideMetrics.cellSpacing, GuideMetrics.minimumCellWidth),
+                            height: GuideMetrics.cellHeight
+                        )
+                        .offset(x: geo.size.width * cell.fractionX)
                     }
                     if let fraction = window.nowFraction(now) {
                         Rectangle()
@@ -160,8 +216,71 @@ private struct GuideRow: View {
                     }
                 }
             }
-            .frame(height: 72)
+            .frame(height: GuideMetrics.rowHeight)
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("guide-row")
+    }
+
+    /// Programs narrower than the readable minimum collapse into one ellipsis cell.
+    private func collapsed(_ programs: [GuideProgram], width: CGFloat) -> [GuideCell] {
+        let minimum = width > 0 ? Double(GuideMetrics.minimumCellWidth / width) : 0
+        var cells: [GuideCell] = []
+        var bucket: [GuideProgram] = []
+        func flush() {
+            guard let first = bucket.first else { return }
+            let start = bucket.map(\.fractionX).min() ?? first.fractionX
+            let end = bucket.map { $0.fractionX + $0.fractionWidth }.max() ?? (first.fractionX + first.fractionWidth)
+            let title = bucket.count == 1 ? first.title : "…"
+            cells.append(GuideCell(
+                id: bucket.map(\.id).joined(separator: "+"),
+                title: title,
+                fractionX: start,
+                fractionWidth: max(0, end - start),
+                program: first
+            ))
+            bucket = []
+        }
+        for program in programs {
+            if program.fractionWidth >= minimum {
+                flush()
+                cells.append(GuideCell(
+                    id: program.id,
+                    title: program.title,
+                    fractionX: program.fractionX,
+                    fractionWidth: program.fractionWidth,
+                    program: program
+                ))
+            } else {
+                bucket.append(program)
+                let start = bucket.map(\.fractionX).min() ?? 0
+                let end = bucket.map { $0.fractionX + $0.fractionWidth }.max() ?? 0
+                if end - start >= minimum {
+                    flush()
+                }
+            }
+        }
+        flush()
+        return cells
+    }
+}
+
+private struct ChannelNameLabel: View {
+    var channel: Channel
+
+    var body: some View {
+        HStack(spacing: 16) {
+            Text(channel.dial < 100 ? String(format: "%02d", channel.dial) : String(channel.dial))
+                .font(.system(size: 26, weight: .bold, design: .rounded).monospacedDigit())
+                .frame(minWidth: 58, alignment: .leading)
+            Text(channel.name)
+                .font(.system(size: 22, weight: .semibold, design: .rounded))
+                .lineLimit(1)
+                .truncationMode(.tail)
+            Spacer(minLength: 8)
+        }
+        .padding(.horizontal, 16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
 }
 
@@ -180,37 +299,48 @@ private struct GuideChromeBody: View {
 
     var body: some View {
         configuration.label
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
+            .foregroundStyle(focused ? Color.black : Color(red: 0.96, green: 0.94, blue: 0.90))
             .background(
-                RoundedRectangle(cornerRadius: 10)
+                RoundedRectangle(cornerRadius: 12)
                     .fill(focused
-                          ? Color(red: 0.90, green: 0.70, blue: 0.36)
+                          ? Color(red: 0.96, green: 0.86, blue: 0.62)
                           : Color.white.opacity(selected ? 0.16 : 0.08))
             )
-            .foregroundStyle(focused ? Color.black : Color(red: 0.96, green: 0.94, blue: 0.90))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(focused ? Color.black.opacity(0.35) : Color.clear, lineWidth: 2)
+            )
     }
 }
 
 private struct GuideProgramStyle: ButtonStyle {
+    var onFocus: () -> Void
+
     func makeBody(configuration: Configuration) -> some View {
-        GuideProgramBody(configuration: configuration)
+        GuideProgramBody(configuration: configuration, onFocus: onFocus)
     }
 }
 
 private struct GuideProgramBody: View {
     @Environment(\.isFocused) private var focused
     var configuration: ButtonStyleConfiguration
+    var onFocus: () -> Void
 
     var body: some View {
         configuration.label
             .background(
-                RoundedRectangle(cornerRadius: 8)
+                RoundedRectangle(cornerRadius: 10)
                     .fill(focused
-                          ? Color(red: 0.90, green: 0.70, blue: 0.36)
+                          ? Color(red: 0.96, green: 0.86, blue: 0.62)
                           : Color(red: 0.18, green: 0.22, blue: 0.30))
             )
             .foregroundStyle(focused ? Color.black : Color(red: 0.96, green: 0.94, blue: 0.90))
+            .scaleEffect(focused ? 1.04 : 1)
+            .shadow(color: focused ? Color.black.opacity(0.45) : .clear, radius: focused ? 8 : 0, y: focused ? 4 : 0)
+            .zIndex(focused ? 1 : 0)
+            .onChange(of: focused) { _, isFocused in
+                if isFocused { onFocus() }
+            }
     }
 }
 
