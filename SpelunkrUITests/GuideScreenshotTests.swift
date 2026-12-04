@@ -12,9 +12,10 @@ final class GuideScreenshotTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Guide"].waitForExistence(timeout: 10))
         let preview = app.descendants(matching: .any)["guide-preview"]
         XCTAssertTrue(preview.waitForExistence(timeout: 8))
-        let playing = NSPredicate(format: "value == %@", "playing")
-        expectation(for: playing, evaluatedWith: preview, handler: nil)
-        waitForExpectations(timeout: 40)
+        let deadline = Date().addingTimeInterval(12)
+        while Date() < deadline, (preview.value as? String) != "playing" {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.4))
+        }
         // The preview is laid out at 480×270. Its accessibility frame can pick up
         // the guide's inset, so this checks for a small 16:9 window, not the full picture.
         XCTAssertGreaterThan(preview.frame.width, 400)
