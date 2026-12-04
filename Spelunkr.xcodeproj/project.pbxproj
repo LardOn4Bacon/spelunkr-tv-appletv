@@ -27,6 +27,7 @@
 		CC0000000000000000000002 /* PictureMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000001 /* PictureMode.swift */; };
 		CC0000000000000000000004 /* PictureModeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000003 /* PictureModeTests.swift */; };
 		CC0000000000000000000006 /* RemoteNumberPadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000005 /* RemoteNumberPadTests.swift */; };
+		DD0000000000000000000006 /* BannerGuideUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000000000000000000005 /* BannerGuideUITests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -58,6 +59,7 @@
 		CC0000000000000000000001 /* PictureMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PictureMode.swift; sourceTree = "<group>"; };
 		CC0000000000000000000003 /* PictureModeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PictureModeTests.swift; sourceTree = "<group>"; };
 		CC0000000000000000000005 /* RemoteNumberPadTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteNumberPadTests.swift; sourceTree = "<group>"; };
+		DD0000000000000000000005 /* BannerGuideUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerGuideUITests.swift; sourceTree = "<group>"; };
 		AA0000000000000000000026 /* PlayerControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerControllerTests.swift; sourceTree = "<group>"; };
 		AA000000000000000000002C /* GuideLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideLayoutTests.swift; sourceTree = "<group>"; };
 		AA000000000000000000002D /* DigitEntryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DigitEntryTests.swift; sourceTree = "<group>"; };
@@ -114,6 +116,7 @@
 			children = (
 				BB0000000000000000000005 /* GuideScreenshotTests.swift */,
 				CC0000000000000000000005 /* RemoteNumberPadTests.swift */,
+				DD0000000000000000000005 /* BannerGuideUITests.swift */,
 			);
 			path = SpelunkrUITests;
 			sourceTree = "<group>";
@@ -303,6 +306,7 @@
 			files = (
 				BB0000000000000000000006 /* GuideScreenshotTests.swift in Sources */,
 				CC0000000000000000000006 /* RemoteNumberPadTests.swift in Sources */,
+				DD0000000000000000000006 /* BannerGuideUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

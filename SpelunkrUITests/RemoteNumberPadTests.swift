@@ -9,8 +9,8 @@ final class RemoteNumberPadTests: XCTestCase {
         app.launch()
 
         let remote = XCUIRemote.shared
-        // The banner comes up with Numbers highlighted. Select opens the pad.
-        press(remote, .select, whileFocused: "numbers-button")
+        // Focus stays on the picture. Select there opens the pad.
+        press(remote, .select, whileFocused: "picture-surface")
 
         // 1 is focused. Down, right is 5.
         press(remote, .down, whileFocused: "pad-1")

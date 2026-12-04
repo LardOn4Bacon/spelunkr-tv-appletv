@@ -22,6 +22,7 @@ struct PlayerScreen: View {
     @State private var hintUntil: Date?
     @State private var playPause = PlayPauseGesture()
     @State private var pictureMode = PictureMode.load()
+    @State private var bannerHideToken = 0
 
     init(lineup: Lineup? = nil, now: @escaping () -> WallTime = SystemClock.now, startingChannelID: String? = nil) {
         let resolved = lineup ?? ((try? Lineup.sample()) ?? Lineup(gapSeconds: 8, channels: []))
@@ -46,28 +47,16 @@ struct PlayerScreen: View {
         }
     }
 
+    @Namespace private var screenFocus
+
     var body: some View {
-        VStack(spacing: 0) {
-            if showOverlay && !showGuide {
-                ChannelOverlay(
-                    banner: controller.channel,
-                    pictureLabel: pictureMode.label,
-                    focus: $playerFocus,
-                    onLast: jumpToLast,
-                    onNumbers: openPad,
-                    onPicture: cyclePicture
-                )
-                .padding(.top, 36)
-                .padding(.horizontal, 48)
-                .disabled(showPad)
-                .transition(.opacity)
-            }
-            ZStack(alignment: .topLeading) {
-                Color.black
+        ZStack(alignment: .topLeading) {
+            Color.black
+            if !showGuide {
                 PlayerLayerView(player: bridge.bridge.player, gravity: pictureMode.videoGravity)
                     .ignoresSafeArea()
                 cover
-                if !showGuide && !showPad {
+                if !showPad {
                     // A long-press gesture attached directly to this button eats
                     // the short Select press, so the pad never opens. The long
                     // press is simultaneous and only the backup.
@@ -79,6 +68,7 @@ struct PlayerScreen: View {
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("picture-surface")
                     .focused($playerFocus, equals: .surf)
+                    .prefersDefaultFocus(in: screenFocus)
                     .onMoveCommand { direction in
                         switch direction {
                         case .up:
@@ -98,38 +88,67 @@ struct PlayerScreen: View {
                         }
                     )
                 }
-                if showPad && !showGuide {
-                    VStack {
+            }
+            if showPad && !showGuide {
+                VStack {
+                    Spacer()
+                    HStack {
                         Spacer()
-                        HStack {
-                            Spacer()
-                            NumberPad(
-                                digits: digits.digits,
-                                hint: noChannelHint,
-                                onDigit: type,
-                                onBackspace: backspace,
-                                onConfirm: confirmDigits
-                            )
-                            .padding(48)
-                        }
+                        NumberPad(
+                            digits: digits.digits,
+                            hint: noChannelHint,
+                            onDigit: type,
+                            onBackspace: backspace,
+                            onConfirm: confirmDigits
+                        )
+                        .padding(48)
                     }
                 }
-                if showGuide {
-                    GuideScreen(
-                        lineup: controller.scheduleLineup,
-                        now: { controller.currentTime() },
-                        tunedChannelID: controller.channel.id,
-                        onTune: tuneFromGuide
-                    )
+            }
+            if showGuide {
+                GuideScreen(
+                    lineup: controller.scheduleLineup,
+                    now: { controller.currentTime() },
+                    tunedChannelID: controller.channel.id,
+                    player: bridge.bridge.player,
+                    onTune: tuneFromGuide
+                )
+            }
+            if showOverlay && !showGuide {
+                VStack {
+                    Spacer()
+                    HStack {
+                        ChannelOverlay(
+                            banner: controller.channel,
+                            onAir: controller.onAir,
+                            pictureLabel: pictureMode.label,
+                            focus: $playerFocus,
+                            onLast: jumpToLast,
+                            onNumbers: openPad,
+                            onPicture: cyclePicture
+                        )
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.leading, 80)
+                    .padding(.trailing, 80)
+                    .padding(.bottom, 64)
                 }
+                .disabled(showPad)
+                .transition(.opacity)
             }
         }
         .ignoresSafeArea()
+        .focusScope(screenFocus)
+        .defaultFocus($playerFocus, .surf)
         .onExitCommand {
             if showPad {
                 showPad = false
+                playerFocus = .surf
+            } else if bannerIsFocused {
+                playerFocus = .surf
             } else if showGuide {
                 showGuide = false
+                playerFocus = .surf
             } else {
                 showGuide = true
                 showPad = false
@@ -146,15 +165,15 @@ struct PlayerScreen: View {
             type(digit)
             return .handled
         }
-        .onAppear { playerFocus = .numbers }
-        .onChange(of: showOverlay) { _, showing in
-            if showing && !showPad && !showGuide {
-                playerFocus = .numbers
-            }
+        .onAppear {
+            playerFocus = .surf
+            bannerHideToken += 1
         }
         .onChange(of: playerFocus) { _, focus in
             if focus == .last || focus == .numbers || focus == .picture {
                 showOverlay = true
+            } else {
+                bannerHideToken += 1
             }
         }
         .task {
@@ -183,18 +202,14 @@ struct PlayerScreen: View {
         }
         .task(id: controller.channel.id) {
             showOverlay = true
-            playerFocus = .numbers
-            try? await Task.sleep(nanoseconds: 4_000_000_000)
-            let uiInteraction = ProcessInfo.processInfo.arguments.contains("-ui-interaction")
-            if !showPad && !bannerIsFocused && !uiInteraction {
-                showOverlay = false
+            if !bannerIsFocused {
+                bannerHideToken += 1
             }
         }
-        .task(id: playerFocus) {
-            guard playerFocus == .surf else { return }
+        .task(id: bannerHideToken) {
+            guard !bannerIsFocused else { return }
             try? await Task.sleep(nanoseconds: 4_000_000_000)
-            let uiInteraction = ProcessInfo.processInfo.arguments.contains("-ui-interaction")
-            if playerFocus == .surf && !showPad && !uiInteraction {
+            if !bannerIsFocused && !showPad && !showGuide {
                 showOverlay = false
             }
         }
@@ -287,29 +302,41 @@ struct PlayerScreen: View {
 
 private struct ChannelOverlay: View {
     var banner: ChannelBanner
+    var onAir: OnAirLine
     var pictureLabel: String
     var focus: FocusState<PlayerFocus?>.Binding
     var onLast: () -> Void
     var onNumbers: () -> Void
     var onPicture: () -> Void
 
-    @Namespace private var bannerFocus
-
     var body: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: 18) {
             Text(banner.dialLabel)
-                .font(.system(size: 46, weight: .bold, design: .rounded))
+                .font(.system(size: 40, weight: .bold, design: .rounded))
                 .foregroundStyle(Color(red: 0.90, green: 0.70, blue: 0.36))
                 .accessibilityIdentifier("channel-dial")
             Text(banner.name)
-                .font(.system(size: 32, weight: .medium, design: .rounded))
+                .font(.system(size: 28, weight: .semibold, design: .rounded))
                 .foregroundStyle(Color(red: 0.96, green: 0.94, blue: 0.90))
                 .lineLimit(1)
                 .accessibilityIdentifier("channel-name")
+            Text(onAir.title)
+                .font(.system(size: 22, weight: .medium, design: .rounded))
+                .foregroundStyle(Color(red: 0.96, green: 0.94, blue: 0.90).opacity(0.86))
+                .lineLimit(1)
+                .truncationMode(.tail)
+                .frame(maxWidth: 560, alignment: .leading)
+                .accessibilityIdentifier("banner-title")
+            if !onAir.timeLeft.isEmpty {
+                Text(onAir.timeLeft)
+                    .font(.system(size: 20, weight: .medium, design: .rounded).monospacedDigit())
+                    .foregroundStyle(Color(red: 0.90, green: 0.70, blue: 0.36))
+                    .lineLimit(1)
+                    .accessibilityIdentifier("banner-time-left")
+            }
             Button("Numbers", action: onNumbers)
                 .buttonStyle(OverlayButtonStyle())
                 .focused(focus, equals: .numbers)
-                .prefersDefaultFocus(in: bannerFocus)
                 .accessibilityIdentifier("numbers-button")
             Button("Last", action: onLast)
                 .buttonStyle(OverlayButtonStyle())
@@ -320,17 +347,19 @@ private struct ChannelOverlay: View {
                 .focused(focus, equals: .picture)
                 .accessibilityIdentifier("picture-button")
         }
-        .padding(.horizontal, 28)
-        .padding(.vertical, 16)
-        .background(Color.black.opacity(0.62), in: RoundedRectangle(cornerRadius: 16))
+        .padding(.horizontal, 22)
+        .padding(.vertical, 14)
+        .background(
+            RoundedRectangle(cornerRadius: 18)
+                .fill(Color.black.opacity(0.72))
+                .accessibilityIdentifier("channel-banner")
+        )
+        .fixedSize(horizontal: true, vertical: false)
+        .frame(maxWidth: 1400, alignment: .leading)
         .focusSection()
-        .focusScope(bannerFocus)
-        .defaultFocus(focus, .numbers, priority: .userInitiated)
         .onMoveCommand { direction in
             switch direction {
-            case .up:
-                break
-            case .down:
+            case .up, .down:
                 focus.wrappedValue = .surf
             default:
                 break
@@ -359,7 +388,7 @@ private struct OverlayButtonBody: View {
     }
 }
 
-private struct PlayerLayerView: UIViewRepresentable {
+struct PlayerLayerView: UIViewRepresentable {
     let player: AVPlayer
     var gravity: AVLayerVideoGravity
 
