@@ -1,3 +1,5 @@
+import AVFoundation
+import Combine
 import SwiftUI
 import SpelunkrCore
 
@@ -19,6 +21,7 @@ struct GuideScreen: View {
     var lineup: Lineup
     var now: () -> WallTime
     var tunedChannelID: String
+    var player: AVPlayer
     var onTune: (String) -> Void
 
     @State private var zoom = GuideZoom.threeHours
@@ -30,11 +33,17 @@ struct GuideScreen: View {
         let window = currentWindow(at: moment)
         let detail = focusedProgram ?? currentProgram(at: moment, window: window)
         VStack(alignment: .leading, spacing: 0) {
-            header(window: window, now: moment)
-            detailStrip(detail)
-                .padding(.top, 14)
+            HStack(alignment: .top, spacing: 28) {
+                GuidePreview(player: player)
+                VStack(alignment: .leading, spacing: 16) {
+                    header(window: window, now: moment)
+                    detailStrip(detail)
+                    Spacer(minLength: 0)
+                }
+                .frame(maxWidth: .infinity, maxHeight: 270, alignment: .topLeading)
+            }
             timeRuler(window: window)
-                .padding(.top, 12)
+                .padding(.top, 18)
             Rectangle()
                 .fill(Color.white.opacity(0.14))
                 .frame(height: 1)
@@ -340,6 +349,29 @@ private struct GuideProgramBody: View {
             .zIndex(focused ? 1 : 0)
             .onChange(of: focused) { _, isFocused in
                 if isFocused { onFocus() }
+            }
+    }
+}
+
+/// The tuned channel, in the same AVPlayer the full-screen picture uses.
+private struct GuidePreview: View {
+    var player: AVPlayer
+    @State private var playing = false
+
+    var body: some View {
+        PlayerLayerView(player: player, gravity: .resizeAspect)
+            .frame(width: 480, height: 270)
+            .background(Color.black)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .accessibilityElement(children: .ignore)
+            .accessibilityIdentifier("guide-preview")
+            .accessibilityLabel("Live preview")
+            .accessibilityValue(playing ? "playing" : "waiting")
+            .onReceive(Timer.publish(every: 0.4, on: .main, in: .common).autoconnect()) { _ in
+                let nowPlaying = player.timeControlStatus == .playing
+                if nowPlaying != playing {
+                    playing = nowPlaying
+                }
             }
     }
 }

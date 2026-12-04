@@ -10,6 +10,16 @@ final class GuideScreenshotTests: XCTestCase {
 
         XCUIRemote.shared.press(.menu)
         XCTAssertTrue(app.staticTexts["Guide"].waitForExistence(timeout: 10))
+        let preview = app.descendants(matching: .any)["guide-preview"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 8))
+        let playing = NSPredicate(format: "value == %@", "playing")
+        expectation(for: playing, evaluatedWith: preview, handler: nil)
+        waitForExpectations(timeout: 40)
+        // The preview is laid out at 480×270. Its accessibility frame can pick up
+        // the guide's inset, so this checks for a small 16:9 window, not the full picture.
+        XCTAssertGreaterThan(preview.frame.width, 400)
+        XCTAssertLessThan(preview.frame.width, 800)
+        XCTAssertEqual(preview.frame.width / preview.frame.height, 16.0 / 9.0, accuracy: 0.08)
 
         let shot = XCUIScreen.main.screenshot()
         let attachment = XCTAttachment(screenshot: shot)

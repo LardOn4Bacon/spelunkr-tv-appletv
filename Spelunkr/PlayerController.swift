@@ -57,6 +57,12 @@ struct ChannelBanner: Equatable {
     var dialLabel: String
 }
 
+/// The line under the channel name: what is on, and how long it has left.
+struct OnAirLine: Equatable {
+    var title: String
+    var timeLeft: String
+}
+
 /// Decides which tape to load, where to seek, and when a break card is on screen.
 ///
 /// The schedule comes from SpelunkrCore. This type does not touch AVPlayer, so tests can
@@ -65,6 +71,7 @@ struct ChannelBanner: Equatable {
 final class PlayerController: ObservableObject {
     @Published private(set) var phase: PlayerPhase
     @Published private(set) var channel: ChannelBanner
+    @Published private(set) var onAir = OnAirLine(title: "", timeLeft: "")
     @Published private(set) var lastChannelID: String?
 
     private let lineup: Lineup
@@ -234,14 +241,17 @@ final class PlayerController: ObservableObject {
         switch slot {
         case .offAir(let off):
             failedTape = nil
+            setOnAir(title: off.firstItem.title, remainingMilliseconds: nil)
             phase = .offAir(OffAirCard(firstTitle: off.firstItem.title, startsAt: off.startsAt))
         case .interstitial(let card):
+            setOnAir(title: card.nextItem.title, remainingMilliseconds: card.remainingMilliseconds)
             phase = .bumper(BumperCard(
                 nextTitle: card.nextItem.title,
                 remainingSeconds: TimeInterval(card.remainingMilliseconds) / 1_000,
                 upNext: card.kind == .upNext
             ))
         case .tape(let tape):
+            setOnAir(title: tape.item.title, remainingMilliseconds: tape.remainingMilliseconds)
             let key = TapeKey(tape)
             if failedTape == key {
                 phase = .failed(FailureCard(
@@ -363,6 +373,20 @@ final class PlayerController: ObservableObject {
             skewSeconds: skewSeconds
         )
         return WallTime(unixMilliseconds: corrected)
+    }
+
+    private func setOnAir(title: String, remainingMilliseconds: Int64?) {
+        let timeLeft: String
+        if let remainingMilliseconds {
+            let seconds = max(0, Int(remainingMilliseconds / 1_000))
+            timeLeft = String(format: "%d:%02d left", seconds / 60, seconds % 60)
+        } else {
+            timeLeft = ""
+        }
+        let next = OnAirLine(title: title, timeLeft: timeLeft)
+        if next != onAir {
+            onAir = next
+        }
     }
 
     private static func banner(for channel: Channel) -> ChannelBanner {
