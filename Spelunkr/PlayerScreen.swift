@@ -499,20 +499,22 @@ final class PlayerCanvas: UIView {
             backgroundColor = .clear
             isOpaque = false
             isAccessibilityElement = false
+            accessibilityIdentifier = nil
             host.isAccessibilityElement = true
+            host.accessibilityIdentifier = "full-screen-player"
         } else {
             host.frame = bounds
             host.clipsToBounds = false
             host.layer.cornerRadius = 0
             backgroundColor = .black
             isOpaque = true
-            // The canvas is what has focus. Expose it so a test can see that,
-            // and keep the player state on the same element.
+            // The canvas is what has focus. It is the only element with this id.
+            host.isAccessibilityElement = false
+            host.accessibilityIdentifier = nil
             isAccessibilityElement = true
             accessibilityIdentifier = "full-screen-player"
             accessibilityLabel = "Full screen player"
             accessibilityValue = host.accessibilityValue
-            host.isAccessibilityElement = false
         }
     }
 
@@ -595,7 +597,6 @@ final class PlayerHostView: UIView {
         if playerLayer.videoGravity != gravity {
             playerLayer.videoGravity = gravity
         }
-        accessibilityIdentifier = "full-screen-player"
         accessibilityLabel = "Full screen player"
         if boundPlayer !== player {
             boundPlayer = player
