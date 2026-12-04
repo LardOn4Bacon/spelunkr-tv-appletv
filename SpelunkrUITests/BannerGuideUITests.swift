@@ -12,7 +12,7 @@ final class BannerGuideUITests: XCTestCase {
         Thread.sleep(forTimeInterval: 5)
         XCTAssertFalse(app.descendants(matching: .any)["channel-banner"].exists)
         XCTAssertFalse(app.buttons["numbers-button"].exists && app.buttons["numbers-button"].hasFocus)
-        XCTAssertTrue(app.buttons["picture-surface"].hasFocus)
+        XCTAssertTrue(app.descendants(matching: .any)["full-screen-player"].hasFocus)
     }
 
     func testBannerButtonsSitInsideTheBar() {

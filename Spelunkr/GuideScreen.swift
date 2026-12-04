@@ -22,6 +22,7 @@ struct GuideScreen: View {
     var now: () -> WallTime
     var tunedChannelID: String
     var player: AVPlayer
+    var canvas: PlayerCanvas
     var onTune: (String) -> Void
 
     @State private var zoom = GuideZoom.threeHours
@@ -34,13 +35,13 @@ struct GuideScreen: View {
         let detail = focusedProgram ?? currentProgram(at: moment, window: window)
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .top, spacing: 28) {
-                GuidePreview(player: player)
+                GuidePreview(player: player, canvas: canvas)
                 VStack(alignment: .leading, spacing: 16) {
                     header(window: window, now: moment)
                     detailStrip(detail)
                     Spacer(minLength: 0)
                 }
-                .frame(maxWidth: .infinity, maxHeight: 270, alignment: .topLeading)
+                .frame(minWidth: 0, maxWidth: .infinity, maxHeight: 270, alignment: .topLeading)
             }
             timeRuler(window: window)
                 .padding(.top, 18)
@@ -114,7 +115,7 @@ struct GuideScreen: View {
                 .buttonStyle(GuideChromeStyle(selected: false))
                 .disabled(window.end.unixMilliseconds >= moment.unixMilliseconds + GuideWindow.lookaheadMs)
             }
-            .fixedSize(horizontal: true, vertical: true)
+            .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -124,18 +125,22 @@ struct GuideScreen: View {
             Text(program?.title ?? " ")
                 .font(.system(size: 26, weight: .semibold, design: .rounded))
                 .foregroundStyle(Color(red: 0.96, green: 0.94, blue: 0.90))
-                .lineLimit(1)
+                .lineLimit(2)
                 .truncationMode(.tail)
-            Spacer(minLength: 12)
+                .multilineTextAlignment(.leading)
+                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
             if let program {
                 Text("\(GuideClock.label(program.startsAt)) – \(GuideClock.label(program.endsAt))")
                     .font(.system(size: 20, weight: .medium, design: .rounded).monospacedDigit())
                     .foregroundStyle(Color(red: 0.90, green: 0.70, blue: 0.36))
                     .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
             }
         }
         .frame(height: GuideMetrics.detailHeight, alignment: .center)
-        .accessibilityIdentifier("guide-detail")
+        .accessibilityElement(children: .ignore)
+        .accessibilityIdentifier("guide-title")
+        .accessibilityLabel(program?.title ?? "")
     }
 
     private func timeRuler(window: GuideWindow) -> some View {
@@ -354,43 +359,55 @@ private struct GuideProgramBody: View {
     }
 }
 
-struct GuidePreviewFrameKey: PreferenceKey {
-    static var defaultValue: CGRect = .zero
-    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
-        let next = nextValue()
-        if next.width > 0 {
-            value = next
-        }
-    }
-}
-
-/// A hole the single full-screen layer is masked into. It does not own a player.
+/// The rounded frame. The shared player view is placed in this view's bounds.
 private struct GuidePreview: View {
     var player: AVPlayer
+    var canvas: PlayerCanvas
     @State private var playing = false
 
     var body: some View {
-        Color.clear
+        PreviewAnchor(canvas: canvas, playing: playing)
             .frame(width: 480, height: 270)
-            .background(
-                GeometryReader { geo in
-                    Color.black.preference(
-                        key: GuidePreviewFrameKey.self,
-                        value: geo.frame(in: .named("player-screen"))
-                    )
-                }
-            )
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .accessibilityElement(children: .ignore)
-            .accessibilityIdentifier("guide-preview")
-            .accessibilityLabel("Live preview")
-            .accessibilityValue(playing ? "playing" : "waiting")
             .onReceive(Timer.publish(every: 0.4, on: .main, in: .common).autoconnect()) { _ in
                 let nowPlaying = player.timeControlStatus == .playing
                 if nowPlaying != playing {
                     playing = nowPlaying
                 }
             }
+    }
+}
+
+private struct PreviewAnchor: UIViewRepresentable {
+    var canvas: PlayerCanvas
+    var playing: Bool
+
+    func makeUIView(context: Context) -> PreviewAnchorView {
+        let view = PreviewAnchorView()
+        view.canvas = canvas
+        view.isAccessibilityElement = true
+        view.accessibilityIdentifier = "guide-preview"
+        view.accessibilityLabel = "Live preview"
+        view.backgroundColor = UIColor(red: 0.05, green: 0.06, blue: 0.09, alpha: 1)
+        view.layer.cornerRadius = 14
+        view.clipsToBounds = true
+        return view
+    }
+
+    func updateUIView(_ view: PreviewAnchorView, context: Context) {
+        view.canvas = canvas
+        view.accessibilityValue = playing ? "playing" : "waiting"
+        view.setNeedsLayout()
+    }
+}
+
+private final class PreviewAnchorView: UIView {
+    weak var canvas: PlayerCanvas?
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard let canvas, window != nil, canvas.window != nil, bounds.width > 1 else { return }
+        canvas.previewFrame = convert(bounds, to: canvas)
+        canvas.layoutIfNeeded()
     }
 }
 

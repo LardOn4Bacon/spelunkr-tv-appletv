@@ -10,7 +10,7 @@ final class RemoteNumberPadTests: XCTestCase {
 
         let remote = XCUIRemote.shared
         // Focus stays on the picture. Select there opens the pad.
-        press(remote, .select, whileFocused: "picture-surface")
+        press(remote, .select, whileFocused: "full-screen-player")
 
         // 1 is focused. Down, right is 5.
         press(remote, .down, whileFocused: "pad-1")
@@ -23,7 +23,11 @@ final class RemoteNumberPadTests: XCTestCase {
         press(remote, .select, whileFocused: "pad-0")
         press(remote, .select, whileFocused: "pad-0")
 
-        XCTAssertTrue(app.staticTexts["Suplex"].waitForExistence(timeout: 8), focusReport())
+        // The banner fades a few seconds after the tune. Left brings the name back.
+        if !app.staticTexts["Suplex"].waitForExistence(timeout: 2) {
+            remote.press(.left)
+        }
+        XCTAssertTrue(app.staticTexts["Suplex"].waitForExistence(timeout: 6), focusReport())
         XCTAssertTrue(app.staticTexts["500"].exists, focusReport())
     }
 
@@ -36,7 +40,7 @@ final class RemoteNumberPadTests: XCTestCase {
         line: UInt = #line
     ) {
         let app = XCUIApplication()
-        let target = app.buttons[identifier]
+        let target = app.descendants(matching: .any)[identifier]
         XCTAssertTrue(
             target.waitForExistence(timeout: 8),
             "\(identifier) was not on screen before \(button). \(focusReport())",

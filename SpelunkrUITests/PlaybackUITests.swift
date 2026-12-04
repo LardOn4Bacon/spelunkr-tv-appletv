@@ -28,7 +28,7 @@ final class PlaybackUITests: XCTestCase {
     func testNumberPadTuneKeepsThePlayerAttached() {
         let app = launch()
         let remote = XCUIRemote.shared
-        press(remote, .select, whileFocused: "picture-surface")
+        press(remote, .select, whileFocused: "full-screen-player")
         press(remote, .down, whileFocused: "pad-1")
         press(remote, .right, whileFocused: "pad-4")
         press(remote, .select, whileFocused: "pad-5")
@@ -120,7 +120,7 @@ final class PlaybackUITests: XCTestCase {
         line: UInt = #line
     ) {
         let app = XCUIApplication()
-        let target = app.buttons[identifier]
+        let target = app.descendants(matching: .any)[identifier]
         XCTAssertTrue(target.waitForExistence(timeout: 8), identifier, file: file, line: line)
         let deadline = Date().addingTimeInterval(4)
         while Date() < deadline && !target.hasFocus {
