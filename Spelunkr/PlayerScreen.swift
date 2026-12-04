@@ -68,6 +68,9 @@ struct PlayerScreen: View {
                     .ignoresSafeArea()
                 cover
                 if !showGuide && !showPad {
+                    // A long-press gesture attached directly to this button eats
+                    // the short Select press, so the pad never opens. The long
+                    // press is simultaneous and only the backup.
                     Button(action: selectOnPicture) {
                         Color.clear
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -89,9 +92,11 @@ struct PlayerScreen: View {
                             break
                         }
                     }
-                    .onLongPressGesture(minimumDuration: 0.6) {
-                        openPad()
-                    }
+                    .simultaneousGesture(
+                        LongPressGesture(minimumDuration: 0.6).onEnded { _ in
+                            openPad()
+                        }
+                    )
                 }
                 if showPad && !showGuide {
                     VStack {
@@ -120,7 +125,6 @@ struct PlayerScreen: View {
             }
         }
         .ignoresSafeArea()
-        .defaultFocus($playerFocus, .surf, priority: .userInitiated)
         .onExitCommand {
             if showPad {
                 showPad = false
@@ -142,7 +146,12 @@ struct PlayerScreen: View {
             type(digit)
             return .handled
         }
-        .onAppear { playerFocus = .surf }
+        .onAppear { playerFocus = .numbers }
+        .onChange(of: showOverlay) { _, showing in
+            if showing && !showPad && !showGuide {
+                playerFocus = .numbers
+            }
+        }
         .onChange(of: playerFocus) { _, focus in
             if focus == .last || focus == .numbers || focus == .picture {
                 showOverlay = true
@@ -170,11 +179,18 @@ struct PlayerScreen: View {
         }
         .task(id: controller.channel.id) {
             showOverlay = true
+            playerFocus = .numbers
             try? await Task.sleep(nanoseconds: 4_000_000_000)
-            // UI tests press Select as soon as the picture is up. Leaving the
-            // banner on screen keeps that press on the "banner is showing" path.
             let uiInteraction = ProcessInfo.processInfo.arguments.contains("-ui-interaction")
             if !showPad && !bannerIsFocused && !uiInteraction {
+                showOverlay = false
+            }
+        }
+        .task(id: playerFocus) {
+            guard playerFocus == .surf else { return }
+            try? await Task.sleep(nanoseconds: 4_000_000_000)
+            let uiInteraction = ProcessInfo.processInfo.arguments.contains("-ui-interaction")
+            if playerFocus == .surf && !showPad && !uiInteraction {
                 showOverlay = false
             }
         }
@@ -219,12 +235,9 @@ struct PlayerScreen: View {
         showOverlay = true
     }
 
+    /// Select on the picture, with no banner button focused, opens the pad.
     private func selectOnPicture() {
-        if showOverlay {
-            openPad()
-        } else {
-            showOverlay = true
-        }
+        openPad()
     }
 
     private func cyclePicture() {
@@ -276,6 +289,8 @@ private struct ChannelOverlay: View {
     var onNumbers: () -> Void
     var onPicture: () -> Void
 
+    @Namespace private var bannerFocus
+
     var body: some View {
         HStack(spacing: 16) {
             Text(banner.dialLabel)
@@ -287,14 +302,15 @@ private struct ChannelOverlay: View {
                 .foregroundStyle(Color(red: 0.96, green: 0.94, blue: 0.90))
                 .lineLimit(1)
                 .accessibilityIdentifier("channel-name")
+            Button("Numbers", action: onNumbers)
+                .buttonStyle(OverlayButtonStyle())
+                .focused(focus, equals: .numbers)
+                .prefersDefaultFocus(in: bannerFocus)
+                .accessibilityIdentifier("numbers-button")
             Button("Last", action: onLast)
                 .buttonStyle(OverlayButtonStyle())
                 .focused(focus, equals: .last)
                 .accessibilityIdentifier("last-button")
-            Button("Numbers", action: onNumbers)
-                .buttonStyle(OverlayButtonStyle())
-                .focused(focus, equals: .numbers)
-                .accessibilityIdentifier("numbers-button")
             Button(pictureLabel, action: onPicture)
                 .buttonStyle(OverlayButtonStyle())
                 .focused(focus, equals: .picture)
@@ -304,6 +320,8 @@ private struct ChannelOverlay: View {
         .padding(.vertical, 16)
         .background(Color.black.opacity(0.62), in: RoundedRectangle(cornerRadius: 16))
         .focusSection()
+        .focusScope(bannerFocus)
+        .defaultFocus(focus, .numbers, priority: .userInitiated)
         .onMoveCommand { direction in
             switch direction {
             case .up:
