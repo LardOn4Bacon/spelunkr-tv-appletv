@@ -23,7 +23,7 @@ struct PlayerScreen: View {
     @State private var playPause = PlayPauseGesture()
     @State private var pictureMode = PictureMode.load()
     @State private var bannerHideToken = 0
-    @State private var previewFrame: CGRect = .zero
+    @StateObject private var surface = PlayerSurface()
 
     init(lineup: Lineup? = nil, now: @escaping () -> WallTime = SystemClock.now, startingChannelID: String? = nil) {
         let resolved = lineup ?? ((try? Lineup.sample()) ?? Lineup(gapSeconds: 8, channels: []))
@@ -53,51 +53,38 @@ struct PlayerScreen: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             Color.black.ignoresSafeArea()
-            // One layer for the life of the screen. A second AVPlayerLayer steals
-            // the player, and tearing this view down when the guide closes leaves
-            // the new layer with nothing attached.
-            PlayerLayerView(player: bridge.bridge.player, gravity: pictureMode.videoGravity)
-                .ignoresSafeArea()
-                .mask(playerMask)
-                .allowsHitTesting(false)
-                .zIndex(showGuide ? 2 : 0)
+            if showGuide {
+                GuideScreen(
+                    lineup: controller.scheduleLineup,
+                    now: { controller.currentTime() },
+                    tunedChannelID: controller.channel.id,
+                    player: bridge.bridge.player,
+                    canvas: surface.canvas,
+                    onTune: tuneFromGuide
+                )
+            }
+            // One layer, owned here for the life of the screen. In the guide it is
+            // moved into the preview's own bounds. It is the focused view, so there
+            // is no button drawn on top of the picture.
+            PlayerCanvasRepresentable(
+                canvas: surface.canvas,
+                player: bridge.bridge.player,
+                gravity: pictureMode.videoGravity,
+                guideVisible: showGuide,
+                onSelect: selectOnPicture,
+                onLongSelect: openPad,
+                onUp: { controller.channelUp() },
+                onDown: { controller.channelDown() },
+                onLeft: focusNumbers
+            )
+            .ignoresSafeArea()
+            .allowsHitTesting(!showGuide)
+            .focused($playerFocus, equals: .surf)
+            .prefersDefaultFocus(!showGuide, in: screenFocus)
+            .zIndex(showGuide ? 2 : 0)
             if !showGuide {
                 cover
                     .allowsHitTesting(false)
-                if !showPad {
-                    // A long-press gesture attached directly to this button eats
-                    // the short Select press, so the pad never opens. The long
-                    // press is simultaneous and only the backup. The focus platter
-                    // is disabled so a focused full-screen button does not paint white.
-                    Button(action: selectOnPicture) {
-                        Color.clear
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .focusEffectDisabled()
-                    .accessibilityIdentifier("picture-surface")
-                    .focused($playerFocus, equals: .surf)
-                    .prefersDefaultFocus(in: screenFocus)
-                    .onMoveCommand { direction in
-                        switch direction {
-                        case .up:
-                            controller.channelUp()
-                        case .down:
-                            controller.channelDown()
-                        case .left:
-                            showOverlay = true
-                            playerFocus = .numbers
-                        default:
-                            break
-                        }
-                    }
-                    .simultaneousGesture(
-                        LongPressGesture(minimumDuration: 0.6).onEnded { _ in
-                            openPad()
-                        }
-                    )
-                }
             }
             if showPad && !showGuide {
                 VStack {
@@ -114,15 +101,6 @@ struct PlayerScreen: View {
                         .padding(48)
                     }
                 }
-            }
-            if showGuide {
-                GuideScreen(
-                    lineup: controller.scheduleLineup,
-                    now: { controller.currentTime() },
-                    tunedChannelID: controller.channel.id,
-                    player: bridge.bridge.player,
-                    onTune: tuneFromGuide
-                )
             }
             if showOverlay && !showGuide {
                 VStack {
@@ -148,8 +126,6 @@ struct PlayerScreen: View {
             }
         }
         .ignoresSafeArea()
-        .coordinateSpace(name: "player-screen")
-        .onPreferenceChange(GuidePreviewFrameKey.self) { previewFrame = $0 }
         .background(Color.black.ignoresSafeArea())
         .focusScope(screenFocus)
         .defaultFocus($playerFocus, .surf)
@@ -272,16 +248,9 @@ struct PlayerScreen: View {
         openPad()
     }
 
-    /// Full-screen video, or just the guide's preview rect. The layer itself never moves.
-    @ViewBuilder
-    private var playerMask: some View {
-        if showGuide, previewFrame.width > 1, previewFrame.height > 1 {
-            Rectangle()
-                .frame(width: previewFrame.width, height: previewFrame.height)
-                .position(x: previewFrame.midX, y: previewFrame.midY)
-        } else {
-            Rectangle().ignoresSafeArea()
-        }
+    private func focusNumbers() {
+        showOverlay = true
+        playerFocus = .numbers
     }
 
     private func cyclePicture() {
@@ -413,29 +382,209 @@ private struct OverlayButtonBody: View {
     }
 }
 
-struct PlayerLayerView: UIViewRepresentable {
-    let player: AVPlayer
+/// Owns the single player view. The guide moves that view; it does not make another layer.
+@MainActor
+final class PlayerSurface: ObservableObject {
+    let canvas = PlayerCanvas()
+}
+
+struct PlayerCanvasRepresentable: UIViewRepresentable {
+    var canvas: PlayerCanvas
+    var player: AVPlayer
     var gravity: AVLayerVideoGravity
+    var guideVisible: Bool
+    var onSelect: () -> Void
+    var onLongSelect: () -> Void
+    var onUp: () -> Void
+    var onDown: () -> Void
+    var onLeft: () -> Void
 
-    func makeUIView(context: Context) -> PlayerHostView {
-        let view = PlayerHostView()
-        view.attach(player, gravity: gravity)
-        return view
+    func makeUIView(context: Context) -> PlayerCanvas { canvas }
+
+    func updateUIView(_ canvas: PlayerCanvas, context: Context) {
+        canvas.attach(player, gravity: gravity)
+        canvas.bind(
+            acceptsFocus: !guideVisible,
+            onSelect: onSelect,
+            onLongSelect: onLongSelect,
+            onUp: onUp,
+            onDown: onDown,
+            onLeft: onLeft
+        )
+        canvas.isUserInteractionEnabled = !guideVisible
+        if !guideVisible {
+            canvas.previewFrame = nil
+            canvas.setNeedsLayout()
+        }
+    }
+}
+
+/// Full-screen host. The player view is a subview that is either the whole screen
+/// or exactly the guide preview's bounds. Nothing is drawn on top of that view.
+final class PlayerCanvas: UIView {
+    let host = PlayerHostView()
+    var previewFrame: CGRect? {
+        didSet { setNeedsLayout() }
     }
 
-    func updateUIView(_ view: PlayerHostView, context: Context) {
-        view.attach(player, gravity: gravity)
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        backgroundColor = .black
+        isOpaque = true
+        isAccessibilityElement = false
+        host.isUserInteractionEnabled = true
+        addSubview(host)
     }
+
+    required init?(coder: NSCoder) { nil }
+
+    override var canBecomeFocused: Bool { host.acceptsFocus }
+
+    override var focusEffect: UIFocusEffect? {
+        get { nil }
+        set {}
+    }
+
+    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        let mine = presses.filter { Self.handled($0) }
+        let rest = presses.subtracting(mine)
+        if !mine.isEmpty { host.pressesBegan(mine, with: event) }
+        if !rest.isEmpty { super.pressesBegan(rest, with: event) }
+    }
+
+    override func pressesEnded(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        let mine = presses.filter { Self.handled($0) }
+        let rest = presses.subtracting(mine)
+        if !mine.isEmpty { host.pressesEnded(mine, with: event) }
+        if !rest.isEmpty { super.pressesEnded(rest, with: event) }
+    }
+
+    override func pressesCancelled(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        let mine = presses.filter { Self.handled($0) }
+        let rest = presses.subtracting(mine)
+        if !mine.isEmpty { host.pressesCancelled(mine, with: event) }
+        if !rest.isEmpty { super.pressesCancelled(rest, with: event) }
+    }
+
+    private static func handled(_ press: UIPress) -> Bool {
+        switch press.type {
+        case .select, .upArrow, .downArrow, .leftArrow:
+            return true
+        default:
+            return false
+        }
+    }
+
+    func attach(_ player: AVPlayer, gravity: AVLayerVideoGravity) {
+        host.attach(player, gravity: gravity)
+    }
+
+    func bind(
+        acceptsFocus: Bool,
+        onSelect: @escaping () -> Void,
+        onLongSelect: @escaping () -> Void,
+        onUp: @escaping () -> Void,
+        onDown: @escaping () -> Void,
+        onLeft: @escaping () -> Void
+    ) {
+        host.acceptsFocus = acceptsFocus
+        host.onSelect = onSelect
+        host.onLongSelect = onLongSelect
+        host.onUp = onUp
+        host.onDown = onDown
+        host.onLeft = onLeft
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        if let previewFrame, previewFrame.width > 1, previewFrame.height > 1 {
+            host.frame = previewFrame
+            host.clipsToBounds = true
+            host.layer.cornerRadius = 14
+            backgroundColor = .clear
+            isOpaque = false
+        } else {
+            host.frame = bounds
+            host.clipsToBounds = false
+            host.layer.cornerRadius = 0
+            backgroundColor = .black
+            isOpaque = true
+        }
+    }
+
 }
 
 final class PlayerHostView: UIView {
     override class var layerClass: AnyClass { AVPlayerLayer.self }
     var playerLayer: AVPlayerLayer { layer as! AVPlayerLayer }
 
+    var acceptsFocus = true
+    var onSelect: () -> Void = {}
+    var onLongSelect: () -> Void = {}
+    var onUp: () -> Void = {}
+    var onDown: () -> Void = {}
+    var onLeft: () -> Void = {}
+    private var selectBegan: Date?
     private var statusObservation: NSKeyValueObservation?
     private var itemObservation: NSKeyValueObservation?
     private var itemStatusObservation: NSKeyValueObservation?
     private var boundPlayer: AVPlayer?
+
+    override var canBecomeFocused: Bool { false }
+
+    /// A focused UIView draws no platter. A SwiftUI Button on tvOS still does.
+    override var focusEffect: UIFocusEffect? {
+        get { nil }
+        set {}
+    }
+
+    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        var rest = Set<UIPress>()
+        for press in presses {
+            switch press.type {
+            case .select:
+                selectBegan = Date()
+            case .upArrow:
+                onUp()
+            case .downArrow:
+                onDown()
+            case .leftArrow:
+                onLeft()
+            default:
+                rest.insert(press)
+            }
+        }
+        if !rest.isEmpty {
+            super.pressesBegan(rest, with: event)
+        }
+    }
+
+    override func pressesEnded(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        var rest = Set<UIPress>()
+        for press in presses {
+            if press.type == .select {
+                let elapsed = Date().timeIntervalSince(selectBegan ?? Date())
+                selectBegan = nil
+                if elapsed >= 0.6 {
+                    onLongSelect()
+                } else {
+                    onSelect()
+                }
+            } else if press.type == .upArrow || press.type == .downArrow || press.type == .leftArrow {
+                continue
+            } else {
+                rest.insert(press)
+            }
+        }
+        if !rest.isEmpty {
+            super.pressesEnded(rest, with: event)
+        }
+    }
+
+    override func pressesCancelled(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        selectBegan = nil
+        super.pressesCancelled(presses, with: event)
+    }
 
     func attach(_ player: AVPlayer, gravity: AVLayerVideoGravity) {
         backgroundColor = .black
