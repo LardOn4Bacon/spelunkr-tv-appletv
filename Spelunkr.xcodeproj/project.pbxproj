@@ -24,6 +24,9 @@
 		AA0000000000000000000038 /* SpelunkrCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA000000000000000000000F /* SpelunkrCore */; };
 		AA0000000000000000000040 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000002E /* Assets.xcassets */; };
 		BB0000000000000000000006 /* GuideScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000005 /* GuideScreenshotTests.swift */; };
+		CC0000000000000000000002 /* PictureMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000001 /* PictureMode.swift */; };
+		CC0000000000000000000004 /* PictureModeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000003 /* PictureModeTests.swift */; };
+		CC0000000000000000000006 /* RemoteNumberPadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000005 /* RemoteNumberPadTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -52,6 +55,9 @@
 		AA000000000000000000002E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BB0000000000000000000002 /* SpelunkrUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SpelunkrUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BB0000000000000000000005 /* GuideScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideScreenshotTests.swift; sourceTree = "<group>"; };
+		CC0000000000000000000001 /* PictureMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PictureMode.swift; sourceTree = "<group>"; };
+		CC0000000000000000000003 /* PictureModeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PictureModeTests.swift; sourceTree = "<group>"; };
+		CC0000000000000000000005 /* RemoteNumberPadTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteNumberPadTests.swift; sourceTree = "<group>"; };
 		AA0000000000000000000026 /* PlayerControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerControllerTests.swift; sourceTree = "<group>"; };
 		AA000000000000000000002C /* GuideLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideLayoutTests.swift; sourceTree = "<group>"; };
 		AA000000000000000000002D /* DigitEntryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DigitEntryTests.swift; sourceTree = "<group>"; };
@@ -97,6 +103,7 @@
 				AA0000000000000000000029 /* DigitEntry.swift */,
 				AA000000000000000000002A /* GuideScreen.swift */,
 				AA000000000000000000002B /* NumberPad.swift */,
+				CC0000000000000000000001 /* PictureMode.swift */,
 				AA000000000000000000002E /* Assets.xcassets */,
 			);
 			path = Spelunkr;
@@ -106,6 +113,7 @@
 			isa = PBXGroup;
 			children = (
 				BB0000000000000000000005 /* GuideScreenshotTests.swift */,
+				CC0000000000000000000005 /* RemoteNumberPadTests.swift */,
 			);
 			path = SpelunkrUITests;
 			sourceTree = "<group>";
@@ -117,6 +125,7 @@
 				AA0000000000000000000027 /* ArchivePlaybackTests.swift */,
 				AA000000000000000000002C /* GuideLayoutTests.swift */,
 				AA000000000000000000002D /* DigitEntryTests.swift */,
+				CC0000000000000000000003 /* PictureModeTests.swift */,
 			);
 			path = SpelunkrTests;
 			sourceTree = "<group>";
@@ -272,6 +281,7 @@
 				AA000000000000000000003B /* DigitEntry.swift in Sources */,
 				AA000000000000000000003C /* GuideScreen.swift in Sources */,
 				AA000000000000000000003D /* NumberPad.swift in Sources */,
+				CC0000000000000000000002 /* PictureMode.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -283,6 +293,7 @@
 				AA0000000000000000000037 /* ArchivePlaybackTests.swift in Sources */,
 				AA000000000000000000003E /* GuideLayoutTests.swift in Sources */,
 				AA000000000000000000003F /* DigitEntryTests.swift in Sources */,
+				CC0000000000000000000004 /* PictureModeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -291,6 +302,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BB0000000000000000000006 /* GuideScreenshotTests.swift in Sources */,
+				CC0000000000000000000006 /* RemoteNumberPadTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

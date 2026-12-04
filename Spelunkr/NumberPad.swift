@@ -7,6 +7,8 @@ struct NumberPad: View {
     var onBackspace: () -> Void
     var onConfirm: () -> Void
 
+    @FocusState private var focusedKey: String?
+
     private let keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "OK"]
 
     var body: some View {
@@ -15,6 +17,7 @@ struct NumberPad: View {
                 .font(.system(size: 42, weight: .semibold, design: .rounded).monospacedDigit())
                 .foregroundStyle(Color(red: 0.96, green: 0.94, blue: 0.90))
                 .frame(maxWidth: .infinity, alignment: .trailing)
+                .accessibilityIdentifier("pad-digits")
             if let hint {
                 Text(hint)
                     .font(.system(size: 20, weight: .medium, design: .rounded))
@@ -35,11 +38,16 @@ struct NumberPad: View {
                         }
                     }
                     .buttonStyle(PadKeyStyle())
+                    .focused($focusedKey, equals: key)
+                    .accessibilityIdentifier("pad-\(key)")
                 }
             }
         }
         .padding(22)
         .background(Color(red: 0.08, green: 0.09, blue: 0.13).opacity(0.94), in: RoundedRectangle(cornerRadius: 18))
+        .accessibilityIdentifier("number-pad")
+        .onAppear { focusedKey = "1" }
+        .defaultFocus($focusedKey, "1")
     }
 }
 
