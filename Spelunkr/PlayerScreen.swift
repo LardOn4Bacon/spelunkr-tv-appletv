@@ -410,7 +410,7 @@ struct PlayerLayerView: UIViewRepresentable {
     }
 }
 
-private final class PlayerHostView: UIView {
+final class PlayerHostView: UIView {
     override class var layerClass: AnyClass { AVPlayerLayer.self }
     var playerLayer: AVPlayerLayer { layer as! AVPlayerLayer }
 }
