@@ -73,12 +73,44 @@ final class PlayerControllerTests: XCTestCase {
         XCTAssertEqual(controller.channel.name, "First")
     }
 
+    func testAFailedLoadRetriesBeforeTheErrorCard() {
+        let clock = ClockBox(0)
+        let controller = PlayerController(lineup: lineup(), now: { clock.now() })
+        guard case .tuning(let first) = controller.phase else {
+            return XCTFail("expected the first load, got \(controller.phase)")
+        }
+        controller.noteFailure()
+        guard case .tuning(let waiting) = controller.phase else {
+            return XCTFail("the first failure should stay on the tuning slate, got \(controller.phase)")
+        }
+        XCTAssertEqual(waiting.attempt, 1)
+        XCTAssertEqual(waiting.loadGeneration, first.loadGeneration)
+        XCTAssertEqual(waiting.title, "Alpha")
+
+        clock.milliseconds = 1_999
+        controller.sync(playerMediaSeconds: nil)
+        guard case .tuning(let held) = controller.phase else {
+            return XCTFail("the retry should wait out its gap, got \(controller.phase)")
+        }
+        XCTAssertEqual(held.loadGeneration, first.loadGeneration)
+
+        clock.milliseconds = 2_000
+        controller.sync(playerMediaSeconds: nil)
+        guard case .tuning(let retried) = controller.phase else {
+            return XCTFail("expected a fresh load of the same tape, got \(controller.phase)")
+        }
+        XCTAssertEqual(retried.loadGeneration, first.loadGeneration + 1)
+        XCTAssertEqual(retried.title, "Alpha")
+    }
+
     func testFailedTapeStaysOnTheErrorUntilTheNextEntry() {
         let clock = ClockBox(0)
         let controller = PlayerController(lineup: lineup(), now: { clock.now() })
         controller.noteFailure()
+        controller.noteFailure()
+        controller.noteFailure()
         guard case .failed(let card) = controller.phase else {
-            return XCTFail("expected an error card, got \(controller.phase)")
+            return XCTFail("expected an error card after three failures, got \(controller.phase)")
         }
         XCTAssertEqual(card.tapeTitle, "Alpha")
         XCTAssertEqual(card.nextTitle, "Beta")
@@ -207,6 +239,29 @@ final class PlayerControllerTests: XCTestCase {
             headerFields: ["Date": "Thu, 01 Jan 1970 00:16:50 GMT"]
         ))
         XCTAssertEqual(ArchiveClock.skew(from: far, sent: sent, received: received), 5)
+    }
+
+    func testLaunchRestoresTheRememberedChannelAndSavesTunes() {
+        var saved: [String] = []
+        let restored = PlayerController(
+            lineup: lineup(),
+            now: { WallTime(unixMilliseconds: 0) },
+            startingChannelID: "third",
+            remember: { saved.append($0) }
+        )
+        XCTAssertEqual(restored.channel.name, "Third")
+        XCTAssertEqual(restored.channel.dial, 100)
+        XCTAssertEqual(saved, ["third"])
+        guard case .tuning = restored.phase else {
+            return XCTFail("a restored channel still opens on the tuning slate, got \(restored.phase)")
+        }
+
+        restored.channelDown()
+        XCTAssertEqual(restored.channel.name, "Second")
+        XCTAssertEqual(saved, ["third", "second"])
+        guard case .tuning = restored.phase else {
+            return XCTFail("a channel change opens on the tuning slate, got \(restored.phase)")
+        }
     }
 
     private func lineup() -> Lineup {

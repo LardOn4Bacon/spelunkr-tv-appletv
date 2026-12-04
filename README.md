@@ -31,3 +31,17 @@ swift test
 ```
 
 The engine can tell you, for any UTC instant, which version is on, whether that moment is a tape or a break, and the media offset (`inS` plus how far the tape has aired).
+
+## What to test
+
+On an Apple TV simulator, and on a paired Apple TV if you have one:
+
+- Launch. A static tuning slate comes up, then a picture on the last channel you watched. The first launch is Holiday Spirit, dial 1.
+- Change channel with up and down. The slate comes back for the new channel, the number and name show, and the dial wraps at both ends.
+- Menu opens the guide. Move between rows and along a row. Click a program to tune it. 1h, 3h, and 6h change the zoom. Menu returns to the picture.
+- Enter a channel number, including one that does not exist. Three digits tune immediately. One or two digits wait about a second and a half.
+- Play/Pause twice, or the Last button, returns to the previous channel.
+- Force-quit and launch again. The channel you were on comes back.
+- Leave a tape playing across a break. An up-next card shows, then the next tape starts on time.
+- If a file will not start, the slate stays up and the app tries the same tape twice more. After that it shows Signal lost until the schedule moves to the next entry. The channel does not skip ahead.
+- Spot-check a few themes: Saturday Morning (dial 2), Computer Chronicles (13), Final Frontier (50), Dusty Trails (100), and Henshin (301). Some themes are short on purpose because the shows people associate with them are not free to air. Suplex, Kersplat, and Late Nite Swimclub are the thinnest.

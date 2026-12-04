@@ -22,6 +22,7 @@
 		AA000000000000000000003F /* DigitEntryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000002D /* DigitEntryTests.swift */; };
 		AA0000000000000000000037 /* ArchivePlaybackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000027 /* ArchivePlaybackTests.swift */; };
 		AA0000000000000000000038 /* SpelunkrCore in Frameworks */ = {isa = PBXBuildFile; productRef = AA000000000000000000000F /* SpelunkrCore */; };
+		AA0000000000000000000040 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000002E /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -47,6 +48,7 @@
 		AA0000000000000000000029 /* DigitEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DigitEntry.swift; sourceTree = "<group>"; };
 		AA000000000000000000002A /* GuideScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideScreen.swift; sourceTree = "<group>"; };
 		AA000000000000000000002B /* NumberPad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberPad.swift; sourceTree = "<group>"; };
+		AA000000000000000000002E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AA0000000000000000000026 /* PlayerControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerControllerTests.swift; sourceTree = "<group>"; };
 		AA000000000000000000002C /* GuideLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideLayoutTests.swift; sourceTree = "<group>"; };
 		AA000000000000000000002D /* DigitEntryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DigitEntryTests.swift; sourceTree = "<group>"; };
@@ -85,6 +87,7 @@
 				AA0000000000000000000029 /* DigitEntry.swift */,
 				AA000000000000000000002A /* GuideScreen.swift */,
 				AA000000000000000000002B /* NumberPad.swift */,
+				AA000000000000000000002E /* Assets.xcassets */,
 			);
 			path = Spelunkr;
 			sourceTree = "<group>";
@@ -120,6 +123,17 @@
 		};
 /* End PBXGroup section */
 
+/* Begin PBXResourcesBuildPhase section */
+		AA000000000000000000001E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000040 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXNativeTarget section */
 		AA0000000000000000000002 /* Spelunkr */ = {
 			isa = PBXNativeTarget;
@@ -127,6 +141,7 @@
 			buildPhases = (
 				AA000000000000000000000A /* Sources */,
 				AA000000000000000000000B /* Frameworks */,
+				AA000000000000000000001E /* Resources */,
 			);
 			buildRules = (
 			);
@@ -285,6 +300,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_TESTABILITY = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Spelunkr;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -306,6 +322,7 @@
 		AA0000000000000000000017 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;

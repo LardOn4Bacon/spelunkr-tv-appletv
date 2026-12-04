@@ -1,0 +1,64 @@
+{
+  "images" : [
+    {
+      "filename" : "icon-400.png",
+      "idiom" : "tv",
+      "role" : "primary-app-icon",
+      "scale" : "1x",
+      "size" : "400x240"
+    },
+    {
+      "filename" : "icon-800.png",
+      "idiom" : "tv",
+      "role" : "primary-app-icon",
+      "scale" : "2x",
+      "size" : "400x240"
+    },
+    {
+      "filename" : "icon-1280.png",
+      "idiom" : "tv",
+      "role" : "primary-app-icon",
+      "scale" : "1x",
+      "size" : "1280x768"
+    },
+    {
+      "filename" : "icon-2560.png",
+      "idiom" : "tv",
+      "role" : "primary-app-icon",
+      "scale" : "2x",
+      "size" : "1280x768"
+    },
+    {
+      "filename" : "topshelf-1920.png",
+      "idiom" : "tv",
+      "role" : "top-shelf-image",
+      "scale" : "1x",
+      "size" : "1920x720"
+    },
+    {
+      "filename" : "topshelf-3840.png",
+      "idiom" : "tv",
+      "role" : "top-shelf-image",
+      "scale" : "2x",
+      "size" : "1920x720"
+    },
+    {
+      "filename" : "topshelf-wide-2320.png",
+      "idiom" : "tv",
+      "role" : "top-shelf-image-wide",
+      "scale" : "1x",
+      "size" : "2320x720"
+    },
+    {
+      "filename" : "topshelf-wide-4640.png",
+      "idiom" : "tv",
+      "role" : "top-shelf-image-wide",
+      "scale" : "2x",
+      "size" : "2320x720"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
