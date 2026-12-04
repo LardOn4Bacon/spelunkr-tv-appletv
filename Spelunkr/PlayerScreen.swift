@@ -440,11 +440,6 @@ final class PlayerCanvas: UIView {
 
     override var canBecomeFocused: Bool { host.acceptsFocus }
 
-    override var focusEffect: UIFocusEffect? {
-        get { nil }
-        set {}
-    }
-
     override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
         let mine = presses.filter { Self.handled($0) }
         let rest = presses.subtracting(mine)
@@ -531,12 +526,6 @@ final class PlayerHostView: UIView {
     private var boundPlayer: AVPlayer?
 
     override var canBecomeFocused: Bool { false }
-
-    /// A focused UIView draws no platter. A SwiftUI Button on tvOS still does.
-    override var focusEffect: UIFocusEffect? {
-        get { nil }
-        set {}
-    }
 
     override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
         var rest = Set<UIPress>()
