@@ -498,12 +498,21 @@ final class PlayerCanvas: UIView {
             host.layer.cornerRadius = 14
             backgroundColor = .clear
             isOpaque = false
+            isAccessibilityElement = false
+            host.isAccessibilityElement = true
         } else {
             host.frame = bounds
             host.clipsToBounds = false
             host.layer.cornerRadius = 0
             backgroundColor = .black
             isOpaque = true
+            // The canvas is what has focus. Expose it so a test can see that,
+            // and keep the player state on the same element.
+            isAccessibilityElement = true
+            accessibilityIdentifier = "full-screen-player"
+            accessibilityLabel = "Full screen player"
+            accessibilityValue = host.accessibilityValue
+            host.isAccessibilityElement = false
         }
     }
 
@@ -617,7 +626,11 @@ final class PlayerHostView: UIView {
     }
 
     private func publishState(of player: AVPlayer) {
-        accessibilityValue = Self.describe(player, attached: playerLayer.player === player)
+        let state = Self.describe(player, attached: playerLayer.player === player)
+        accessibilityValue = state
+        if let canvas = superview as? PlayerCanvas, canvas.isAccessibilityElement {
+            canvas.accessibilityValue = state
+        }
     }
 
     /// Values the UI test reads. "detached" means this layer lost the player.

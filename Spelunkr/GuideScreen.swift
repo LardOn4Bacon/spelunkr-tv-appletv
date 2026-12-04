@@ -139,7 +139,9 @@ struct GuideScreen: View {
             }
         }
         .frame(height: GuideMetrics.detailHeight, alignment: .center)
-        .accessibilityIdentifier("guide-detail")
+        .accessibilityElement(children: .ignore)
+        .accessibilityIdentifier("guide-title")
+        .accessibilityLabel(program?.title ?? "")
     }
 
     private func timeRuler(window: GuideWindow) -> some View {
