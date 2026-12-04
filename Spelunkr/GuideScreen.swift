@@ -28,6 +28,7 @@ struct GuideScreen: View {
     @State private var zoom = GuideZoom.threeHours
     @State private var pinnedStart: WallTime?
     @State private var focusedProgram: GuideProgram?
+    @FocusState private var guideFocus: String?
 
     var body: some View {
         let moment = now()
@@ -58,6 +59,7 @@ struct GuideScreen: View {
                             window: window,
                             now: moment,
                             isTuned: channel.id == tunedChannelID,
+                            guideFocus: $guideFocus,
                             onTune: onTune,
                             onFocus: { focusedProgram = $0 }
                         )
@@ -73,6 +75,24 @@ struct GuideScreen: View {
         .padding(.bottom, GuideMetrics.verticalInset)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(Color(red: 0.05, green: 0.06, blue: 0.09))
+        .focusScope(guideScope)
+        .defaultFocus($guideFocus, initialFocus(at: moment), priority: .userInitiated)
+        .onAppear {
+            if guideFocus == nil {
+                guideFocus = initialFocus(at: moment)
+            }
+        }
+    }
+
+    @Namespace private var guideScope
+
+    /// The tuned channel's program that is on right now, else that channel's label.
+    private func initialFocus(at moment: WallTime) -> String {
+        let window = currentWindow(at: moment)
+        if let current = currentProgram(at: moment, window: window) {
+            return current.id
+        }
+        return "channel-\(tunedChannelID)"
     }
 
     private func currentWindow(at moment: WallTime) -> GuideWindow {
@@ -178,33 +198,46 @@ private struct GuideRow: View {
     var window: GuideWindow
     var now: WallTime
     var isTuned: Bool
+    var guideFocus: FocusState<String?>.Binding
     var onTune: (String) -> Void
     var onFocus: (GuideProgram) -> Void
 
     var body: some View {
         HStack(spacing: 12) {
+            let channelKey = "channel-\(channel.id)"
+            let channelFocused = guideFocus.wrappedValue == channelKey
             Button {
                 onTune(channel.id)
             } label: {
-                ChannelNameLabel(channel: channel)
+                ChannelNameLabel(channel: channel, highlighted: channelFocused)
             }
-            .buttonStyle(GuideChromeStyle(selected: isTuned))
+            .buttonStyle(.plain)
+            .focusEffectDisabled()
+            .focused(guideFocus, equals: channelKey)
             .accessibilityIdentifier("guide-channel")
+            .accessibilityValue(channelFocused ? "focused" : "idle")
             .frame(width: GuideMetrics.channelColumnWidth, height: GuideMetrics.rowHeight)
 
             GeometryReader { geo in
                 let cells = collapsed(programs, width: geo.size.width)
-                ZStack(alignment: .leading) {
+                ZStack(alignment: .topLeading) {
                     RoundedRectangle(cornerRadius: 10)
                         .fill(Color.white.opacity(0.04))
                     ForEach(window.columnMarks(), id: \.unixMilliseconds) { mark in
                         let x = Double(mark.unixMilliseconds - window.start.unixMilliseconds) / Double(window.zoom.milliseconds)
                         Rectangle()
                             .fill(Color.white.opacity(0.10))
-                            .frame(width: 1)
-                            .offset(x: geo.size.width * x)
+                            .frame(width: 1, height: GuideMetrics.rowHeight)
+                            .padding(.leading, geo.size.width * x)
+                            .frame(width: geo.size.width, height: GuideMetrics.rowHeight, alignment: .topLeading)
                     }
                     ForEach(cells) { cell in
+                        let highlighted = guideFocus.wrappedValue == cell.program.id
+                        let sliceStart = window.start.unixMilliseconds + Int64(cell.fractionX * Double(window.zoom.milliseconds))
+                        let sliceEnd = sliceStart + Int64(cell.fractionWidth * Double(window.zoom.milliseconds))
+                        let isNow = isTuned && sliceStart <= now.unixMilliseconds && now.unixMilliseconds < sliceEnd
+                        let width = max(geo.size.width * cell.fractionWidth - GuideMetrics.cellSpacing, GuideMetrics.minimumCellWidth)
+                        let leading = geo.size.width * cell.fractionX
                         Button {
                             onTune(cell.program.channelID)
                         } label: {
@@ -212,21 +245,38 @@ private struct GuideRow: View {
                                 .font(.system(size: 20, weight: .medium, design: .rounded))
                                 .lineLimit(1)
                                 .truncationMode(.tail)
+                                .foregroundStyle(highlighted ? Color.black : Color(red: 0.96, green: 0.94, blue: 0.90))
                                 .padding(.horizontal, 14)
                                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 10)
+                                        .fill(highlighted
+                                              ? Color(red: 0.96, green: 0.86, blue: 0.62)
+                                              : Color(red: 0.18, green: 0.22, blue: 0.30))
+                                )
+                                .scaleEffect(highlighted ? 1.06 : 1)
                         }
-                        .buttonStyle(GuideProgramStyle(onFocus: { onFocus(cell.program) }))
-                        .frame(
-                            width: max(geo.size.width * cell.fractionWidth - GuideMetrics.cellSpacing, GuideMetrics.minimumCellWidth),
-                            height: GuideMetrics.cellHeight
-                        )
-                        .offset(x: geo.size.width * cell.fractionX)
+                        .buttonStyle(.plain)
+                        .focusEffectDisabled()
+                        .focused(guideFocus, equals: cell.program.id)
+                        .accessibilityIdentifier(isNow ? "guide-now" : "guide-cell")
+                        .accessibilityValue(highlighted ? "focused" : "idle")
+                        .onChange(of: highlighted) { _, isOn in
+                            if isOn { onFocus(cell.program) }
+                        }
+                        // Padding is real layout, so the focus frame sits on the cell.
+                        // Offset would draw the cell in one place and focus it in another.
+                        .frame(width: width, height: GuideMetrics.cellHeight)
+                        .padding(.leading, leading)
+                        .padding(.top, (GuideMetrics.rowHeight - GuideMetrics.cellHeight) / 2)
+                        .frame(width: geo.size.width, height: GuideMetrics.rowHeight, alignment: .topLeading)
                     }
                     if let fraction = window.nowFraction(now) {
                         Rectangle()
                             .fill(Color(red: 0.90, green: 0.70, blue: 0.36))
-                            .frame(width: 3)
-                            .offset(x: geo.size.width * fraction)
+                            .frame(width: 3, height: GuideMetrics.rowHeight)
+                            .padding(.leading, geo.size.width * fraction)
+                            .frame(width: geo.size.width, height: GuideMetrics.rowHeight, alignment: .topLeading)
                             .allowsHitTesting(false)
                     }
                 }
@@ -282,6 +332,7 @@ private struct GuideRow: View {
 
 private struct ChannelNameLabel: View {
     var channel: Channel
+    var highlighted: Bool
 
     var body: some View {
         HStack(spacing: 16) {
@@ -294,8 +345,15 @@ private struct ChannelNameLabel: View {
                 .truncationMode(.tail)
             Spacer(minLength: 8)
         }
+        .foregroundStyle(highlighted ? Color.black : Color(red: 0.96, green: 0.94, blue: 0.90))
         .padding(.horizontal, 16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 12)
+                .fill(highlighted
+                      ? Color(red: 0.96, green: 0.86, blue: 0.62)
+                      : Color.white.opacity(0.08))
+        )
     }
 }
 
@@ -325,37 +383,6 @@ private struct GuideChromeBody: View {
                 RoundedRectangle(cornerRadius: 12)
                     .stroke(focused ? Color.black.opacity(0.35) : Color.clear, lineWidth: 2)
             )
-    }
-}
-
-private struct GuideProgramStyle: ButtonStyle {
-    var onFocus: () -> Void
-
-    func makeBody(configuration: Configuration) -> some View {
-        GuideProgramBody(configuration: configuration, onFocus: onFocus)
-    }
-}
-
-private struct GuideProgramBody: View {
-    @Environment(\.isFocused) private var focused
-    var configuration: ButtonStyleConfiguration
-    var onFocus: () -> Void
-
-    var body: some View {
-        configuration.label
-            .background(
-                RoundedRectangle(cornerRadius: 10)
-                    .fill(focused
-                          ? Color(red: 0.96, green: 0.86, blue: 0.62)
-                          : Color(red: 0.18, green: 0.22, blue: 0.30))
-            )
-            .foregroundStyle(focused ? Color.black : Color(red: 0.96, green: 0.94, blue: 0.90))
-            .scaleEffect(focused ? 1.04 : 1)
-            .shadow(color: focused ? Color.black.opacity(0.45) : .clear, radius: focused ? 8 : 0, y: focused ? 4 : 0)
-            .zIndex(focused ? 1 : 0)
-            .onChange(of: focused) { _, isFocused in
-                if isFocused { onFocus() }
-            }
     }
 }
 

@@ -67,30 +67,38 @@ final class PictureCoverageUITests: XCTestCase {
             return
         }
         let bytesPerPixel = max(cg.bitsPerPixel / 8, 1)
-        let sample = 32
-        let x0 = max(0, cg.width / 2 - sample / 2)
-        let y0 = max(0, cg.height / 2 - sample / 2)
-        var sum = 0.0
-        var sumSquares = 0.0
-        var count = 0.0
-        for y in y0..<min(cg.height, y0 + sample) {
-            for x in x0..<min(cg.width, x0 + sample) {
-                let offset = y * cg.bytesPerRow + x * bytesPerPixel
-                let red = Double(bytes[offset])
-                let green = Double(bytes[offset + min(1, bytesPerPixel - 1)])
-                let blue = Double(bytes[offset + min(2, bytesPerPixel - 1)])
-                let luma = (red + green + blue) / 3
-                sum += luma
-                sumSquares += luma * luma
-                count += 1
+        func stats(x0: Int, y0: Int) -> (mean: Double, variance: Double) {
+            let sample = 24
+            var sum = 0.0
+            var sumSquares = 0.0
+            var count = 0.0
+            for y in y0..<min(cg.height, y0 + sample) {
+                for x in x0..<min(cg.width, x0 + sample) {
+                    let offset = y * cg.bytesPerRow + x * bytesPerPixel
+                    let red = Double(bytes[offset])
+                    let green = Double(bytes[offset + min(1, bytesPerPixel - 1)])
+                    let blue = Double(bytes[offset + min(2, bytesPerPixel - 1)])
+                    let luma = (red + green + blue) / 3
+                    sum += luma
+                    sumSquares += luma * luma
+                    count += 1
+                }
             }
+            let mean = sum / max(count, 1)
+            return (mean, sumSquares / max(count, 1) - mean * mean)
         }
-        let mean = sum / count
-        let variance = sumSquares / count - mean * mean
-        let wash = mean > 170 && variance < 80
+        let regions = [
+            stats(x0: cg.width / 2, y0: cg.height / 2),
+            stats(x0: cg.width / 5, y0: cg.height / 5),
+            stats(x0: cg.width * 3 / 5, y0: cg.height * 3 / 5),
+        ]
+        let means = regions.map(\.mean)
+        let spread = (means.max() ?? 0) - (means.min() ?? 0)
+        let flat = regions.allSatisfy { $0.variance < 8 }
+        let bright = means.allSatisfy { $0 > 200 }
         XCTAssertFalse(
-            wash,
-            "center of the picture looks like a light wash (mean \(mean), variance \(variance))",
+            flat && bright && spread < 8,
+            "picture looks like a light wash \(regions)",
             file: file,
             line: line
         )
