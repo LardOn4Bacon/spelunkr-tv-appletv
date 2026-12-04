@@ -21,7 +21,8 @@ struct NumberPad: View {
             Text(digits.isEmpty ? "—" : digits)
                 .font(.system(size: 42, weight: .semibold, design: .rounded).monospacedDigit())
                 .foregroundStyle(Color(red: 0.96, green: 0.94, blue: 0.90))
-                .frame(maxWidth: .infinity, alignment: .trailing)
+                .frame(minWidth: 72, alignment: .trailing)
+                .fixedSize(horizontal: true, vertical: false)
                 .accessibilityIdentifier("pad-digits")
             if let hint {
                 Text(hint)
@@ -49,7 +50,12 @@ struct NumberPad: View {
             }
         }
         .padding(22)
-        .background(Color(red: 0.08, green: 0.09, blue: 0.13).opacity(0.94), in: RoundedRectangle(cornerRadius: 18))
+        .fixedSize(horizontal: true, vertical: true)
+        .background(
+            RoundedRectangle(cornerRadius: 18)
+                .fill(Color(red: 0.08, green: 0.09, blue: 0.13).opacity(0.94))
+                .accessibilityIdentifier("number-pad")
+        )
         .focusSection()
         .onAppear { focusedKey = "1" }
         .defaultFocus($focusedKey, "1")

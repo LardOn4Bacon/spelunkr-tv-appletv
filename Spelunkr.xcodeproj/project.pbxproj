@@ -30,6 +30,7 @@
 		DD0000000000000000000006 /* BannerGuideUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0000000000000000000005 /* BannerGuideUITests.swift */; };
 		EE0000000000000000000006 /* PlaybackUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE0000000000000000000005 /* PlaybackUITests.swift */; };
 		FF0000000000000000000006 /* PictureCoverageUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF0000000000000000000005 /* PictureCoverageUITests.swift */; };
+		111111111111111111000006 /* GuideFocusUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111111111111111111000005 /* GuideFocusUITests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -64,6 +65,7 @@
 		DD0000000000000000000005 /* BannerGuideUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerGuideUITests.swift; sourceTree = "<group>"; };
 		EE0000000000000000000005 /* PlaybackUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackUITests.swift; sourceTree = "<group>"; };
 		FF0000000000000000000005 /* PictureCoverageUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PictureCoverageUITests.swift; sourceTree = "<group>"; };
+		111111111111111111000005 /* GuideFocusUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideFocusUITests.swift; sourceTree = "<group>"; };
 		AA0000000000000000000026 /* PlayerControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerControllerTests.swift; sourceTree = "<group>"; };
 		AA000000000000000000002C /* GuideLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideLayoutTests.swift; sourceTree = "<group>"; };
 		AA000000000000000000002D /* DigitEntryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DigitEntryTests.swift; sourceTree = "<group>"; };
@@ -123,6 +125,7 @@
 				DD0000000000000000000005 /* BannerGuideUITests.swift */,
 				EE0000000000000000000005 /* PlaybackUITests.swift */,
 				FF0000000000000000000005 /* PictureCoverageUITests.swift */,
+				111111111111111111000005 /* GuideFocusUITests.swift */,
 			);
 			path = SpelunkrUITests;
 			sourceTree = "<group>";
@@ -315,6 +318,7 @@
 				DD0000000000000000000006 /* BannerGuideUITests.swift in Sources */,
 				EE0000000000000000000006 /* PlaybackUITests.swift in Sources */,
 				FF0000000000000000000006 /* PictureCoverageUITests.swift in Sources */,
+				111111111111111111000006 /* GuideFocusUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

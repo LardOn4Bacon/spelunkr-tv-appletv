@@ -90,7 +90,6 @@ struct PlayerScreen: View {
                 VStack {
                     Spacer()
                     HStack {
-                        Spacer()
                         NumberPad(
                             digits: digits.digits,
                             hint: noChannelHint,
@@ -98,8 +97,10 @@ struct PlayerScreen: View {
                             onBackspace: backspace,
                             onConfirm: confirmDigits
                         )
-                        .padding(48)
+                        Spacer(minLength: 0)
                     }
+                    .padding(.leading, 80)
+                    .padding(.bottom, 64)
                 }
             }
             if showOverlay && !showGuide {
@@ -319,7 +320,8 @@ private struct ChannelOverlay: View {
                 .foregroundStyle(Color(red: 0.96, green: 0.94, blue: 0.90).opacity(0.86))
                 .lineLimit(1)
                 .truncationMode(.tail)
-                .frame(maxWidth: 560, alignment: .leading)
+                .frame(maxWidth: 280, alignment: .leading)
+                .fixedSize(horizontal: true, vertical: false)
                 .accessibilityIdentifier("banner-title")
             if !onAir.timeLeft.isEmpty {
                 Text(onAir.timeLeft)
@@ -343,13 +345,12 @@ private struct ChannelOverlay: View {
         }
         .padding(.horizontal, 22)
         .padding(.vertical, 14)
+        .fixedSize(horizontal: true, vertical: true)
         .background(
             RoundedRectangle(cornerRadius: 18)
                 .fill(Color.black.opacity(0.72))
                 .accessibilityIdentifier("channel-banner")
         )
-        .fixedSize(horizontal: true, vertical: false)
-        .frame(maxWidth: 1400, alignment: .leading)
         .focusSection()
         .onMoveCommand { direction in
             switch direction {
