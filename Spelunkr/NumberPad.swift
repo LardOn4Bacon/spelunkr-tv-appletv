@@ -37,12 +37,12 @@ struct NumberPad: View {
                             }
                             .buttonStyle(PadKeyStyle())
                             .focused($focusedKey, equals: key)
-                            .accessibilityIdentifier("pad-\(key)")
                             .onMoveCommand { direction in
                                 if let next = neighbor(of: key, moving: direction) {
                                     focusedKey = next
                                 }
                             }
+                            .accessibilityIdentifier("pad-\(key)")
                         }
                     }
                 }
@@ -50,7 +50,6 @@ struct NumberPad: View {
         }
         .padding(22)
         .background(Color(red: 0.08, green: 0.09, blue: 0.13).opacity(0.94), in: RoundedRectangle(cornerRadius: 18))
-        .accessibilityIdentifier("number-pad")
         .focusSection()
         .onAppear { focusedKey = "1" }
         .defaultFocus($focusedKey, "1")
