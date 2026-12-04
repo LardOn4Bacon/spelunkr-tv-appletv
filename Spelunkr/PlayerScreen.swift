@@ -595,7 +595,6 @@ final class PlayerHostView: UIView {
         if playerLayer.videoGravity != gravity {
             playerLayer.videoGravity = gravity
         }
-        isAccessibilityElement = true
         accessibilityIdentifier = "full-screen-player"
         accessibilityLabel = "Full screen player"
         if boundPlayer !== player {

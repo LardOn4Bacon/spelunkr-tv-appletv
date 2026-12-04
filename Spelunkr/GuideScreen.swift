@@ -129,7 +129,6 @@ struct GuideScreen: View {
                 .truncationMode(.tail)
                 .multilineTextAlignment(.leading)
                 .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
-                .accessibilityIdentifier("guide-title")
             if let program {
                 Text("\(GuideClock.label(program.startsAt)) – \(GuideClock.label(program.endsAt))")
                     .font(.system(size: 20, weight: .medium, design: .rounded).monospacedDigit())
