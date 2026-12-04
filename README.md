@@ -10,7 +10,9 @@ On launch the app tunes the first channel on the dial (Holiday Spirit, dial 1) t
 
 ## Run it in Xcode
 
-On a Mac, open `Spelunkr.xcodeproj`. Choose an Apple TV simulator from the run destination, then Run.
+You need Xcode 15 or newer. Xcode 15 is the first release with the tvOS 17 SDK. The app deploys to tvOS 17, and `SpelunkrCore` is Swift tools version 5.9.
+
+On a Mac, open `Spelunkr.xcodeproj`. The project uses the `SpelunkrCore` package in this same folder, so a downloaded zip of the repository opens without changing any paths. Signing is automatic and the project does not set a development team. Choose an Apple TV simulator from the run destination, then Run.
 
 For a real Apple TV, pair it in Xcode: Window > Devices and Simulators, and on the Apple TV open Settings > Remotes and Devices > Remote App and Devices. Select the Spelunkr target, set your team under Signing & Capabilities (signing stays automatic), pick the paired Apple TV as the run destination, and Run.
 
