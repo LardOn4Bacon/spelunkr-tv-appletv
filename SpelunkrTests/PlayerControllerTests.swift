@@ -166,6 +166,9 @@ final class PlayerControllerTests: XCTestCase {
         let epoch = try XCTUnwrap(WallTime(iso8601: "2026-01-01T00:00:00Z")).unixMilliseconds
         let clock = ClockBox(epoch)
         let controller = PlayerController(lineup: lineup, now: { clock.now() })
+        XCTAssertEqual(controller.channel.dial, 1)
+        XCTAssertEqual(controller.channel.name, "Holiday Spirit")
+        XCTAssertTrue(controller.tune(channelID: "saturday-morning"))
         XCTAssertEqual(controller.channel.dial, 2)
         XCTAssertEqual(controller.channel.dialLabel, "02")
         XCTAssertEqual(controller.channel.name, "Saturday Morning")

@@ -6,7 +6,7 @@ Inspired by [spelunkr.tv](https://spelunkr.tv).
 
 Open `Spelunkr.xcodeproj`. The app is SwiftUI for tvOS 17 and links the local `SpelunkrCore` package in this repo. Signing is automatic and no team is set in the project. The rules for the schedule are in [docs/RULES.md](docs/RULES.md). The sample lineup is our own tapes from archive.org.
 
-On launch the app tunes the first channel on the dial (Saturday Morning) to the live offset from `SpelunkrCore`. A break shows an up-next card for the length of the gap, then the next tape starts at the right second. Swipe or press up and down on the Siri Remote to change channel. Menu opens the guide; Menu again returns to the picture. The player re-checks every 10 seconds and seeks again only when it is more than 8 seconds off. A `Date` header from archive.org corrects the clock when it disagrees with the local midpoint by more than 2 seconds.
+On launch the app tunes the first channel on the dial (Holiday Spirit, dial 1) to the live offset from `SpelunkrCore`. A break shows an up-next card for the length of the gap, then the next tape starts at the right second. Swipe or press up and down on the Siri Remote to change channel. Menu opens the guide; Menu again returns to the picture. The player re-checks every 10 seconds and seeks again only when it is more than 8 seconds off. A `Date` header from archive.org corrects the clock when it disagrees with the local midpoint by more than 2 seconds.
 
 ## Run it in Xcode
 

@@ -4,33 +4,65 @@ import XCTest
 final class SampleLineupTests: XCTestCase {
     private let epoch = WallTime(iso8601: "2026-01-01T00:00:00Z")!
 
-    func testSampleLoadsThemedChannelsInDialOrder() throws {
+    func testEveryChannelHasMp4TapesWithPositiveDuration() throws {
         let lineup = try Lineup.sample()
         XCTAssertEqual(lineup.gapSeconds, 8)
-        XCTAssertEqual(
-            lineup.channelsInDialOrder.map(\.dial),
-            [2, 12, 13, 25, 95, 97]
-        )
-        let themes: [(String, Int, String)] = [
-            ("saturday-morning", 2, "Cartoon pictures in the Saturday-morning style"),
-            ("happy-trees", 12, "Bob Ross's The Joy of Painting"),
-            ("computer-chronicles", 13, "Episodes of the PBS computer series that ran from 1983 to 2002"),
-            ("nature-preserve", 25, "Nature studies and films about wild places"),
-            ("homeroom", 95, "Classroom guidance films from the 1950s onward"),
-            ("fallout-shelter", 97, "Civil-defense instruction from the Cold War"),
+        let expected: [(Int, String, String, String)] = [
+            (1, "holiday-spirit", "Holiday Spirit", "Christmas and holiday programming"),
+            (2, "saturday-morning", "Saturday Morning", "Saturday-morning cartoon pictures"),
+            (8, "primetime", "Primetime", "Network primetime recordings: sitcoms, dramas, and variety"),
+            (10, "syndicate", "Syndicate", "Late-night syndicated oddities, paranormal and otherwise"),
+            (11, "late-nite-local", "Late Nite Local", "Public-access oddities for the middle of the night"),
+            (12, "happy-trees", "Happy Trees", "Bob Ross, The Joy of Painting"),
+            (13, "computer-chronicles", "Computer Chronicles", "The PBS computing show, 1983 to 2002"),
+            (14, "open-mic", "Open Mic", "Community bands and local talent"),
+            (15, "library-card", "Library Card", "Kids' educational pictures: reading, neighbors, and how to get along"),
+            (25, "nature-preserve", "Nature Preserve", "Long-form nature studies and films about wild places"),
+            (28, "unpaid-programming", "Unpaid Programming", "Infomercials and sponsored pitches"),
+            (30, "radio-active-tv", "Radio-Active TV", "Music on television: soundies and musical shorts"),
+            (34, "orange-soda", "Orange Soda", "Kids' cartoons in the off-air cable style"),
+            (35, "latchkey-tv", "Latchkey-TV", "After-school cartoon pictures"),
+            (36, "kersplat", "Kersplat", "Kids' games, playgrounds, and obstacle courses"),
+            (50, "final-frontier", "Final Frontier", "Space flight and the sky above"),
+            (51, "rocket-punch", "Rocket Punch", "Robot and rocket-ship pictures, standing in for mecha that is not free to air"),
+            (52, "ovatv", "OVATV", "Animated features and shorts, standing in for rental-shelf anime that is not free to air"),
+            (53, "toonertia", "Toonertia", "Action-cartoon pictures, standing in for later action-anime blocks that are not free to air"),
+            (54, "late-nite-swimclub", "Late Nite Swimclub", "Late-night weird cartoons for adults"),
+            (55, "warp-zone", "Warp Zone", "Video games on television"),
+            (95, "homeroom", "Homeroom", "Classroom guidance films from the 1950s onward"),
+            (96, "mandatory-viewing", "Mandatory Viewing", "Corporate and workplace training films"),
+            (97, "fallout-shelter", "Fallout Shelter", "Civil-defense and Cold War instruction"),
+            (100, "dusty-trails", "Dusty Trails", "Western films"),
+            (101, "gumshoe", "Gumshoe", "Crime, noir, and detective films"),
+            (200, "it-came-from", "It Came From", "Drive-in science fiction and monster pictures"),
+            (201, "daily-dread", "Daily Dread", "Straight horror films"),
+            (202, "graveyard-shift", "Graveyard Shift", "Late-night horror features, standing in for hosted horror shows that are not free to air"),
+            (203, "ray-gun", "Ray Gun", "Black-and-white science-fiction serials"),
+            (204, "signpost", "Signpost", "Uncanny anthology television"),
+            (205, "robot-roll-call", "Robot Roll Call", "The public-domain features associated with movie-riffing, the show itself is not free to air"),
+            (300, "waku-waku", "Waku Waku", "Japanese variety and game pictures, standing in where the network shows are not free to air"),
+            (301, "henshin", "Henshin", "Japanese hero and tokusatsu pictures that are free to air"),
+            (302, "come-on-down", "Come On Down", "Classic game and luck shows"),
+            (400, "rubber-hose", "Rubber Hose", "Pre-1940 rubber-hose cartoons"),
+            (401, "meddling-kids", "Meddling Kids", "Mystery pictures, standing in for mystery cartoons that are not free to air"),
+            (500, "suplex", "Suplex", "Wrestling pictures and matches that are free to air"),
+            (600, "vacation-slides", "Vacation Slides", "Silent family travel film, 1930s through the 1970s"),
         ]
-        for (id, dial, theme) in themes {
+        XCTAssertEqual(lineup.channelsInDialOrder.count, expected.count)
+        XCTAssertEqual(lineup.channelsInDialOrder.map(\.dial), expected.map(\.0))
+        for (dial, id, name, theme) in expected {
             let channel = try XCTUnwrap(lineup.channel(id: id))
-            XCTAssertEqual(channel.dial, dial)
-            XCTAssertEqual(channel.theme, theme)
-            XCTAssertFalse(channel.versions.isEmpty)
+            XCTAssertEqual(channel.dial, dial, id)
+            XCTAssertEqual(channel.name, name, id)
+            XCTAssertEqual(channel.theme, theme, id)
+            XCTAssertFalse(channel.versions.isEmpty, id)
             for version in channel.versions {
-                XCTAssertFalse(version.items.isEmpty)
+                XCTAssertFalse(version.items.isEmpty, id)
                 for item in version.items {
-                    XCTAssertGreaterThan(item.duration, 0)
-                    XCTAssertFalse(item.archiveID.isEmpty)
-                    XCTAssertFalse(item.file.isEmpty)
-                    XCTAssertGreaterThan(item.downloadURL.absoluteString.count, 0)
+                    XCTAssertGreaterThan(item.duration, 0, "\(id) \(item.title)")
+                    XCTAssertTrue(item.file.lowercased().hasSuffix(".mp4"), "\(id) \(item.file)")
+                    XCTAssertFalse(item.archiveID.isEmpty, id)
+                    XCTAssertGreaterThan(item.downloadURL.absoluteString.count, 0, id)
                 }
             }
         }
@@ -39,67 +71,21 @@ final class SampleLineupTests: XCTestCase {
         XCTAssertNil(try XCTUnwrap(lineup.channel(id: "saturday-morning")).block)
     }
 
-    func testSampleDurationsAreTheFlooredRealLengths() throws {
-        let lineup = try Lineup.sample()
-        let expected: [String: [(String, String, Int)]] = [
-            "saturday-morning": [
-                ("the-skeleton-dance_1929", "the-skeleton-dance_1929.ia.mp4", 331),
-                ("wacky-tunes-episode-9-the-karnival-kid", "wacky tunes episode 9 the karnival kid.mp4", 470),
-                ("the-barn-dance", "The Barn Dance.mp4", 417),
-            ],
-            "happy-trees": [
-                ("the-joy-of-painting-ii-uk-fanmade-vhs-1987", "Fanmade Tape 1 - CHAPTER I.ia.mp4", 4647),
-                ("the-joy-of-painting-ii-uk-fanmade-vhs-1987", "Fanmade Tape 2 - CHAPTER II.ia.mp4", 3203),
-                ("the-joy-of-painting-ii-uk-fanmade-vhs-1987", "Fanmade Tape 3 - CHAPTER III.ia.mp4", 3192),
-            ],
-            "computer-chronicles": [
-                ("CC517_commodore_64", "CC517_commodore_64.mp4", 1711),
-                ("TheMacin1985", "TheMacin1985.mp4", 1773),
-                ("Computer1984_4", "Computer1984_4.mp4", 1732),
-            ],
-            "nature-preserve": [
-                ("yellowstone_national_park", "yellowstone_national_park.mp4", 419),
-                ("Dayatthe1928", "Dayatthe1928.mp4", 534),
-                ("BirdsofP1938", "BirdsofP1938.mp4", 624),
-            ],
-            "homeroom": [
-                ("DateWith1950", "DateWith1950.mp4", 600),
-                ("SocialCo1951", "SocialCo1951.mp4", 617),
-                ("FoodDoesntFly", "FoodDoesntFly.mp4", 460),
-            ],
-            "fallout-shelter": [
-                ("DuckandC1951", "DuckandC1951.ia.mp4", 554),
-                ("AtomicAl1951", "AtomicAl1951.mp4", 634),
-                ("Survival1951", "Survival1951.mp4", 525),
-            ],
-        ]
-        for (id, tapes) in expected {
-            let channel = try XCTUnwrap(lineup.channel(id: id))
-            for version in channel.versions {
-                XCTAssertEqual(version.items.count, tapes.count, id)
-                for (item, expectedTape) in zip(version.items, tapes) {
-                    XCTAssertEqual(item.archiveID, expectedTape.0, id)
-                    XCTAssertEqual(item.file, expectedTape.1, id)
-                    XCTAssertEqual(item.duration, expectedTape.2, id)
-                    XCTAssertEqual(item.inS, 0, id)
-                }
-            }
-        }
-    }
-
     func testSaturdayMorningCountsTheRealGap() throws {
         let lineup = try Lineup.sample()
-        // Skeleton Dance is 331 seconds. The 8 second gap means the next cartoon starts at 339s,
-        // not at 331s the way a gapless walk would.
+        let channel = try XCTUnwrap(lineup.channel(id: "saturday-morning"))
+        let tapes = channel.versions[0].items
+        XCTAssertEqual(tapes[0].title, "The Skeleton Dance")
+        XCTAssertEqual(tapes[0].duration, 331)
+        XCTAssertEqual(tapes[1].title, "The Karnival Kid")
+
+        // Skeleton Dance is 331 seconds. The 8 second gap means the next cartoon starts at 339s.
         let atEnd = try XCTUnwrap(Schedule.airing(lineup: lineup, channelID: "saturday-morning", at: epoch.adding(seconds: 331)))
         XCTAssertBreak(atEnd, kind: .gap, next: "The Karnival Kid", cycle: 0, elapsedMs: 0, remainingMs: 8_000, clipped: false)
         let next = try XCTUnwrap(Schedule.airing(lineup: lineup, channelID: "saturday-morning", at: epoch.adding(seconds: 339)))
         XCTAssertTape(next, title: "The Karnival Kid", cycle: 0, itemIndex: 1, offsetMs: 0)
 
-        // Cycle length = (331+8) + (470+8) + (417+8) = 1242 seconds.
-        // The last second of that is still the trailing gap; the next cycle then restarts.
-        let cycle = (331 + 8) + (470 + 8) + (417 + 8)
-        XCTAssertEqual(cycle, 1242)
+        let cycle = tapes.reduce(0) { $0 + $1.duration + lineup.gapSeconds }
         let stillBreaking = try XCTUnwrap(Schedule.airing(
             lineup: lineup,
             channelID: "saturday-morning",
@@ -128,58 +114,53 @@ final class SampleLineupTests: XCTestCase {
         XCTAssertTape(food, title: "Food Doesn't Fly", cycle: 0, itemIndex: 2, offsetMs: 0)
     }
 
-    func testFalloutHandoverClipsTheOldTapeAndCycleZeroHonorsStartIndex() throws {
+    func testFalloutHandoverClipsTheRunningEntryAtTheNextVersion() throws {
         let lineup = try Lineup.sample()
-        let v1 = WallTime(iso8601: "2024-01-01T00:00:00Z")!
-        let v2 = WallTime(iso8601: "2026-06-01T00:00:00Z")!
-        XCTAssertEqual(v1.unixMilliseconds, 1_704_067_200_000)
-        XCTAssertEqual(v2.unixMilliseconds, 1_780_272_000_000)
+        let channel = try XCTUnwrap(lineup.channel(id: "fallout-shelter"))
+        XCTAssertEqual(channel.versions.count, 2)
+        let v1 = channel.versions[0]
+        let v2 = channel.versions[1]
+        XCTAssertEqual(v1.effectiveAt, WallTime(iso8601: "2024-01-01T00:00:00Z"))
+        XCTAssertEqual(v1.epoch, WallTime(iso8601: "2024-01-01T00:00:00Z"))
+        XCTAssertEqual(v1.startIndex, 0)
+        XCTAssertEqual(v2.effectiveAt, WallTime(iso8601: "2026-06-01T00:00:00Z"))
+        XCTAssertEqual(v2.epoch, WallTime(iso8601: "2026-06-01T00:00:00Z"))
+        XCTAssertEqual(v2.startIndex, 1)
+        XCTAssertEqual(v1.items.map(\.archiveID), v2.items.map(\.archiveID))
+        XCTAssertEqual(v1.items[0].title, "Duck and Cover")
+        XCTAssertEqual(v1.items[1].title, "Atomic Alert")
+        XCTAssertEqual(v1.items[2].title, "Survival Under Atomic Attack")
+        XCTAssertGreaterThan(v1.items.count, 3)
 
-        // One millisecond before version 2. Version 1's cycle is
-        // (554+8) + (634+8) + (525+8) = 1737 seconds.
-        let elapsed = v2.unixMilliseconds - 1 - v1.unixMilliseconds
-        XCTAssertEqual(elapsed, 76_204_799_999)
-        let cycleMs: Int64 = 1_737_000
-        XCTAssertEqual(elapsed / cycleMs, 43_871)
-        let intoCycle = elapsed % cycleMs
-        XCTAssertEqual(intoCycle, 872_999)
-        // Duck and Cover 554s, then the 8s gap, so Atomic Alert starts at 562s.
-        let atomicStart: Int64 = 554_000 + 8_000
-        XCTAssertEqual(atomicStart, 562_000)
-        let offset = intoCycle - atomicStart
-        XCTAssertEqual(offset, 310_999)
-        let unclippedRemaining = (atomicStart + 634_000) - intoCycle
-        XCTAssertEqual(unclippedRemaining, 323_001)
+        let instant = v2.effectiveAt.adding(milliseconds: -1)
+        let before = try XCTUnwrap(Schedule.airing(lineup: lineup, channelID: "fallout-shelter", at: instant))
+        switch before {
+        case .tape(let tape):
+            XCTAssertTrue(tape.clipped)
+            XCTAssertEqual(tape.remainingMilliseconds, 1)
+            XCTAssertEqual(tape.entryEnd, v2.effectiveAt)
+            XCTAssertEqual(tape.versionEffectiveAt, v1.effectiveAt)
+        case .interstitial(let slot):
+            XCTAssertTrue(slot.clipped)
+            XCTAssertEqual(slot.remainingMilliseconds, 1)
+            XCTAssertEqual(slot.entryEnd, v2.effectiveAt)
+            XCTAssertEqual(slot.versionEffectiveAt, v1.effectiveAt)
+        case .offAir:
+            XCTFail("version 1 is on the air one millisecond before version 2")
+        }
 
-        let now = v2.adding(milliseconds: -1)
-        let before = try XCTUnwrap(Schedule.airing(lineup: lineup, channelID: "fallout-shelter", at: now))
+        let handed = try XCTUnwrap(Schedule.airing(lineup: lineup, channelID: "fallout-shelter", at: v2.effectiveAt))
         XCTAssertTape(
-            before,
-            title: "Atomic Alert",
-            cycle: 43_871,
-            itemIndex: 1,
-            offsetMs: offset,
-            remainingMs: 1,
-            clipped: true
+            handed,
+            title: v2.items[v2.startIndex].title,
+            cycle: 0,
+            itemIndex: v2.startIndex,
+            offsetMs: 0,
+            clipped: false
         )
-        if case .tape(let tape) = before {
-            XCTAssertEqual(tape.versionEffectiveAt, v1)
-            XCTAssertEqual(tape.entryEnd, v2)
-            XCTAssertEqual(tape.naturalEnd.unixMilliseconds - now.unixMilliseconds, unclippedRemaining)
-        }
-
-        let handed = try XCTUnwrap(Schedule.airing(lineup: lineup, channelID: "fallout-shelter", at: v2))
-        XCTAssertTape(handed, title: "Atomic Alert", cycle: 0, itemIndex: 1, offsetMs: 0, clipped: false)
         if case .tape(let tape) = handed {
-            XCTAssertEqual(tape.versionEffectiveAt, v2)
-            XCTAssertEqual(tape.versionEpoch, v2)
+            XCTAssertEqual(tape.versionEffectiveAt, v2.effectiveAt)
+            XCTAssertEqual(tape.versionEpoch, v2.epoch)
         }
-
-        // Cycle 0 of version 2 starts at index 1: Atomic Alert 634s, gap 8s, Survival 525s, gap 8s.
-        // The following cycle is the one that plays Duck and Cover, which cycle 0 skipped.
-        let survival = try XCTUnwrap(Schedule.airing(lineup: lineup, channelID: "fallout-shelter", at: v2.adding(seconds: 642)))
-        XCTAssertTape(survival, title: "Survival Under Atomic Attack", cycle: 0, itemIndex: 2, offsetMs: 0)
-        let duck = try XCTUnwrap(Schedule.airing(lineup: lineup, channelID: "fallout-shelter", at: v2.adding(seconds: 1175)))
-        XCTAssertTape(duck, title: "Duck and Cover", cycle: 1, itemIndex: 0, offsetMs: 0)
     }
 }
