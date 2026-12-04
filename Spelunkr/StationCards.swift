@@ -51,7 +51,7 @@ struct TuningCardView: View {
                 SnowField(tick: timeline.date.timeIntervalSinceReferenceDate)
             }
             VStack(spacing: 18) {
-                Text(attempt == 0 ? "Tuning" : "Retrying")
+                Text(attempt == 0 ? "Tuning…" : "Retrying…")
                     .font(.system(size: 44, weight: .semibold, design: .rounded))
                     .foregroundStyle(Color.white)
                 Text(title)
@@ -62,6 +62,7 @@ struct TuningCardView: View {
                     .foregroundStyle(Color.white.opacity(0.55))
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityLabel("Tuning \(title)")
     }
 }
@@ -73,7 +74,7 @@ struct FailureCardView: View {
         ZStack {
             Color(red: 0.10, green: 0.07, blue: 0.08)
             VStack(spacing: 22) {
-                Text("Signal lost")
+                Text("Could not play this tape")
                     .font(.system(size: 44, weight: .semibold, design: .rounded))
                     .foregroundStyle(Color(red: 0.95, green: 0.55, blue: 0.42))
                 Text(card.tapeTitle)
@@ -86,7 +87,8 @@ struct FailureCardView: View {
                     .padding(.horizontal, 100)
             }
         }
-        .accessibilityLabel("Signal lost. Next, \(card.nextTitle)")
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .accessibilityLabel("Could not play this tape. Next, \(card.nextTitle)")
     }
 }
 
