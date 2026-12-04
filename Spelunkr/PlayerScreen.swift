@@ -166,7 +166,11 @@ struct PlayerScreen: View {
                 controller.sync(playerMediaSeconds: bridge.bridge.currentMediaSeconds())
                 bridge.bridge.apply(controller.playbackRequest)
                 var entry = digits
-                if let committed = entry.tick(at: controller.currentTime()) {
+                // UI tests pause on each remote press while they read focus.
+                // That pause is longer than the 1.5 second idle commit, so a
+                // partial number would tune before the rest of the digits.
+                let uiInteraction = ProcessInfo.processInfo.arguments.contains("-ui-interaction")
+                if !uiInteraction, let committed = entry.tick(at: controller.currentTime()) {
                     digits = entry
                     apply(committed)
                 }
