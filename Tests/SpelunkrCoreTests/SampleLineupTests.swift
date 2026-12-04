@@ -71,6 +71,22 @@ final class SampleLineupTests: XCTestCase {
         XCTAssertNil(try XCTUnwrap(lineup.channel(id: "saturday-morning")).block)
     }
 
+    func testThinChannelsHaveAFullShelf() throws {
+        let lineup = try Lineup.sample()
+        let minimum = 36
+        for id in ["suplex", "kersplat", "late-nite-swimclub"] {
+            let channel = try XCTUnwrap(lineup.channel(id: id))
+            for version in channel.versions {
+                XCTAssertGreaterThanOrEqual(version.items.count, minimum, id)
+                for item in version.items {
+                    XCTAssertGreaterThan(item.duration, 0, item.title)
+                    XCTAssertTrue(item.file.lowercased().hasSuffix(".mp4"), item.file)
+                    XCTAssertFalse(LineupTitleRules.looksLikeIdentifier(item.title), "\(id) \(item.title)")
+                }
+            }
+        }
+    }
+
     func testLineupTitlesAreReadableNames() throws {
         let lineup = try Lineup.sample()
         for channel in lineup.channelsInDialOrder {

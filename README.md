@@ -47,4 +47,4 @@ On an Apple TV simulator, and on a paired Apple TV if you have one:
 - Force-quit and launch again. The channel you were on comes back.
 - Leave a tape playing across a break. An up-next card shows, then the next tape starts on time.
 - If a file will not start, the slate stays up and the app tries the same tape twice more. After that it shows Signal lost until the schedule moves to the next entry. The channel does not skip ahead.
-- Spot-check a few themes: Saturday Morning (dial 2), Computer Chronicles (13), Final Frontier (50), Dusty Trails (100), and Henshin (301). Some themes are short on purpose because the shows people associate with them are not free to air. Suplex, Kersplat, and Late Nite Swimclub are the thinnest.
+- Spot-check a few themes: Saturday Morning (dial 2), Computer Chronicles (13), Final Frontier (50), Dusty Trails (100), and Henshin (301). Suplex (500), Kersplat (36), and Late Nite Swimclub (54) each carry a few dozen archive.org tapes of their own: wrestling broadcasts, kids' game shows, and late-night cartoons.
