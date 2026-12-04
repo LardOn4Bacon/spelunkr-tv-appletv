@@ -19,10 +19,18 @@ struct PlayerScreen: View {
     @State private var hintUntil: Date?
     @State private var playPause = PlayPauseGesture()
 
-    init(lineup: Lineup? = nil, now: @escaping () -> WallTime = SystemClock.now) {
+    init(lineup: Lineup? = nil, now: @escaping () -> WallTime = SystemClock.now, startingChannelID: String? = nil) {
         let resolved = lineup ?? ((try? Lineup.sample()) ?? Lineup(gapSeconds: 8, channels: []))
-        _controller = StateObject(wrappedValue: PlayerController(lineup: resolved, now: now))
+        let stored = startingChannelID ?? UserDefaults.standard.string(forKey: Self.tunedChannelKey)
+        _controller = StateObject(wrappedValue: PlayerController(
+            lineup: resolved,
+            now: now,
+            startingChannelID: stored,
+            remember: { UserDefaults.standard.set($0, forKey: Self.tunedChannelKey) }
+        ))
     }
+
+    private static let tunedChannelKey = "spelunkr.tunedChannelID"
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -177,7 +185,12 @@ struct PlayerScreen: View {
     private var cover: some View {
         switch controller.phase {
         case .tuning(let request):
-            TuningCardView(dialLabel: controller.channel.dialLabel, channelName: controller.channel.name, title: request.title)
+            TuningCardView(
+                dialLabel: controller.channel.dialLabel,
+                channelName: controller.channel.name,
+                title: request.title,
+                attempt: request.attempt
+            )
         case .playing:
             EmptyView()
         case .bumper(let card):

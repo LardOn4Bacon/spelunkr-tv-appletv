@@ -23,6 +23,8 @@ struct PlaybackRequest: Equatable {
     var itemIndex: Int
     var cycle: Int64
     var versionEpochMs: Int64
+    /// How many failed loads of this tape have already been counted. Zero is the first try.
+    var attempt: Int = 0
 
     func identifies(_ slot: TapeSlot) -> Bool {
         channelID == slot.channelID
@@ -76,6 +78,13 @@ final class PlayerController: ObservableObject {
     private var lastDriftCheck: WallTime?
     private var forceDriftCheck = false
     private var failedTape: TapeKey?
+    private var attemptKey: TapeKey?
+    private var loadAttempts = 0
+    private var retryAfter: WallTime?
+    private let remember: ((String) -> Void)?
+
+    static let retryLimit = 3
+    static let retryGapMilliseconds: Int64 = 2_000
 
     private struct TapeKey: Equatable {
         var channelID: String
@@ -98,10 +107,16 @@ final class PlayerController: ObservableObject {
         }
     }
 
-    init(lineup: Lineup, now: @escaping () -> WallTime, startingChannelID: String? = nil) {
+    init(
+        lineup: Lineup,
+        now: @escaping () -> WallTime,
+        startingChannelID: String? = nil,
+        remember: ((String) -> Void)? = nil
+    ) {
         self.lineup = lineup
         self.channels = lineup.channelsInDialOrder
         self.now = now
+        self.remember = remember
         lastChannelID = nil
         if channels.isEmpty {
             index = 0
@@ -116,6 +131,7 @@ final class PlayerController: ObservableObject {
         }
         channel = Self.banner(for: channels[index])
         phase = .offAir(OffAirCard(firstTitle: "", startsAt: WallTime(unixMilliseconds: 0)))
+        remember?(channels[index].id)
         sync(playerMediaSeconds: nil)
     }
 
@@ -168,16 +184,32 @@ final class PlayerController: ObservableObject {
         return true
     }
 
-    /// The current file could not be played. Stay on the error card until the schedule
-    /// moves to the next entry, then pick that up at its computed offset.
+    /// The current file could not be played. Try the same tape again, up to three loads,
+    /// then stay on the error card until the schedule moves to the next entry.
     func noteFailure() {
+        let request: PlaybackRequest
         switch phase {
-        case .tuning(let request), .playing(let request):
-            failedTape = TapeKey(request)
+        case .tuning(let current), .playing(let current):
+            request = current
         case .bumper, .failed, .offAir:
             return
         }
-        sync(playerMediaSeconds: nil)
+        let key = TapeKey(request)
+        if attemptKey != key {
+            attemptKey = key
+            loadAttempts = 0
+        }
+        loadAttempts += 1
+        if loadAttempts >= Self.retryLimit {
+            failedTape = key
+            retryAfter = nil
+            sync(playerMediaSeconds: nil)
+            return
+        }
+        retryAfter = correctedNow().adding(milliseconds: Self.retryGapMilliseconds)
+        var waiting = request
+        waiting.attempt = loadAttempts
+        phase = .tuning(waiting)
     }
 
     func noteReady() {
@@ -218,8 +250,21 @@ final class PlayerController: ObservableObject {
                 ))
                 return
             }
+            if attemptKey != key {
+                attemptKey = key
+                loadAttempts = 0
+                retryAfter = nil
+            }
+            var forceReload = false
+            if let retryAfter {
+                if moment.unixMilliseconds < retryAfter.unixMilliseconds {
+                    return
+                }
+                self.retryAfter = nil
+                forceReload = true
+            }
             failedTape = nil
-            follow(tape, at: moment, playerMediaSeconds: playerMediaSeconds)
+            follow(tape, at: moment, playerMediaSeconds: playerMediaSeconds, forceReload: forceReload)
         }
     }
 
@@ -238,12 +283,18 @@ final class PlayerController: ObservableObject {
         lastDriftCheck = nil
         forceDriftCheck = false
         channel = Self.banner(for: channels[index])
+        remember?(channels[index].id)
         sync(playerMediaSeconds: nil)
     }
 
-    private func follow(_ tape: TapeSlot, at moment: WallTime, playerMediaSeconds: TimeInterval?) {
+    private func follow(
+        _ tape: TapeSlot,
+        at moment: WallTime,
+        playerMediaSeconds: TimeInterval?,
+        forceReload: Bool = false
+    ) {
         let seek = tape.mediaTimeSeconds
-        if var request = playbackRequest, request.identifies(tape) {
+        if !forceReload, var request = playbackRequest, request.identifies(tape) {
             if case .tuning = phase {
                 request.seekSeconds = seek
                 phase = .tuning(request)
@@ -278,7 +329,8 @@ final class PlayerController: ObservableObject {
             channelID: tape.channelID,
             itemIndex: tape.itemIndex,
             cycle: tape.cycle,
-            versionEpochMs: tape.versionEpoch.unixMilliseconds
+            versionEpochMs: tape.versionEpoch.unixMilliseconds,
+            attempt: loadAttempts
         ))
     }
 

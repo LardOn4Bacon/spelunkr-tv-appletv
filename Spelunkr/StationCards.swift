@@ -42,6 +42,7 @@ struct TuningCardView: View {
     var dialLabel: String
     var channelName: String
     var title: String
+    var attempt: Int = 0
 
     var body: some View {
         ZStack {
@@ -50,7 +51,7 @@ struct TuningCardView: View {
                 SnowField(tick: timeline.date.timeIntervalSinceReferenceDate)
             }
             VStack(spacing: 18) {
-                Text("Tuning")
+                Text(attempt == 0 ? "Tuning" : "Retrying")
                     .font(.system(size: 44, weight: .semibold, design: .rounded))
                     .foregroundStyle(Color.white)
                 Text(title)
@@ -78,7 +79,7 @@ struct FailureCardView: View {
                 Text(card.tapeTitle)
                     .font(.system(size: 28, weight: .regular, design: .rounded))
                     .foregroundStyle(Color.white.opacity(0.85))
-                Text("The schedule continues with \(card.nextTitle).")
+                Text("Tried again. The schedule continues with \(card.nextTitle).")
                     .font(.system(size: 24, weight: .regular, design: .rounded))
                     .foregroundStyle(Color.white.opacity(0.6))
                     .multilineTextAlignment(.center)
@@ -136,6 +137,12 @@ private struct SnowField: View {
                 let rect = CGRect(x: x, y: y, width: speck, height: speck)
                 let shade = Double(rng.next() % 50) / 100 + 0.25
                 context.fill(Path(ellipseIn: rect), with: .color(.white.opacity(shade)))
+            }
+            var scan = 0
+            while scan < height {
+                let band = CGRect(x: 0, y: CGFloat(scan), width: CGFloat(width), height: 1)
+                context.fill(Path(band), with: .color(.white.opacity(0.045)))
+                scan += 6
             }
         }
         .allowsHitTesting(false)
