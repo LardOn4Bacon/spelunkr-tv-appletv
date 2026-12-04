@@ -12,11 +12,14 @@ struct SpelunkrApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if Self.runningUnderTests {
-                Color.black
-            } else {
-                PlayerScreen()
+            Group {
+                if Self.runningUnderTests {
+                    Color.black
+                } else {
+                    PlayerScreen()
+                }
             }
+            .background(Color.black.ignoresSafeArea())
         }
     }
 }

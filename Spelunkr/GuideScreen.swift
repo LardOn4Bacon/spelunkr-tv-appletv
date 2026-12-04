@@ -184,6 +184,7 @@ private struct GuideRow: View {
                 ChannelNameLabel(channel: channel)
             }
             .buttonStyle(GuideChromeStyle(selected: isTuned))
+            .accessibilityIdentifier("guide-channel")
             .frame(width: GuideMetrics.channelColumnWidth, height: GuideMetrics.rowHeight)
 
             GeometryReader { geo in
@@ -353,15 +354,32 @@ private struct GuideProgramBody: View {
     }
 }
 
-/// The tuned channel, in the same AVPlayer the full-screen picture uses.
+struct GuidePreviewFrameKey: PreferenceKey {
+    static var defaultValue: CGRect = .zero
+    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
+        let next = nextValue()
+        if next.width > 0 {
+            value = next
+        }
+    }
+}
+
+/// A hole the single full-screen layer is masked into. It does not own a player.
 private struct GuidePreview: View {
     var player: AVPlayer
     @State private var playing = false
 
     var body: some View {
-        PlayerLayerView(player: player, gravity: .resizeAspect)
+        Color.clear
             .frame(width: 480, height: 270)
-            .background(Color.black)
+            .background(
+                GeometryReader { geo in
+                    Color.black.preference(
+                        key: GuidePreviewFrameKey.self,
+                        value: geo.frame(in: .named("player-screen"))
+                    )
+                }
+            )
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             .accessibilityElement(children: .ignore)
             .accessibilityIdentifier("guide-preview")

@@ -23,6 +23,7 @@ struct PlayerScreen: View {
     @State private var playPause = PlayPauseGesture()
     @State private var pictureMode = PictureMode.load()
     @State private var bannerHideToken = 0
+    @State private var previewFrame: CGRect = .zero
 
     init(lineup: Lineup? = nil, now: @escaping () -> WallTime = SystemClock.now, startingChannelID: String? = nil) {
         let resolved = lineup ?? ((try? Lineup.sample()) ?? Lineup(gapSeconds: 8, channels: []))
@@ -51,21 +52,30 @@ struct PlayerScreen: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            Color.black
+            Color.black.ignoresSafeArea()
+            // One layer for the life of the screen. A second AVPlayerLayer steals
+            // the player, and tearing this view down when the guide closes leaves
+            // the new layer with nothing attached.
+            PlayerLayerView(player: bridge.bridge.player, gravity: pictureMode.videoGravity)
+                .ignoresSafeArea()
+                .mask(playerMask)
+                .allowsHitTesting(false)
+                .zIndex(showGuide ? 2 : 0)
             if !showGuide {
-                PlayerLayerView(player: bridge.bridge.player, gravity: pictureMode.videoGravity)
-                    .ignoresSafeArea()
                 cover
+                    .allowsHitTesting(false)
                 if !showPad {
                     // A long-press gesture attached directly to this button eats
                     // the short Select press, so the pad never opens. The long
-                    // press is simultaneous and only the backup.
+                    // press is simultaneous and only the backup. The focus platter
+                    // is disabled so a focused full-screen button does not paint white.
                     Button(action: selectOnPicture) {
                         Color.clear
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .focusEffectDisabled()
                     .accessibilityIdentifier("picture-surface")
                     .focused($playerFocus, equals: .surf)
                     .prefersDefaultFocus(in: screenFocus)
@@ -138,6 +148,9 @@ struct PlayerScreen: View {
             }
         }
         .ignoresSafeArea()
+        .coordinateSpace(name: "player-screen")
+        .onPreferenceChange(GuidePreviewFrameKey.self) { previewFrame = $0 }
+        .background(Color.black.ignoresSafeArea())
         .focusScope(screenFocus)
         .defaultFocus($playerFocus, .surf)
         .onExitCommand {
@@ -257,6 +270,18 @@ struct PlayerScreen: View {
     /// Select on the picture, with no banner button focused, opens the pad.
     private func selectOnPicture() {
         openPad()
+    }
+
+    /// Full-screen video, or just the guide's preview rect. The layer itself never moves.
+    @ViewBuilder
+    private var playerMask: some View {
+        if showGuide, previewFrame.width > 1, previewFrame.height > 1 {
+            Rectangle()
+                .frame(width: previewFrame.width, height: previewFrame.height)
+                .position(x: previewFrame.midX, y: previewFrame.midY)
+        } else {
+            Rectangle().ignoresSafeArea()
+        }
     }
 
     private func cyclePicture() {
@@ -394,25 +419,84 @@ struct PlayerLayerView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> PlayerHostView {
         let view = PlayerHostView()
-        view.playerLayer.player = player
-        view.playerLayer.videoGravity = gravity
-        view.backgroundColor = .black
+        view.attach(player, gravity: gravity)
         return view
     }
 
     func updateUIView(_ view: PlayerHostView, context: Context) {
-        if view.playerLayer.player !== player {
-            view.playerLayer.player = player
-        }
-        if view.playerLayer.videoGravity != gravity {
-            view.playerLayer.videoGravity = gravity
-        }
+        view.attach(player, gravity: gravity)
     }
 }
 
 final class PlayerHostView: UIView {
     override class var layerClass: AnyClass { AVPlayerLayer.self }
     var playerLayer: AVPlayerLayer { layer as! AVPlayerLayer }
+
+    private var statusObservation: NSKeyValueObservation?
+    private var itemObservation: NSKeyValueObservation?
+    private var itemStatusObservation: NSKeyValueObservation?
+    private var boundPlayer: AVPlayer?
+
+    func attach(_ player: AVPlayer, gravity: AVLayerVideoGravity) {
+        backgroundColor = .black
+        isOpaque = true
+        playerLayer.backgroundColor = UIColor.black.cgColor
+        playerLayer.isOpaque = true
+        if playerLayer.player !== player {
+            playerLayer.player = player
+        }
+        if playerLayer.videoGravity != gravity {
+            playerLayer.videoGravity = gravity
+        }
+        isAccessibilityElement = true
+        accessibilityIdentifier = "full-screen-player"
+        accessibilityLabel = "Full screen player"
+        if boundPlayer !== player {
+            boundPlayer = player
+            statusObservation = player.observe(\.timeControlStatus, options: [.initial, .new]) { [weak self] player, _ in
+                Task { @MainActor in
+                    self?.publishState(of: player)
+                }
+            }
+            itemObservation = player.observe(\.currentItem, options: [.initial, .new]) { [weak self] player, _ in
+                Task { @MainActor in
+                    self?.watch(item: player.currentItem)
+                    self?.publishState(of: player)
+                }
+            }
+            watch(item: player.currentItem)
+        }
+        publishState(of: player)
+    }
+
+    private func watch(item: AVPlayerItem?) {
+        itemStatusObservation = item?.observe(\.status, options: [.initial, .new]) { [weak self] _, _ in
+            Task { @MainActor in
+                guard let self, let player = self.boundPlayer else { return }
+                self.publishState(of: player)
+            }
+        }
+    }
+
+    private func publishState(of player: AVPlayer) {
+        accessibilityValue = Self.describe(player, attached: playerLayer.player === player)
+    }
+
+    /// Values the UI test reads. "detached" means this layer lost the player.
+    static func describe(_ player: AVPlayer, attached: Bool) -> String {
+        guard attached else { return "detached" }
+        guard let item = player.currentItem else { return "no-item" }
+        switch item.status {
+        case .readyToPlay:
+            return "ready"
+        case .failed:
+            return "failed"
+        case .unknown:
+            return "waiting"
+        @unknown default:
+            return "waiting"
+        }
+    }
 }
 
 /// StateObject needs an ObservableObject. The bridge is main-actor isolated because it owns AVPlayer.
