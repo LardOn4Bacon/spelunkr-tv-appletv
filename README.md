@@ -6,13 +6,21 @@ Inspired by [spelunkr.tv](https://spelunkr.tv).
 
 Open `Spelunkr.xcodeproj`. The app is SwiftUI for tvOS 17 and links the local `SpelunkrCore` package in this repo. Signing is automatic and no team is set in the project. The rules for the schedule are in [docs/RULES.md](docs/RULES.md). The sample lineup is our own tapes from archive.org.
 
-On launch the app tunes the first channel on the dial (Saturday Morning) to the live offset from `SpelunkrCore`. A break shows an up-next card for the length of the gap, then the next tape starts at the right second. Swipe or press up and down on the Siri Remote to change channel. The player re-checks every 10 seconds and seeks again only when it is more than 8 seconds off. A `Date` header from archive.org corrects the clock when it disagrees with the local midpoint by more than 2 seconds.
+On launch the app tunes the first channel on the dial (Saturday Morning) to the live offset from `SpelunkrCore`. A break shows an up-next card for the length of the gap, then the next tape starts at the right second. Swipe or press up and down on the Siri Remote to change channel. Menu opens the guide; Menu again returns to the picture. The player re-checks every 10 seconds and seeks again only when it is more than 8 seconds off. A `Date` header from archive.org corrects the clock when it disagrees with the local midpoint by more than 2 seconds.
 
 ## Run it in Xcode
 
 On a Mac, open `Spelunkr.xcodeproj`. Choose an Apple TV simulator from the run destination, then Run.
 
 For a real Apple TV, pair it in Xcode: Window > Devices and Simulators, and on the Apple TV open Settings > Remotes and Devices > Remote App and Devices. Select the Spelunkr target, set your team under Signing & Capabilities (signing stays automatic), pick the paired Apple TV as the run destination, and Run.
+
+## Remote
+
+- Swipe or press up and down to change channel. The dial wraps at both ends.
+- Menu, from the picture, opens the guide. Menu from the guide or the number pad returns to the picture.
+- In the guide, move across a row to travel through that channel's tapes, and up or down to change rows. Click a row or a program to tune that channel live. Earlier and Later shift the window by half an hour. The window opens on the current half hour and never looks more than 24 hours ahead. 1h, 3h, and 6h change the zoom. Column lines stay on the half hour.
+- Press Play/Pause twice quickly to jump to the last channel. The Last button on the channel banner does the same thing.
+- Numbers opens an on-screen pad. A number is taken after 1.5 seconds of silence, as soon as the third digit is in, or when you press OK. An unknown number stays on the current channel and shows "No channel". Digit keys from a hardware keyboard, game controller, or other source tvOS delivers as key presses are taken the same way.
 
 ## Package
 

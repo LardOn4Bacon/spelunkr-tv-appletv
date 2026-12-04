@@ -63,6 +63,7 @@ struct ChannelBanner: Equatable {
 final class PlayerController: ObservableObject {
     @Published private(set) var phase: PlayerPhase
     @Published private(set) var channel: ChannelBanner
+    @Published private(set) var lastChannelID: String?
 
     private let lineup: Lineup
     private let channels: [Channel]
@@ -101,6 +102,7 @@ final class PlayerController: ObservableObject {
         self.lineup = lineup
         self.channels = lineup.channelsInDialOrder
         self.now = now
+        lastChannelID = nil
         if channels.isEmpty {
             index = 0
             channel = ChannelBanner(id: "none", dial: 0, name: "No channels", dialLabel: "--")
@@ -132,6 +134,38 @@ final class PlayerController: ObservableObject {
 
     func channelDown() {
         step(-1)
+    }
+
+    var scheduleLineup: Lineup { lineup }
+
+    func currentTime() -> WallTime {
+        correctedNow()
+    }
+
+    /// Tune a dial number. An unknown number leaves the current channel alone.
+    @discardableResult
+    func tune(dial: Int) -> Bool {
+        guard let match = channels.firstIndex(where: { $0.dial == dial }) else { return false }
+        select(index: match)
+        return true
+    }
+
+    /// Tune a channel and show it live, from the guide or a direct jump.
+    @discardableResult
+    func tune(channelID: String) -> Bool {
+        guard let match = channels.firstIndex(where: { $0.id == channelID }) else { return false }
+        select(index: match)
+        return true
+    }
+
+    /// Swap back to the channel that was on before the last change.
+    @discardableResult
+    func jumpToLastChannel() -> Bool {
+        guard let lastChannelID, let match = channels.firstIndex(where: { $0.id == lastChannelID }) else {
+            return false
+        }
+        select(index: match)
+        return true
     }
 
     /// The current file could not be played. Stay on the error card until the schedule
@@ -192,7 +226,14 @@ final class PlayerController: ObservableObject {
     private func step(_ delta: Int) {
         guard !channels.isEmpty else { return }
         let count = channels.count
-        index = (index + delta % count + count) % count
+        let next = (index + delta % count + count) % count
+        select(index: next)
+    }
+
+    private func select(index newIndex: Int) {
+        guard channels.indices.contains(newIndex), newIndex != index else { return }
+        lastChannelID = channels[index].id
+        index = newIndex
         failedTape = nil
         lastDriftCheck = nil
         forceDriftCheck = false
