@@ -41,3 +41,70 @@ jobs:
         run: |
           swift --version
           swift test
+
+  tvos:
+    name: tvOS simulator
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          if [ -d /Applications/Xcode.app ]; then
+            sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          fi
+          xcodebuild -version
+
+      - name: Choose a tvOS simulator
+        run: |
+          set -euo pipefail
+          if ! xcrun simctl list runtimes | grep -q tvOS; then
+            xcodebuild -downloadPlatform tvOS
+          fi
+          python3 - << 'PY'
+          import json, os, subprocess, sys
+          raw = subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"])
+          data = json.loads(raw)
+          for runtime, devices in data.get("devices", {}).items():
+              if "tvOS" not in runtime:
+                  continue
+              for device in devices:
+                  if not device.get("isAvailable", True):
+                      continue
+                  name = device["name"]
+                  udid = device["udid"]
+                  print(f"Using {name} ({udid}) on {runtime}")
+                  with open("sim.env", "w") as handle:
+                      handle.write(f"UDID={udid}\n")
+                  summary = os.environ.get("GITHUB_STEP_SUMMARY")
+                  if summary:
+                      with open(summary, "a") as handle:
+                          handle.write(f"### tvOS simulator\n\n{name} (`{udid}`)\n")
+                  sys.exit(0)
+          sys.exit("No available tvOS simulator")
+          PY
+          cat sim.env >> "$GITHUB_ENV"
+
+      - name: Build for the tvOS simulator
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project Spelunkr.xcodeproj \
+            -scheme Spelunkr \
+            -destination "platform=tvOS Simulator,id=${UDID}" \
+            -derivedDataPath build/tvos \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="-"
+
+      - name: Test on the tvOS simulator
+        run: |
+          set -euo pipefail
+          xcodebuild test \
+            -project Spelunkr.xcodeproj \
+            -scheme Spelunkr \
+            -destination "platform=tvOS Simulator,id=${UDID}" \
+            -derivedDataPath build/tvos \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="-"
